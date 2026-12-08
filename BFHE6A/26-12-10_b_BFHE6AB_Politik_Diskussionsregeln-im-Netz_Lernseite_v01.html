@@ -194,7 +194,7 @@ async function absenden(){
   const f = $('#abgDatei') && $('#abgDatei').files[0];
   if (f){ if (f.size > 15 * 1024 * 1024) return meldA('Die angehängte Datei ist größer als 15 MB.', 'schlecht');
     d.anhang = { name: f.name, groesse: f.size, base64: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }) }; }
-  const name = [tag.slice(2), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_') + '.abgabe.json';
+  const name = [new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(2, 10), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_') + '.abgabe.json';
   const ort = await speichern(name, JSON.stringify(d, null, 1));
   if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe speichern</b> drücken.', 'schlecht');
   lsSet('abgegeben', new Date().toLocaleString('de-DE'));
