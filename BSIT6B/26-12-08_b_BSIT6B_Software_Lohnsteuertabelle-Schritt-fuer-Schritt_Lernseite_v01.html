@@ -169,7 +169,7 @@ for k in range(1, 7):
 <div id="abgSchritt2" hidden></div>
 </section>
 </main>
-<script>
+<script>window.LMS_ZIEL = {"BSIT6B": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42647"};</script><script>
 const SEITE = {"id": "26-12-08_BSIT6B_Lohnsteuertabelle-Neustart", "titel": "Python: Die Lohnsteuertabelle verstehen – Schritt für Schritt", "fach": "Software", "datum": "2026-12-08", "kurz": "Lohnsteuertabelle", "klassen": ["BSIT6B"], "schluessel": "IHK", "max": 27};
 const NAMEN = {"BSIT6B": []};
 const STARTER = {"k1": "def wert_aus_zeile(zeile_text, nr):\n    teile = ___\n    return ___\n\n\nprint(wert_aus_zeile(\"5126.99;869.00;745.91;479.66;1366.41;1410.66\", 3))\n", "k2": "SPALTE = {___}\n\n\ndef spalte_fuer(stkl):\n    return ___\n\n\nfor k in range(1, 7):\n    print(\"Klasse\", k, \"-> Spalte\", spalte_fuer(k))\n", "k3": "import csv\n\n# ⤵ SPALTE und spalte_fuer aus Schritt 2 hier einfügen\n\n\ndef lohnsteuer(brutto, stkl):\n    steuer = 0\n    with open(\"Lohnsteuertabelle.csv\", encoding=\"utf-8\") as datei:\n        for zeile in csv.reader(datei, delimiter=\";\"):\n            ab = ___\n            if ___:\n                steuer = float(zeile[___])\n    return steuer\n\n\nprint(lohnsteuer(5130, 3))    # soll 479.66 ausgeben\n", "k4": "# ⤵ Code aus Schritt 3 hier einfügen\n\n\ndef nettolohn(brutto, stkl):\n    sv = ___\n    lst = lohnsteuer(brutto, stkl)\n    kist = ___\n    return round(___, 2)\n\n\nprint(nettolohn(5126.99, 1))\nfor k in range(1, 7):\n    print(k, nettolohn(4000, k))\n"};
