@@ -132,7 +132,7 @@ Vorwiderstand 220 Ω schützt LED und Pi. Im Programm: <code>GPIO.setup(pin, GPI
 <div id="abgSchritt2" hidden></div>
 </section>
 </main>
-<script>
+<script>window.LMS_ZIEL = {"B2E6A": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42651"};</script><script>
 const SEITE = {"id": "26-12-11_B2EM_Raspberry-echt", "titel": "Raspberry Pi echt: LED und Ampel auf der Steckplatine", "fach": "PPZ", "datum": "2026-12-11", "kurz": "Raspberry-echt", "klassen": ["B2E6A", "B2M6A"], "schluessel": "HoeHa", "max": 25};
 const NAMEN = {"B2E6A": [], "B2M6A": []};
 const STARTER = {"k2": "import RPi.GPIO as GPIO\nimport time\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(25, GPIO.OUT)\n\n# ✏️ fünfmal blinken mit for-Schleife\n\nGPIO.cleanup()\n", "k3": "import RPi.GPIO as GPIO\nimport time\n\nROT = 8\nGELB = 7\nGRUEN = 12\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(ROT, GPIO.OUT)\nGPIO.setup(GELB, GPIO.OUT)\nGPIO.setup(GRUEN, GPIO.OUT)\n\nwhile True:\n    # ✏️ Grün, Gelb, Rot, Rot+Gelb – vor jeder neuen Farbe die alte ausschalten\n    pass\n"};
@@ -179,7 +179,7 @@ function vorabCheck(ta){
 /* ---------- Abgabe ---------- */
 function klassenFuellen(){
   const kl = $('#abgKl'); kl.innerHTML = '<option value="">– Klasse –</option>' + SEITE.klassen.map(k => `<option>${k}</option>`).join('') + '<option value="andere">andere Klasse …</option>';
-  kl.value = location.pathname.split('/').find(s => SEITE.klassen.includes(s)) || lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
+  kl.value = lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
   $('#abgNn').value = lsGet('nn', ''); $('#abgVn').value = lsGet('vn', '');
   kl.onchange = () => { lsSet('klasse', kl.value); namenFuellen(); freiZeigen(); };
   $('#abgName').onchange = () => { lsSet('name', $('#abgName').value); freiZeigen(); };
@@ -252,11 +252,14 @@ async function absenden(){
   const ort = await speichern(name, JSON.stringify(d, null, 1));
   if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe speichern</b> drücken.', 'schlecht');
   lsSet('abgegeben', new Date().toLocaleString('de-DE'));
-  const lms = /^(BFHE|BFHI|B2E|B2M)/.test(p.klasse);
+  const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(p.klasse);
+  const ziel = (window.LMS_ZIEL || {})[p.klasse] || 'https://172686.logineonrw-lms.de/my/courses.php';
   meldA('✅ Gespeichert: <b>' + escH(name) + '</b>' + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.'), 'gut');
   const s2 = $('#abgSchritt2'); s2.hidden = false;
   s2.innerHTML = lms
-    ? `<div class="schritt"><b>Schritt 2 – im LMS hochladen:</b><ol><li>LMS öffnen → Ihr Kurs → Abschnitt der heutigen Stunde → Aufgabe <b>„Abgabe ${escH(SEITE.kurz)}“</b>.</li>
+    ? `<div class="schritt"><b>Schritt 2 – im LMS hochladen:</b>
+       <p><a class="gross" href="${ziel}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">🔑 LMS öffnen – Abgabe dieser Stunde</a></p>
+       <ol><li>Im neuen Fenster mit Ihrem LMS-Konto anmelden – danach sind Sie direkt bei der Abgabe dieser Stunde.</li>
        <li><b>Abgabe hinzufügen</b> → Datei <code>${escH(name)}</code> hineinziehen (Ordner ${ort === 'stick' ? 'den Sie gewählt haben' : '<b>Downloads</b>'}) → <b>Änderungen sichern</b>.</li></ol>
        <p class="klein">Kein LMS? Dann die Datei auf einen USB-Stick der Lehrkraft speichern.</p></div>`
     : `<div class="schritt"><b>Schritt 2 – Stick abgeben:</b> ${ort === 'stick' ? 'Die Datei liegt jetzt auf dem Stick.' : 'Datei <code>' + escH(name) + '</code> aus <b>Downloads</b> auf den USB-Stick kopieren.'}
@@ -266,6 +269,10 @@ async function absenden(){
 }
 window.addEventListener('DOMContentLoaded', () => {
   merkenLaden(); klassenFuellen(); $('#abgLos').onclick = absenden;
+  const knopf = () => { const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test($('#abgKl').value);
+    $('#abgLos').textContent = lms ? '📄 Datei erstellen' : '💾 Auf dem Stick speichern';
+    $('#abgLos').title = lms ? 'Datei erstellen und danach im LMS hochladen' : 'Im Speichern-Fenster links den USB-Stick auswählen'; };
+  $('#abgKl').addEventListener('change', knopf); knopf();
   const g = lsGet('abgegeben', ''); if (g) meldA('Diese Seite wurde auf diesem Gerät schon einmal abgegeben (' + escH(g) + '). Sie können erneut absenden – die neueste Abgabe zählt.', 'info');
 });
 
