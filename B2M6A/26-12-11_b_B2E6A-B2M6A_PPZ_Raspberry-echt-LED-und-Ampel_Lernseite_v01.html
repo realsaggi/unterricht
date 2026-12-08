@@ -179,7 +179,7 @@ function vorabCheck(ta){
 /* ---------- Abgabe ---------- */
 function klassenFuellen(){
   const kl = $('#abgKl'); kl.innerHTML = '<option value="">– Klasse –</option>' + SEITE.klassen.map(k => `<option>${k}</option>`).join('') + '<option value="andere">andere Klasse …</option>';
-  kl.value = lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
+  kl.value = location.pathname.split('/').find(s => SEITE.klassen.includes(s)) || lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
   $('#abgNn').value = lsGet('nn', ''); $('#abgVn').value = lsGet('vn', '');
   kl.onchange = () => { lsSet('klasse', kl.value); namenFuellen(); freiZeigen(); };
   $('#abgName').onchange = () => { lsSet('name', $('#abgName').value); freiZeigen(); };
