@@ -34,7 +34,6 @@ button:disabled{opacity:.5;cursor:default}.knoepfe{display:flex;gap:8px;flex-wra
 nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;border-radius:20px;padding:3px 10px;text-decoration:none;color:#222;border:1px solid #ddd;font-size:.9rem}
 .kl td,.kl th{font-size:.85rem;padding:3px 6px;text-align:right}.probier{background:#f1f3f5;border-radius:8px;padding:8px;margin:8px 0}pre.pyaus{background:#f8f9fa;color:#111;border:1px solid #dee2e6}
 </style>
-<script src="abgabe-ziel.js"></script>
 
 </head><body>
 <header><h1>Python: Die Lohnsteuertabelle verstehen – Schritt für Schritt</h1><div class="unter">BSIT6B · Softwareentwicklung · Di 08.12.2026, 09:15–10:45 · LS 2 Nettolohnberechnung · Neustart mit kleinen Schritten</div></header>
@@ -44,7 +43,7 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 <p><b>Ziel:</b> Ich erkläre, wie die CSV-Datei aufgebaut ist (Zeile = Lohnstufe, Spalte = Steuerklasse), und baue <code>nettolohn(brutto, stkl)</code>
 aus vier kleinen Funktionen zusammen.</p>
 <p class="klein">Letzte Woche war es zu viel auf einmal. Heute gehen wir in <b>4 Schritten</b> vor. Jeder Schritt hat einen Knopf <b>▶ Ausführen &amp; prüfen</b>:
-Python läuft direkt hier auf der Seite (beim ersten Klick lädt es ca. 10 Sekunden; Internet nötig). Ohne Internet: in Thonny – die CSV gibt es per Knopf ⬇.
+Python läuft direkt hier auf der Seite (es lädt im Hintergrund, sobald die Seite offen ist – auf dem Raspberry Pi bis zu 2 Minuten, Seite nicht neu laden; Internet nötig). Ohne Internet: in Thonny – die CSV gibt es per Knopf ⬇.
 Am Ende der Stunde: unten <b>Absenden</b> → die Datei landet in OneDrive bei der Lehrkraft.</p></section>
 <section class="karte info"><h2>📄 Schritt 0: So sieht die CSV-Datei aus</h2>
 <div class="zwei"><div>
@@ -153,24 +152,24 @@ for k in range(1, 7):
 <p class="klein">Jede Stunde endet mit Absenden – die Datei kommt direkt in OneDrive und zählt für die sonstige Mitarbeit.</p></section>
 <section class="karte abgabe" id="abgabe">
 <h2>📤 Abgeben</h2>
-<p class="klein">Erst alles bearbeiten, dann hier Klasse und Namen auswählen und <b>Absenden</b> drücken.</p>
+<p class="klein">Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe speichern</b> drücken.</p>
 <div class="abg-zeile">
  <label>Klasse<br><select id="abgKl"></select></label>
- <label>Name<br><select id="abgName"></select></label>
+ <label hidden>Name<br><select id="abgName"></select></label>
 </div>
-<div class="abg-zeile" id="abgFrei" hidden>
+<div class="abg-zeile" id="abgFrei">
  <label>Nachname<br><input id="abgNn" autocomplete="off"></label>
  <label>Vorname<br><input id="abgVn" autocomplete="off"></label>
 </div>
 <div class="abg-zeile"><label>Mein Ziel für heute habe ich erreicht:<br><select id="abgSelbst">
 <option value="">– bitte wählen –</option><option>ganz</option><option>teilweise</option><option>noch nicht</option></select></label></div>
 
-<button type="button" id="abgLos" class="gross">📤 Absenden</button>
+<button type="button" id="abgLos" class="gross">💾 Abgabe speichern</button>
 <div id="abgMeld"></div>
 <div id="abgSchritt2" hidden></div>
 </section>
 </main>
-<script>window.LMS_ZIEL = {"BSIT6B": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42647"};</script><script>
+<script>
 const SEITE = {"id": "26-12-08_BSIT6B_Lohnsteuertabelle-Neustart", "titel": "Python: Die Lohnsteuertabelle verstehen – Schritt für Schritt", "fach": "Software", "datum": "2026-12-08", "kurz": "Lohnsteuertabelle", "klassen": ["BSIT6B"], "schluessel": "IHK", "max": 27};
 const NAMEN = {"BSIT6B": []};
 const STARTER = {"k1": "def wert_aus_zeile(zeile_text, nr):\n    teile = ___\n    return ___\n\n\nprint(wert_aus_zeile(\"5126.99;869.00;745.91;479.66;1366.41;1410.66\", 3))\n", "k2": "SPALTE = {___}\n\n\ndef spalte_fuer(stkl):\n    return ___\n\n\nfor k in range(1, 7):\n    print(\"Klasse\", k, \"-> Spalte\", spalte_fuer(k))\n", "k3": "import csv\n\n# ⤵ SPALTE und spalte_fuer aus Schritt 2 hier einfügen\n\n\ndef lohnsteuer(brutto, stkl):\n    steuer = 0\n    with open(\"Lohnsteuertabelle.csv\", encoding=\"utf-8\") as datei:\n        for zeile in csv.reader(datei, delimiter=\";\"):\n            ab = ___\n            if ___:\n                steuer = float(zeile[___])\n    return steuer\n\n\nprint(lohnsteuer(5130, 3))    # soll 479.66 ausgeben\n", "k4": "# ⤵ Code aus Schritt 3 hier einfügen\n\n\ndef nettolohn(brutto, stkl):\n    sv = ___\n    lst = lohnsteuer(brutto, stkl)\n    kist = ___\n    return round(___, 2)\n\n\nprint(nettolohn(5126.99, 1))\nfor k in range(1, 7):\n    print(k, nettolohn(4000, k))\n"};
@@ -217,7 +216,7 @@ function vorabCheck(ta){
 /* ---------- Abgabe ---------- */
 function klassenFuellen(){
   const kl = $('#abgKl'); kl.innerHTML = '<option value="">– Klasse –</option>' + SEITE.klassen.map(k => `<option>${k}</option>`).join('') + '<option value="andere">andere Klasse …</option>';
-  kl.value = lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
+  kl.value = location.pathname.split('/').find(s => SEITE.klassen.includes(s)) || lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
   $('#abgNn').value = lsGet('nn', ''); $('#abgVn').value = lsGet('vn', '');
   kl.onchange = () => { lsSet('klasse', kl.value); namenFuellen(); freiZeigen(); };
   $('#abgName').onchange = () => { lsSet('name', $('#abgName').value); freiZeigen(); };
@@ -229,7 +228,7 @@ function namenFuellen(){
   const k = $('#abgKl').value; const liste = NAMEN[k] || [];
   $('#abgName').innerHTML = '<option value="">– Name –</option>' + liste.map(([n, v]) => `<option value="${escH(n + '|' + v)}">${escH(n)}, ${escH(v)}</option>`).join('') + '<option value="frei">Mein Name fehlt – selbst eintippen</option>';
 }
-function freiZeigen(){ const k = $('#abgKl').value; $('#abgFrei').hidden = !(k === 'andere' || $('#abgName').value === 'frei' || (k && !(NAMEN[k] || []).length)); }
+function freiZeigen(){ $('#abgFrei').hidden = false; }
 function person(){
   let kl = $('#abgKl').value, nn = '', vn = '';
   const nm = $('#abgName').value;
@@ -253,6 +252,17 @@ function meldA(t, art){ $('#abgMeld').innerHTML = `<div class="meld ${art}">${t}
 function herunterladen(name, text, mime){
   const blob = new Blob([text], { type: mime || 'application/json' }); const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+async function speichern(name, text){
+  /* Chromium (Raspberry, PC): Speichern-Dialog -> Schueler waehlt den USB-Stick. Sonst: normaler Download. */
+  if (window.showSaveFilePicker){
+    try {
+      const h = await window.showSaveFilePicker({ suggestedName: name, startIn: 'desktop',
+        types: [{ description: 'Abgabe', accept: { 'application/json': ['.json'] } }] });
+      const w = await h.createWritable(); await w.write(text); await w.close(); return 'stick';
+    } catch (e) { if (e && e.name === 'AbortError') return ''; }
+  }
+  herunterladen(name, text); return 'downloads';
 }
 async function absenden(){
   const p = person();
@@ -313,16 +323,35 @@ $('#pLos').onclick = () => { const l = parseFloat(String($('#pLohn').value).repl
   $('#pAus').innerHTML = !z ? 'Unter 401,99 €: keine Zeile → Lohnsteuer 0.' :
     `Zeile <code>${z.slice(0, 6).join(';')}</code> → Klasse ${k} = Spalte ${SP[k]} → <b>${z[SP[k]]} €</b>`; };
 $('#csvLaden').onclick = () => herunterladen('Lohnsteuertabelle.csv', CSVTEXT, 'text/csv');
-let PY = null, PYL = null;
+window.PY_NACHLADEN = p => p.FS.writeFile('Lohnsteuertabelle.csv', CSVTEXT);
+
+let PY = null, PYL = null, PYT0 = 0;
+const PYURL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 function ladePython(){
   if (PY) return Promise.resolve(PY);
-  if (!PYL) PYL = new Promise((ok, no) => {
-    const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
-    sc.onload = async () => { try { PY = await loadPyodide(); PY.FS.writeFile('Lohnsteuertabelle.csv', CSVTEXT); ok(PY); } catch(e){ PYL = null; no(e); } };
-    sc.onerror = () => { PYL = null; no(new Error('offline')); }; document.head.appendChild(sc);
-  });
+  if (!PYL){ PYT0 = Date.now(); PYL = new Promise((ok, no) => {
+    const sc = document.createElement('script'); sc.src = PYURL + 'pyodide.js';
+    sc.onload = async () => { try { const p = await loadPyodide({ indexURL: PYURL });
+        if (window.PY_NACHLADEN) window.PY_NACHLADEN(p); PY = p; ok(p); } catch(e){ PYL = null; no(e); } };
+    sc.onerror = () => { PYL = null; no(new Error('offline')); }; document.head.appendChild(sc); }); }
   return PYL;
 }
+async function pythonWarten(el, thonny){
+  if (PY) return true;
+  let fertig = false, fehler = null;
+  ladePython().then(() => { fertig = true; }, e => { fertig = true; fehler = e; });
+  while (!fertig){
+    const s = Math.round((Date.now() - PYT0) / 1000);
+    if (s >= 120){ el.textContent = '⏳ Python lädt immer noch (' + s + ' s). Bitte gleich noch einmal drücken – NICHT die Seite neu laden.\n\nSchneller geht es in Thonny: ' + thonny; return false; }
+    el.textContent = '⏳ Python wird geladen … ' + s + ' s\nAuf dem Raspberry Pi dauert das beim ersten Mal 30 Sekunden bis 2 Minuten.\nBitte warten und die Seite NICHT neu laden – danach geht es sofort.';
+    await new Promise(r => setTimeout(r, 1000));
+  }
+  if (fehler){ el.textContent = '⚠ Python konnte im Browser nicht geladen werden (kein Internet oder gesperrt).\nSo geht es trotzdem: ' + thonny + '\nAbgeben geht auch ohne Test – bewertet wird auf dem Lehrer-PC.'; return false; }
+  return true;
+}
+const THONNY = 'Code markieren (Strg + A) und kopieren (Strg + C) → Menü → Entwicklung → Thonny → einfügen (Strg + V) → F5. Danach hier auf der Seite weitermachen.';
+window.addEventListener('load', () => setTimeout(() => ladePython().catch(() => {}), 1500));
+
 const LAUF = `
 import sys, io, json, contextlib, builtins
 builtins.input = lambda *a: "0"
@@ -349,8 +378,10 @@ document.addEventListener('click', async e => {
     nach.value = nach.value.replace(/# ⤵[^\n]*\n/, rein.trim() + '\n'); nach.dispatchEvent(new Event('input')); }
   const b = e.target.closest('[data-pyrun]'); if (!b) return;
   const aid = b.dataset.pyrun, ta = $(`textarea[data-aufgabe="${aid}"]`), aus = $('#pa-' + aid);
-  aus.hidden = false; aus.textContent = PY ? 'läuft …' : 'Python wird geladen (beim ersten Mal ca. 10 Sekunden) …'; b.disabled = true;
+  aus.hidden = false; b.disabled = true;
   try {
+    if (!(await pythonWarten(aus, 'CSV oben per ⬇ herunterladen und in denselben Ordner wie lohn.py legen. ' + THONNY))) return;
+    aus.textContent = 'läuft …';
     const py = await ladePython();
     py.globals.set('CODE', ta.value); py.globals.set('TESTS', JSON.stringify(PYTESTS[aid]));
     const [ausgabe, erg] = JSON.parse(await py.runPythonAsync(LAUF));
