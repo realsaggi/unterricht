@@ -2,8 +2,12 @@
 <title>Unterricht bei Herrn Sagorski</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' aria-hidden='true'><rect x='4' y='8' width='56' height='42' rx='6' fill='%230b1220' stroke='%2338bdf8' stroke-width='3'/><circle cx='12' cy='15' r='2' fill='%23f87171'/><circle cx='18' cy='15' r='2' fill='%23fbbf24'/><circle cx='24' cy='15' r='2' fill='%2334d399'/><path d='M22 26l-7 7 7 7M42 26l7 7-7 7M36 23l-8 20' fill='none' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><rect x='24' y='52' width='16' height='4' rx='2' fill='%2338bdf8'/></svg>">
 <style>
 :root{--blau:#38bdf8;--gruen:#34d399}
-body{margin:0;font:17px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:#eef2f7;color:#1d2330}
-header{background:radial-gradient(circle at 85% 20%,#1e3a5f 0,#0b1220 60%);color:#fff;padding:22px 20px 26px;position:relative;overflow:hidden}
+body{margin:0;font:17px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:#050a08;color:#1d2330}
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+header,main{position:relative;z-index:1}
+header{background:linear-gradient(180deg,rgba(5,10,8,.92),rgba(5,10,8,.75));color:#fff;padding:22px 20px 26px;overflow:hidden;
+border-bottom:1px solid rgba(52,211,153,.35)}
+.fuss{color:#9fb3a8 !important}
 header:after{content:"01001000 01101001 00100001  print('Hallo BTI!')  { }  </>  if x: ...  01010000 01111001";position:absolute;right:-20px;bottom:4px;
 font:12px/1 ui-monospace,Consolas,monospace;color:rgba(56,189,248,.18);white-space:nowrap}
 .kopf{max-width:900px;margin:0 auto;display:flex;gap:16px;align-items:center}
@@ -20,13 +24,14 @@ box-shadow:0 2px 6px rgba(0,0,0,.08);transition:transform .15s,box-shadow .15s;d
 .kachel em{font-style:normal;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 9px;margin-top:4px}
 em.lms{background:#dbeafe;color:#0b57d0}em.stick{background:#dcfce7;color:#15803d}
 .unten{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:18px}@media(max-width:640px){.unten{grid-template-columns:1fr}}
-.witz,.links{background:#0b1220;color:#e2e8f0;border-radius:14px;padding:14px 16px}
+.witz,.links{background:rgba(11,18,32,.92);color:#e2e8f0;border-radius:14px;padding:14px 16px;border:1px solid rgba(52,211,153,.35)}
 .witz h2,.links h2{margin:0 0 6px;font-size:1rem;color:var(--blau)}
 #witz{min-height:3em}
 button,.links a{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:var(--blau);color:#0b1220;
 text-decoration:none;display:inline-block;margin:4px 6px 0 0}.links a.py{background:#fde047}
 .fuss{color:#5c6475;font-size:.85rem;text-align:center;margin-top:18px}
 </style></head><body>
+<canvas id="matrix" aria-hidden="true"></canvas>
 <header><div class="kopf"><svg viewBox='0 0 64 64' width='56' height='56' aria-hidden='true'><rect x='4' y='8' width='56' height='42' rx='6' fill='#0b1220' stroke='#38bdf8' stroke-width='3'/><circle cx='12' cy='15' r='2' fill='#f87171'/><circle cx='18' cy='15' r='2' fill='#fbbf24'/><circle cx='24' cy='15' r='2' fill='#34d399'/><path d='M22 26l-7 7 7 7M42 26l7 7-7 7M36 23l-8 20' fill='none' stroke='#38bdf8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><rect x='24' y='52' width='16' height='4' rx='2' fill='#38bdf8'/></svg><div><h1>Unterricht bei Herrn Sagorski</h1>
 <div class="term">&gt; BTI Neuss · Klasse wählen und loslegen <b></b></div></div></div></header>
 <main>
@@ -34,15 +39,35 @@ text-decoration:none;display:inline-block;margin:4px 6px 0 0}.links a.py{backgro
 Danach immer über das Lesezeichen hierher kommen und die eigene Klasse anklicken. Nur diese Übersicht speichern, nicht die Klassenseite.</p>
 <div class="gitter"><a class='kachel' href='AVOT6A/'><span class='sym'>🧭</span><b>AVOT6A</b><small>Ausbildungsvorbereitung</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='AVOT6B/'><span class='sym'>🧭</span><b>AVOT6B</b><small>Ausbildungsvorbereitung</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='AVOT6C/'><span class='sym'>🧭</span><b>AVOT6C</b><small>Ausbildungsvorbereitung</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='AVOT6D/'><span class='sym'>🧭</span><b>AVOT6D</b><small>Ausbildungsvorbereitung</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='AVOT6E/'><span class='sym'>🧭</span><b>AVOT6E</b><small>Ausbildungsvorbereitung</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='B2E6A/'><span class='sym'>🤖</span><b>B2E6A</b><small>Physical Computing</small><em class='lms'>Abgabe LMS</em></a><a class='kachel' href='B2M6A/'><span class='sym'>🤖</span><b>B2M6A</b><small>Physical Computing</small><em class='lms'>Abgabe LMS</em></a><a class='kachel' href='BFHE6A/'><span class='sym'>⚡</span><b>BFHE6A</b><small>Elektrotechnik</small><em class='lms'>Abgabe LMS</em></a><a class='kachel' href='BFHE6B/'><span class='sym'>⚡</span><b>BFHE6B</b><small>Elektrotechnik</small><em class='lms'>Abgabe LMS</em></a><a class='kachel' href='BFHI5AB/'><span class='sym'>🖥️</span><b>BFHI5AB</b><small>Informatik</small><em class='lms'>Abgabe LMS</em></a><a class='kachel' href='BSEH4B/'><span class='sym'>🔌</span><b>BSEH4B</b><small>Elektronik</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='BSEH5B/'><span class='sym'>🔌</span><b>BSEH5B</b><small>Elektronik</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='BSEH6B/'><span class='sym'>🔌</span><b>BSEH6B</b><small>Elektronik</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='BSHI5A/'><span class='sym'>🔧</span><b>BSHI5A</b><small>Anlagenmechanik SHK</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='BSHI6A/'><span class='sym'>🔧</span><b>BSHI6A</b><small>Anlagenmechanik SHK</small><em class='stick'>Abgabe Stick</em></a><a class='kachel' href='BSIT6A/'><span class='sym'>💻</span><b>BSIT6A</b><small>Fachinformatik</small><em class='lms'>Abgabe LMS</em></a><a class='kachel' href='BSIT6B/'><span class='sym'>💻</span><b>BSIT6B</b><small>Fachinformatik</small><em class='lms'>Abgabe LMS</em></a></div>
 <div class="unten">
- <section class="witz"><h2>😄 IT-Witz des Tages</h2><div id="witz"></div><button type="button" id="weiter">🎲 Noch einer</button></section>
+ <section class="witz"><h2>😄 Zufalls-IT-Witz</h2><div id="witz"></div><button type="button" id="weiter">🎲 Noch einer</button></section>
  <section class="links"><h2>🚀 Zum Üben</h2>
   <a class="py" href="https://docs.python.org/de/3/tutorial/" target="_blank" rel="noopener">🐍 Python-Tutorial</a>
   <a href="https://172686.logineonrw-lms.de/my/courses.php" target="_blank" rel="noopener">🎓 Zum LMS</a></section>
 </div>
-<p class="fuss">Stand 08.12.2026 · keine Namen, keine Cookies – nur Unterricht</p>
+<p class="fuss">Stand 09.12.2026 · keine Namen, keine Cookies – nur Unterricht</p>
 </main>
 <script>
-const W = ["Es gibt 10 Arten von Menschen: die, die Binärzahlen verstehen, und die anderen.", "Warum verwechseln Programmierer Halloween und Weihnachten? Weil OCT 31 = DEC 25.", "Mein Code läuft nicht – mein Code läuft. Warum? Beides weiß ich nicht.", "Ein Bug kommt selten allein. Meistens bringt er seine Freunde mit.", "Python ist nach einer Comedy-Gruppe benannt – nicht nach der Schlange. 🐍", "Kaffee rein, Code raus. Das EVA-Prinzip für Programmierer.", "„Bei mir funktioniert's!“ – der älteste Satz der Informatik.", "Strg + Z ist der beste Freund aller Menschen.", "Ein Semikolon vergessen und der ganze Tag ist gelaufen. Zum Glück braucht Python keins.", "while (müde) { kaffee(); } – leider eine Endlosschleife.", "Der Raspberry Pi heißt nicht so, weil man ihn essen kann. Bitte nicht reinbeißen. 🍓", "Es gibt nur zwei schwierige Dinge in der Informatik: Namen ausdenken, Cache leeren und Off-by-one-Fehler."]; let i = Math.floor(Date.now() / 864e5) % W.length;
-const zeig = () => document.getElementById('witz').textContent = W[i];
-document.getElementById('weiter').onclick = () => { i = (i + 1) % W.length; zeig(); }; zeig();
+// Witze: zufaellig gemischt, keine Wiederholung, bis alle einmal dran waren
+const W = ["Es gibt 10 Arten von Menschen: die, die Binärzahlen verstehen, und die anderen.", "Warum verwechseln Programmierer Halloween und Weihnachten? Weil OCT 31 = DEC 25.", "Mein Code läuft nicht – mein Code läuft. Warum? Beides weiß ich nicht.", "Ein Bug kommt selten allein. Meistens bringt er seine Freunde mit.", "Python ist nach einer Comedy-Gruppe benannt – nicht nach der Schlange. 🐍", "Kaffee rein, Code raus. Das EVA-Prinzip für Programmierer.", "„Bei mir funktioniert's!“ – der älteste Satz der Informatik.", "Strg + Z ist der beste Freund aller Menschen.", "Ein Semikolon vergessen und der ganze Tag ist gelaufen. Zum Glück braucht Python keins.", "while (müde) { kaffee(); } – leider eine Endlosschleife.", "Der Raspberry Pi heißt nicht so, weil man ihn essen kann. Bitte nicht reinbeißen. 🍓", "Es gibt nur zwei schwierige Dinge in der Informatik: Namen ausdenken, Cache leeren und Off-by-one-Fehler.", "Warum gehen Programmierer nie in den Wald? Zu viele Bäume, und keiner ist balanciert. 🌳", "Ein SQL-Befehl geht in eine Bar, sieht zwei Tabellen und fragt: „Darf ich mich JOINen?“", "Wie nennt man einen Informatiker, der aus dem Fenster schaut? Einen Window-Manager.", "Mein Passwort ist „falsch“. Wenn ich es vergesse, sagt der Computer es mir.", "Warum war der Computer erkältet? Er hatte zu viele Fenster offen. 🤧", "Was macht ein Pirat am Computer? Er drückt die Enter-Taste … Arrr! 🏴‍☠️", "Der kürzeste Programmierer-Witz: „Ist gleich fertig.“", "Wie viele Programmierer braucht man, um eine Glühbirne zu wechseln? Keinen – das ist ein Hardware-Problem. 💡", "Ich habe einen Witz über UDP. Aber ob er ankommt, ist mir egal.", "Ich würde dir einen Witz über TCP erzählen – aber erst, wenn du bestätigst, dass du bereit bist.", "Warum mögen Programmierer dunkle Bildschirme? Weil Licht Bugs anzieht. 🐞", "Debuggen ist wie ein Krimi, in dem man selbst der Täter ist. 🔍", "Ein Array geht zum Arzt: „Ich habe Probleme mit meinem Index.“ – „Fangen wir bei null an.“", "Warum hat der Roboter Urlaub genommen? Er musste mal abschalten. 🤖", "Mein Computer und ich haben viel gemeinsam: Ohne Strom läuft bei uns beiden nichts. ⚡", "Elektriker-Weisheit: Wer nicht weiß, wo Plus und Minus ist, sollte es nicht ausprobieren. 🔌", "Ohm sagt: Wer Widerstand leistet, bekommt weniger Strom.", "Warum war das Kabel so entspannt? Es war gut geerdet.", "Zwei Elektronen treffen sich. Fragt das eine: „Bist du sicher, dass du negativ bist?“ – „Ganz sicher.“", "Ein Byte trifft ein anderes Byte: „Bist du krank?“ – „Nein, mir ist nur ein bisschen bitter.“", "Was ist die Lieblingsmusik von Programmierern? Algo-Rhythmus. 🎵", "Warum hat die Funktion die Party verlassen? Sie hatte schon ihr return.", "„Haben Sie es schon mit Aus- und wieder Einschalten versucht?“ – funktioniert erstaunlich oft.", "Eine Endlosschleife ist wie Montagmorgen: Sie hört einfach nicht auf. 🔁", "Warum hat der Computer keine Angst? Er hat ein Antivirus und gute Firewalls. 🛡️", "Rekursion verstehen: siehe „Rekursion verstehen“.", "Programmierer-Diät: Nur Bytes, keine Megabytes.", "Was sagt die 0 zur 8? „Schicker Gürtel!“", "Der Router hat Schluss gemacht. Es gab einfach keine Verbindung mehr. 📶", "Warum sind Informatiker so gut im Umzug? Sie kennen sich mit Kopieren und Einfügen aus. 📦", "Kommentare im Code sind wie Notizen im Heft: Wer keine macht, versteht es morgen selbst nicht mehr. 📝", "Eine Variable ohne guten Namen ist wie ein Karton ohne Aufschrift: Viel Glück beim Suchen!", "Warum steht der Lehrer auf Python? Weil Einrückung endlich Pflicht ist.", "Was ist das Lieblingsessen einer Festplatte? Chips. 🍟", "Warum hat der Lötkolben keine Freunde? Er ist immer so heiß drauf. 🔥", "In der Matrix gibt es keinen Löffel – aber in der Kantine zum Glück schon. 🥄", "Folge dem weißen Kaninchen … oder einfach dem Lesezeichen mit Strg + D. 🐇", "Rote Pille oder blaue Pille? Ich nehme Grün – wie die Zeichen im Terminal. 💊"]; let stapel = [], letzter = null;
+const ziehe = () => {
+  if (!stapel.length) { stapel = W.map((_, n) => n); for (let a = stapel.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [stapel[a], stapel[b]] = [stapel[b], stapel[a]]; }
+    if (stapel[stapel.length - 1] === letzter) stapel.unshift(stapel.pop()); }
+  letzter = stapel.pop(); document.getElementById('witz').textContent = W[letzter];
+};
+document.getElementById('weiter').onclick = ziehe; ziehe();
+// Matrix-Regen im Hintergrund (ruhig, bei "weniger Bewegung" nur stehend)
+(() => {
+  const c = document.getElementById('matrix'), x = c.getContext('2d');
+  const Z = '01アイウエオカキクケコサシスセソタチツテト<>/{}=;+*#BTI'.split(''), F = 16; let sp = [];
+  const neu = () => { c.width = innerWidth; c.height = innerHeight; sp = Array(Math.ceil(c.width / F)).fill(0).map(() => Math.random() * c.height / F);
+    x.fillStyle = '#050a08'; x.fillRect(0, 0, c.width, c.height); };
+  const schritt = () => {
+    x.fillStyle = 'rgba(5,10,8,.08)'; x.fillRect(0, 0, c.width, c.height); x.font = F + 'px Consolas,monospace';
+    sp.forEach((y, n) => { x.fillStyle = Math.random() < .03 ? '#d1fae5' : '#22c55e'; x.fillText(Z[Math.floor(Math.random() * Z.length)], n * F, y * F);
+      sp[n] = (y * F > c.height && Math.random() > .975) ? 0 : y + 1; });
+  };
+  neu(); addEventListener('resize', neu);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { for (let k = 0; k < 60; k++) schritt(); }
+  else setInterval(() => { if (!document.hidden) schritt(); }, 70);
+})();
 </script></body></html>
