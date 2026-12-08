@@ -118,7 +118,7 @@ function vorabCheck(ta){
 /* ---------- Abgabe ---------- */
 function klassenFuellen(){
   const kl = $('#abgKl'); kl.innerHTML = '<option value="">– Klasse –</option>' + SEITE.klassen.map(k => `<option>${k}</option>`).join('') + '<option value="andere">andere Klasse …</option>';
-  kl.value = lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
+  kl.value = location.pathname.split('/').find(s => SEITE.klassen.includes(s)) || lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
   $('#abgNn').value = lsGet('nn', ''); $('#abgVn').value = lsGet('vn', '');
   kl.onchange = () => { lsSet('klasse', kl.value); namenFuellen(); freiZeigen(); };
   $('#abgName').onchange = () => { lsSet('name', $('#abgName').value); freiZeigen(); };
@@ -208,7 +208,8 @@ async function absenden(){
 }
 window.addEventListener('DOMContentLoaded', () => {
   merkenLaden(); klassenFuellen(); $('#abgLos').onclick = absenden;
-  const knopf = () => { const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test($('#abgKl').value);
+  const knopf = () => { const kv = $('#abgKl').value || location.pathname.split('/').find(s => /^(AVOT|BSEH|BSHI|BSIT|BFHE|BFHI|B2E|B2M)\w*$/.test(s)) || '';
+    const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(kv);
     $('#abgLos').textContent = lms ? '📄 Datei erstellen' : '💾 Auf dem Stick speichern';
     $('#abgLos').title = lms ? 'Datei erstellen und danach im LMS hochladen' : 'Im Speichern-Fenster links den USB-Stick auswählen'; };
   $('#abgKl').addEventListener('change', knopf); knopf();

@@ -135,18 +135,19 @@ function vorabCheck(ta){
 /* ---------- Abgabe ---------- */
 function klassenFuellen(){
   const kl = $('#abgKl'); kl.innerHTML = '<option value="">– Klasse –</option>' + SEITE.klassen.map(k => `<option>${k}</option>`).join('') + '<option value="andere">andere Klasse …</option>';
-  kl.value = lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
+  kl.value = location.pathname.split('/').find(s => SEITE.klassen.includes(s)) || lsGet('klasse', ''); namenFuellen(); $('#abgName').value = lsGet('name', ''); freiZeigen();
   $('#abgNn').value = lsGet('nn', ''); $('#abgVn').value = lsGet('vn', '');
   kl.onchange = () => { lsSet('klasse', kl.value); namenFuellen(); freiZeigen(); };
   $('#abgName').onchange = () => { lsSet('name', $('#abgName').value); freiZeigen(); };
   $('#abgNn').oninput = () => lsSet('nn', $('#abgNn').value); $('#abgVn').oninput = () => lsSet('vn', $('#abgVn').value);
   $('#abgSelbst').value = lsGet('selbst', ''); $('#abgSelbst').onchange = () => lsSet('selbst', $('#abgSelbst').value);
+  if ($('#abgGruppe')){ $('#abgGruppe').value = lsGet('gruppe', ''); $('#abgGruppe').onchange = () => lsSet('gruppe', $('#abgGruppe').value); }
 }
 function namenFuellen(){
   const k = $('#abgKl').value; const liste = NAMEN[k] || [];
   $('#abgName').innerHTML = '<option value="">– Name –</option>' + liste.map(([n, v]) => `<option value="${escH(n + '|' + v)}">${escH(n)}, ${escH(v)}</option>`).join('') + '<option value="frei">Mein Name fehlt – selbst eintippen</option>';
 }
-function freiZeigen(){ const k = $('#abgKl').value; $('#abgFrei').hidden = !(k === 'andere' || $('#abgName').value === 'frei' || (k && !(NAMEN[k] || []).length)); }
+function freiZeigen(){ $('#abgFrei').hidden = false; }
 function person(){
   let kl = $('#abgKl').value, nn = '', vn = '';
   const nm = $('#abgName').value;
@@ -170,6 +171,17 @@ function meldA(t, art){ $('#abgMeld').innerHTML = `<div class="meld ${art}">${t}
 function herunterladen(name, text, mime){
   const blob = new Blob([text], { type: mime || 'application/json' }); const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+async function speichern(name, text){
+  /* Chromium (Raspberry, PC): Speichern-Dialog -> Schueler waehlt den USB-Stick. Sonst: normaler Download. */
+  if (window.showSaveFilePicker){
+    try {
+      const h = await window.showSaveFilePicker({ suggestedName: name, startIn: 'desktop',
+        types: [{ description: 'Abgabe', accept: { 'application/json': ['.json'] } }] });
+      const w = await h.createWritable(); await w.write(text); await w.close(); return 'stick';
+    } catch (e) { if (e && e.name === 'AbortError') return ''; }
+  }
+  herunterladen(name, text); return 'downloads';
 }
 async function absenden(){
   const p = person();
@@ -213,7 +225,8 @@ async function absenden(){
 }
 window.addEventListener('DOMContentLoaded', () => {
   merkenLaden(); klassenFuellen(); $('#abgLos').onclick = absenden;
-  const knopf = () => { const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test($('#abgKl').value);
+  const knopf = () => { const kv = $('#abgKl').value || location.pathname.split('/').find(s => /^(AVOT|BSEH|BSHI|BSIT|BFHE|BFHI|B2E|B2M)\w*$/.test(s)) || '';
+    const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(kv);
     $('#abgLos').textContent = lms ? '📄 Datei erstellen' : '💾 Auf dem Stick speichern';
     $('#abgLos').title = lms ? 'Datei erstellen und danach im LMS hochladen' : 'Im Speichern-Fenster links den USB-Stick auswählen'; };
   $('#abgKl').addEventListener('change', knopf); knopf();

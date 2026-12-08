@@ -306,7 +306,8 @@ async function absenden(){
 }
 window.addEventListener('DOMContentLoaded', () => {
   merkenLaden(); klassenFuellen(); $('#abgLos').onclick = absenden;
-  const knopf = () => { const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test($('#abgKl').value);
+  const knopf = () => { const kv = $('#abgKl').value || location.pathname.split('/').find(s => /^(AVOT|BSEH|BSHI|BSIT|BFHE|BFHI|B2E|B2M)\w*$/.test(s)) || '';
+    const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(kv);
     $('#abgLos').textContent = lms ? '📄 Datei erstellen' : '💾 Auf dem Stick speichern';
     $('#abgLos').title = lms ? 'Datei erstellen und danach im LMS hochladen' : 'Im Speichern-Fenster links den USB-Stick auswählen'; };
   $('#abgKl').addEventListener('change', knopf); knopf();
