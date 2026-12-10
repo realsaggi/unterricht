@@ -210,6 +210,16 @@ async function absenden(){
     : `<div class="schritt"><b>Schritt 2 – Stick abgeben:</b> ${ort === 'stick' ? 'Die Datei liegt jetzt auf dem Stick.' : 'Datei <code>' + escH(name) + '</code> aus <b>Downloads</b> auf den USB-Stick kopieren.'}
        Bringen Sie den Stick zur Lehrkraft. <b>Erst dann</b> zählt Ihre Abgabe.
        <p class="klein">Liegt auf dem Stick eine Datei <i>…_Rueckmeldung.html</i> mit Ihrem Namen? Öffnen, lesen – danach dürfen Sie sie löschen.</p></div>`;
+  /* seit 10.12.2026: immer auch Abgabe per E-Mail an die Schul-Adresse der Lehrkraft moeglich */
+  const MAIL_LEHRKRAFT = 'sag@btineuss.de';
+  const mailBetreff = 'Abgabe ' + p.klasse + ' – ' + p.nachname + ', ' + p.vorname + ' – ' + (SEITE.titel || SEITE.kurz);
+  const mailText = 'Guten Tag Herr Sagorski,\n\nim Anhang meine Abgabe: ' + name + '\n\nViele Grüße\n' + p.vorname + ' ' + p.nachname + ' (' + p.klasse + ')';
+  s2.innerHTML += `<div class="schritt"><b>Oder per E-Mail abgeben:</b> Sie können die Datei auch jederzeit per E-Mail an
+     <b>${MAIL_LEHRKRAFT}</b> schicken.
+     <p><a class="gross" href="mailto:${MAIL_LEHRKRAFT}?subject=${encodeURIComponent(mailBetreff)}&body=${encodeURIComponent(mailText)}" style="display:inline-block;text-decoration:none">✉ E-Mail an die Lehrkraft erstellen</a></p>
+     <p class="klein">Die E-Mail öffnet sich mit Betreff und Text. <b>Wichtig:</b> Die Datei <code>${escH(name)}</code>
+     (Ordner ${ort === 'stick' ? 'den Sie gewählt haben' : '<b>Downloads</b>'}) selbst als <b>Anhang</b> hinzufügen (📎 Büroklammer), dann senden.
+     Öffnet sich kein Mailprogramm? Dann in Ihrem Mail-Konto (z. B. am Handy) eine neue Mail an ${MAIL_LEHRKRAFT} schreiben und die Datei anhängen.</p></div>`;
   if (typeof nachAbgabe === 'function') nachAbgabe(d);
 }
 window.addEventListener('DOMContentLoaded', () => {
