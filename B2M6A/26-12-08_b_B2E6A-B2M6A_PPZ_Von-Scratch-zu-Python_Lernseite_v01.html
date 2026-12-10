@@ -273,7 +273,7 @@ Nennen Sie für beides den Scratch-Block und die Python-Zeile.</div><textarea da
 <div id="abgSchritt2" hidden></div>
 </section>
 </main>
-<script>window.LMS_ZIEL = {"B2M6A": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42683"};</script><script>
+<script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {"B2M6A": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42683"};</script><script>
 const SEITE = {"id": "26-12-08_B2EM_Python-Ampel", "titel": "Von Scratch zu Python – die Ampel", "fach": "PPZ", "datum": "2026-12-08", "kurz": "Python-Ampel", "klassen": ["B2E6A", "B2M6A"], "schluessel": "HoeHa", "max": 25};
 const NAMEN = {"B2E6A": [], "B2M6A": []};
 const STARTER = {"k1": "name = \"Ampel-Profi\"\npunkte = 0\npunkte = punkte + 10\n# ✏️ hier noch zweimal 10 dazurechnen\n\nprint(\"Hallo\", name)\nprint(\"Punkte:\", punkte)\n", "k2": "import RPi.GPIO as GPIO\nimport time\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(25, GPIO.OUT)\n\n# ✏️ dreimal blinken lassen\nGPIO.output(25, 1)\ntime.sleep(0.5)\nGPIO.output(25, 0)\ntime.sleep(0.5)\n\nGPIO.cleanup()\n", "k3": "import RPi.GPIO as GPIO\nimport time\n\nROT = 8\nGELB = 7\nGRUEN = 12\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(ROT, GPIO.OUT)\nGPIO.setup(GELB, GPIO.OUT)\nGPIO.setup(GRUEN, GPIO.OUT)\n\nwhile True:\n    # Grünphase\n    GPIO.output(ROT, 0)\n    GPIO.output(GELB, 0)\n    GPIO.output(GRUEN, 1)\n    time.sleep(2)\n    # ✏️ Gelbphase: grün aus, gelb an, 1 Sekunde warten\n\n    # ✏️ Rotphase: gelb aus, rot an, 2 Sekunden warten\n\n    # ✏️ Rot+Gelb: gelb zusätzlich an, 1 Sekunde warten\n\n", "k4": "import RPi.GPIO as GPIO\nimport time\n\nROT, GELB, GRUEN, BLAU, TASTER = 8, 7, 12, 24, 23\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup([ROT, GELB, BLAU], GPIO.OUT, initial=0)\nGPIO.setup(GRUEN, GPIO.OUT, initial=1)\nGPIO.setup(TASTER, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)\n\nwhile True:\n    if GPIO.input(TASTER) == 1:\n        # ✏️ Gelb, Rot mit blauem Blinken (for-Schleife), Rot+Gelb, Grün\n        pass\n    time.sleep(0.05)\n", "k5": "import RPi.GPIO as GPIO\nimport time\n\nLEDS = [24, 8, 7, 12]\n\nGPIO.setmode(GPIO.BCM)\nfor pin in LEDS:\n    GPIO.setup(pin, GPIO.OUT, initial=0)\n\n# ✏️ 5-mal: jede LED aus der Liste kurz an und wieder aus\n\nGPIO.cleanup()\n"};
@@ -368,6 +368,27 @@ async function speichern(name, text){
   }
   herunterladen(name, text); return 'downloads';
 }
+/* seit 10.12.2026: immer auch Abgabe per E-Mail an die Schul-Adresse der Lehrkraft moeglich */
+function mailKasten(s2, p, name, ort){
+  const MAIL_LEHRKRAFT = 'sag@btineuss.de';
+  const mailBetreff = 'Abgabe ' + p.klasse + ' – ' + p.nachname + ', ' + p.vorname + ' – ' + (SEITE.titel || SEITE.kurz);
+  const mailText = 'Guten Tag Herr Sagorski,\n\nim Anhang meine Abgabe: ' + name + '\n\nViele Grüße\n' + p.vorname + ' ' + p.nachname + ' (' + p.klasse + ')';
+  s2.innerHTML += `<div class="schritt"><b>Oder per E-Mail abgeben:</b> Sie können die Datei auch jederzeit per E-Mail an
+     <b>${MAIL_LEHRKRAFT}</b> schicken.
+     <p><a class="gross" href="mailto:${MAIL_LEHRKRAFT}?subject=${encodeURIComponent(mailBetreff)}&body=${encodeURIComponent(mailText)}" style="display:inline-block;text-decoration:none">✉ E-Mail an die Lehrkraft erstellen</a></p>
+     <p class="klein">Die E-Mail öffnet sich mit Betreff und Text. <b>Wichtig:</b> Die Datei <code>${escH(name)}</code>
+     (Ordner ${ort === 'stick' ? 'den Sie gewählt haben' : '<b>Downloads</b>'}) selbst als <b>Anhang</b> hinzufügen (📎 Büroklammer), dann senden.
+     Öffnet sich kein Mailprogramm? Dann in Ihrem Mail-Konto (z. B. am Handy) eine neue Mail an ${MAIL_LEHRKRAFT} schreiben und die Datei anhängen.</p></div>`;
+}
+/* Mit Forms-Briefkasten heisst der Knopf "Abgabe abschicken" (laeuft nach der Standard-Beschriftung) */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.FORMS_ZIEL) return;
+  const f = () => setTimeout(() => { const b = $('#abgLos'); if (!b) return;
+    b.textContent = '📨 Abgabe abschicken'; b.title = 'Abgabe direkt an die Lehrkraft schicken'; }, 0);
+  f(); const kl = $('#abgKl'); if (kl) kl.addEventListener('change', f);
+  const hin = document.querySelector('#abgabe p.klein');
+  if (hin) hin.innerHTML = 'Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe abschicken</b> drücken.';
+});
 async function absenden(){
   const p = person();
   if (!p.klasse) return meldA('Bitte zuerst Ihre <b>Klasse</b> auswählen.', 'schlecht');
@@ -390,13 +411,57 @@ async function absenden(){
   if (f){ if (f.size > 15 * 1024 * 1024) return meldA('Die angehängte Datei ist größer als 15 MB.', 'schlecht');
     d.anhang = { name: f.name, groesse: f.size, base64: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }) }; }
   const name = [new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(2, 10), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_') + '.abgabe.json';
+  const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(p.klasse);
+  const ziel = (window.LMS_ZIEL || {})[p.klasse] || 'https://172686.logineonrw-lms.de/my/courses.php';
+  const s2 = $('#abgSchritt2');
+  /* Forms-Briefkasten (seit 10.12.2026 fuer alle Klassen): Abgabe gepackt (gzip+base64url) in ein vorausgefuelltes
+     Microsoft-Forms-Formular im Schulkonto; Power Automate legt jede Antwort als Datei in OneDrive Abgaben\_Eingang.
+     Dann KEIN Speichern-Fenster: Hauptweg ist der Knopf zum Formular, Datei speichern nur noch als Ausweichweg. */
+  const FZ = window.FORMS_ZIEL;
+  let link = '';
+  if (FZ && FZ.url && window.CompressionStream){
+    try {
+      const roh = new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'));
+      const buf = new Uint8Array(await new Response(roh).arrayBuffer()); let bin = '';
+      for (let k = 0; k < buf.length; k += 8192) bin += String.fromCharCode.apply(null, buf.subarray(k, k + 8192));
+      const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), teile = [];
+      for (let k = 0; k < b64.length; k += FZ.stueck) teile.push(b64.slice(k, k + FZ.stueck));
+      if (teile.length <= FZ.daten.length){
+        const enc = encodeURIComponent;
+        const q = [[FZ.klasse, p.klasse], [FZ.name, p.nachname + ', ' + p.vorname], [FZ.datei, name.replace(/\.abgabe\.json$/, '')]]
+          .concat(teile.map((t, k) => [FZ.daten[k], t]));
+        link = FZ.url + '&' + q.map(([a, b]) => a + '=' + enc(b)).join('&');
+      }
+    } catch (e) { link = ''; }
+  }
+  if (link){
+    lsSet('abgegeben', new Date().toLocaleString('de-DE'));
+    meldA('✅ Fast geschafft – jetzt noch <b>Schritt 2</b>: grünen Knopf drücken und im Formular <b>„Absenden“</b> klicken.', 'gut');
+    s2.hidden = false;
+    s2.innerHTML = `<div class="schritt" style="border:3px solid #2E7D32"><b>Schritt 2 – abschicken:</b>
+      <p><a class="gross" href="${link}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#2E7D32;color:#fff">📨 Abgabe abschicken</a></p>
+      <ol><li>Es öffnet sich ein Microsoft-Formular, <b>schon ausgefüllt</b> – nichts ändern, keine Anmeldung nötig.</li>
+      <li>Unten auf <b>„Absenden“</b> klicken. Erscheint „Ihre Antwort wurde gesendet“, ist Ihre Abgabe angekommen.</li></ol>
+      <p class="klein">Etwas geändert? Einfach noch einmal abgeben – die neueste Abgabe zählt.</p></div>
+      <div class="schritt"><b>Klappt das Formular nicht?</b> Dann die Abgabe als Datei speichern und ${lms ? 'im LMS hochladen' : 'auf den USB-Stick der Lehrkraft bringen'} oder per E-Mail schicken.
+      <p><button type="button" id="abgDateiLos" class="gross" style="background:#555">💾 Abgabe als Datei speichern</button></p></div>`;
+    $('#abgDateiLos').onclick = async () => {
+      const ort = await speichern(name, JSON.stringify(d, null, 1));
+      if (!ort) return;
+      $('#abgDateiLos').closest('.schritt').innerHTML = '<b>✅ Gespeichert:</b> <code>' + escH(name) + '</code>'
+        + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.')
+        + (lms ? ` <a href="${ziel}" target="_blank" rel="noopener">LMS öffnen</a> und dort hochladen` : ' Bringen Sie die Datei auf dem Stick zur Lehrkraft')
+        + ' – oder per E-Mail (siehe unten).';
+    };
+    mailKasten(s2, p, name, 'downloads');
+    if (typeof nachAbgabe === 'function') nachAbgabe(d);
+    return;
+  }
   const ort = await speichern(name, JSON.stringify(d, null, 1));
   if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe speichern</b> drücken.', 'schlecht');
   lsSet('abgegeben', new Date().toLocaleString('de-DE'));
-  const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(p.klasse);
-  const ziel = (window.LMS_ZIEL || {})[p.klasse] || 'https://172686.logineonrw-lms.de/my/courses.php';
   meldA('✅ Gespeichert: <b>' + escH(name) + '</b>' + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.'), 'gut');
-  const s2 = $('#abgSchritt2'); s2.hidden = false;
+  s2.hidden = false;
   s2.innerHTML = lms
     ? `<div class="schritt"><b>Schritt 2 – im LMS hochladen:</b>
        <p><a class="gross" href="${ziel}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">🔑 LMS öffnen – Abgabe dieser Stunde</a></p>
@@ -406,39 +471,7 @@ async function absenden(){
     : `<div class="schritt"><b>Schritt 2 – Stick abgeben:</b> ${ort === 'stick' ? 'Die Datei liegt jetzt auf dem Stick.' : 'Datei <code>' + escH(name) + '</code> aus <b>Downloads</b> auf den USB-Stick kopieren.'}
        Bringen Sie den Stick zur Lehrkraft. <b>Erst dann</b> zählt Ihre Abgabe.
        <p class="klein">Liegt auf dem Stick eine Datei <i>…_Rueckmeldung.html</i> mit Ihrem Namen? Öffnen, lesen – danach dürfen Sie sie löschen.</p></div>`;
-  /* Forms-Briefkasten (Test seit 10.12.2026): Abgabe gepackt (gzip+base64) in ein vorausgefuelltes Microsoft-Forms-Formular
-     im Schulkonto; Power Automate legt jede Antwort als Datei in OneDrive Abgaben\_Eingang. Nur wo window.FORMS_ZIEL gesetzt ist. */
-  const FZ = window.FORMS_ZIEL;
-  if (FZ && FZ.url && window.CompressionStream){
-    try {
-      const roh = new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'));
-      const buf = new Uint8Array(await new Response(roh).arrayBuffer()); let bin = '';
-      for (let k = 0; k < buf.length; k += 8192) bin += String.fromCharCode.apply(null, buf.subarray(k, k + 8192));
-      const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), teile = [];   /* base64url: kurz im Link */
-      for (let k = 0; k < b64.length; k += FZ.stueck) teile.push(b64.slice(k, k + FZ.stueck));
-      if (teile.length <= FZ.daten.length){
-        const enc = encodeURIComponent;
-        const q = [[FZ.klasse, p.klasse], [FZ.name, p.nachname + ', ' + p.vorname], [FZ.datei, name.replace(/\.abgabe\.json$/, '')]]
-          .concat(teile.map((t, k) => [FZ.daten[k], t]));
-        const link = FZ.url + '&' + q.map(([a, b]) => a + '=' + enc(b)).join('&');
-        s2.innerHTML = `<div class="schritt" style="border:3px solid #2E7D32"><b>Schritt 2 – abschicken:</b>
-          <p><a class="gross" href="${link}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#2E7D32">📨 Abgabe abschicken</a></p>
-          <ol><li>Es öffnet sich ein Microsoft-Formular, <b>schon ausgefüllt</b> – nichts ändern.</li>
-          <li>Unten auf <b>„Absenden“</b> klicken. Erst dann ist Ihre Abgabe angekommen.</li></ol>
-          <p class="klein">Klappt das nicht? Dann wie bisher: ${lms ? 'Datei im LMS hochladen' : 'Datei auf den USB-Stick der Lehrkraft'} oder per E-Mail (unten).</p></div>` + s2.innerHTML;
-      }
-    } catch (e) { /* dann bleiben Stick/LMS/E-Mail */ }
-  }
-  /* seit 10.12.2026: immer auch Abgabe per E-Mail an die Schul-Adresse der Lehrkraft moeglich */
-  const MAIL_LEHRKRAFT = 'sag@btineuss.de';
-  const mailBetreff = 'Abgabe ' + p.klasse + ' – ' + p.nachname + ', ' + p.vorname + ' – ' + (SEITE.titel || SEITE.kurz);
-  const mailText = 'Guten Tag Herr Sagorski,\n\nim Anhang meine Abgabe: ' + name + '\n\nViele Grüße\n' + p.vorname + ' ' + p.nachname + ' (' + p.klasse + ')';
-  s2.innerHTML += `<div class="schritt"><b>Oder per E-Mail abgeben:</b> Sie können die Datei auch jederzeit per E-Mail an
-     <b>${MAIL_LEHRKRAFT}</b> schicken.
-     <p><a class="gross" href="mailto:${MAIL_LEHRKRAFT}?subject=${encodeURIComponent(mailBetreff)}&body=${encodeURIComponent(mailText)}" style="display:inline-block;text-decoration:none">✉ E-Mail an die Lehrkraft erstellen</a></p>
-     <p class="klein">Die E-Mail öffnet sich mit Betreff und Text. <b>Wichtig:</b> Die Datei <code>${escH(name)}</code>
-     (Ordner ${ort === 'stick' ? 'den Sie gewählt haben' : '<b>Downloads</b>'}) selbst als <b>Anhang</b> hinzufügen (📎 Büroklammer), dann senden.
-     Öffnet sich kein Mailprogramm? Dann in Ihrem Mail-Konto (z. B. am Handy) eine neue Mail an ${MAIL_LEHRKRAFT} schreiben und die Datei anhängen.</p></div>`;
+  mailKasten(s2, p, name, ort);
   if (typeof nachAbgabe === 'function') nachAbgabe(d);
 }
 window.addEventListener('DOMContentLoaded', () => {
