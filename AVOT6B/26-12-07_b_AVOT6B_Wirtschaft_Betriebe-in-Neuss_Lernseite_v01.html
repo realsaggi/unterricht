@@ -218,6 +218,29 @@ async function absenden(){
     : `<div class="schritt"><b>Schritt 2 – Stick abgeben:</b> ${ort === 'stick' ? 'Die Datei liegt jetzt auf dem Stick.' : 'Datei <code>' + escH(name) + '</code> aus <b>Downloads</b> auf den USB-Stick kopieren.'}
        Bringen Sie den Stick zur Lehrkraft. <b>Erst dann</b> zählt Ihre Abgabe.
        <p class="klein">Liegt auf dem Stick eine Datei <i>…_Rueckmeldung.html</i> mit Ihrem Namen? Öffnen, lesen – danach dürfen Sie sie löschen.</p></div>`;
+  /* Forms-Briefkasten (Test seit 10.12.2026): Abgabe gepackt (gzip+base64) in ein vorausgefuelltes Microsoft-Forms-Formular
+     im Schulkonto; Power Automate legt jede Antwort als Datei in OneDrive Abgaben\_Eingang. Nur wo window.FORMS_ZIEL gesetzt ist. */
+  const FZ = window.FORMS_ZIEL;
+  if (FZ && FZ.url && window.CompressionStream){
+    try {
+      const roh = new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'));
+      const buf = new Uint8Array(await new Response(roh).arrayBuffer()); let bin = '';
+      for (let k = 0; k < buf.length; k += 8192) bin += String.fromCharCode.apply(null, buf.subarray(k, k + 8192));
+      const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), teile = [];   /* base64url: kurz im Link */
+      for (let k = 0; k < b64.length; k += FZ.stueck) teile.push(b64.slice(k, k + FZ.stueck));
+      if (teile.length <= FZ.daten.length){
+        const enc = encodeURIComponent;
+        const q = [[FZ.klasse, p.klasse], [FZ.name, p.nachname + ', ' + p.vorname], [FZ.datei, name.replace(/\.abgabe\.json$/, '')]]
+          .concat(teile.map((t, k) => [FZ.daten[k], t]));
+        const link = FZ.url + '&' + q.map(([a, b]) => a + '=' + enc(b)).join('&');
+        s2.innerHTML = `<div class="schritt" style="border:3px solid #2E7D32"><b>Schritt 2 – abschicken:</b>
+          <p><a class="gross" href="${link}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#2E7D32">📨 Abgabe abschicken</a></p>
+          <ol><li>Es öffnet sich ein Microsoft-Formular, <b>schon ausgefüllt</b> – nichts ändern.</li>
+          <li>Unten auf <b>„Absenden“</b> klicken. Erst dann ist Ihre Abgabe angekommen.</li></ol>
+          <p class="klein">Klappt das nicht? Dann wie bisher: ${lms ? 'Datei im LMS hochladen' : 'Datei auf den USB-Stick der Lehrkraft'} oder per E-Mail (unten).</p></div>` + s2.innerHTML;
+      }
+    } catch (e) { /* dann bleiben Stick/LMS/E-Mail */ }
+  }
   /* seit 10.12.2026: immer auch Abgabe per E-Mail an die Schul-Adresse der Lehrkraft moeglich */
   const MAIL_LEHRKRAFT = 'sag@btineuss.de';
   const mailBetreff = 'Abgabe ' + p.klasse + ' – ' + p.nachname + ', ' + p.vorname + ' – ' + (SEITE.titel || SEITE.kurz);
