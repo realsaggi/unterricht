@@ -12,6 +12,59 @@ main.breit{max-width:1200px}.zwei{display:grid;grid-template-columns:minmax(0,1f
 .extra h2{margin:0;font-size:1.1rem;color:#1b5e20}.extra .frei{display:inline-block;background:#2E7D32;color:#fff;border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:700;margin:4px 0}
 .extra h3{font-size:.98rem;margin:14px 0 4px}.extra ul{margin:0;padding-left:18px}.extra li{margin:4px 0}.extra li a{color:#0b57d0}
 .extra a.knopf{display:inline-block;background:#2E7D32;color:#fff;border-radius:8px;padding:6px 12px;font-weight:700;text-decoration:none;margin:6px 6px 0 0}
-.extra .d{margin:2px 0 4px}.auf{margin:8px 0 0;font-size:1.08rem}.auf b{font-size:1.15rem}.auf a.k{display:inline;margin:0}
+.extra .d{margin:2px 0 4px}.uhr{font-size:1.05rem;line-height:1.6}.uhr .z{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.3rem}.uhr .gross{font-variant-numeric:tabular-nums;font-weight:800;color:#b71c1c}.auf{margin:8px 0 0;font-size:1.08rem}.auf b{font-size:1.15rem}.auf a.k{display:inline;margin:0}
 .erkl{margin:2px 0 10px 4px}.erkl a{color:#0b57d0}@media (max-width:900px){.zwei{grid-template-columns:1fr}}</style></head>
-<body><header><h1>🧭 Unterricht AVOT6D – Herr Sagorski</h1><div>BTI Neuss · <a href='../' style='color:#fff'>← zur Übersicht aller Klassen</a></div></header><main><p class='hin'><b>So geht's:</b> Bei <b>Aufgaben:</b> die Lernseite öffnen und dort alles bearbeiten. Die <b>Erklärung (PDF)</b> darunter hilft dabei. <br><b>Abgabe:</b> unten auf der Lernseite Klasse und Namen eintragen → grünen Knopf <b>„Abgabe abschicken“</b> drücken → dann <b>noch einmal</b> auf den grünen Knopf darunter klicken → im Formular <b>„Absenden“</b>. <br><span class='d'>Klappt das nicht: Abgabe als Datei speichern und auf den USB-Stick der Lehrkraft bringen oder als Anhang an <a href='mailto:sag@btineuss.de'>sag@btineuss.de</a> schicken.</span></p><section class='std'><h2>18.12.2026</h2><div class='d'>Blätter zum Herunterladen:</div><ul><li><a href='blaetter/26-12-18_b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx' download>b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx</a></li></ul></section><section class='std'><h2>10.12.2026</h2><div class='auf'><b>Aufgaben:</b> <a class='k' href='26-12-10_b_AVOT6CDE_Wirtschaft_Berufe-Rallye_Lernseite_v01.html'>▶ Berufe-Rallye: Welche Ausbildung passt zu mir?</a></div><div class='erkl'>📄 <a href='blaetter/26-12-10_b_AVOT6CDE_Wirtschaft_Berufe-Rallye_v01_Erklaerung.pdf' target='_blank' rel='noopener'>Erklärung dazu (PDF)</a></div></section><section class='std'><h2>04.12.2026</h2><div class='d'>Blätter zum Herunterladen:</div><ul><li><a href='blaetter/26-12-04_b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx' download>b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx</a></li></ul></section><p class='d'>Stand 11.12.2026</p></main></body></html>
+<body><header><h1>🧭 Unterricht AVOT6D – Herr Sagorski</h1><div>BTI Neuss · <a href='../' style='color:#fff'>← zur Übersicht aller Klassen</a></div></header><main><p class='hin'><b>So geht's:</b> Bei <b>Aufgaben:</b> die Lernseite öffnen und dort alles bearbeiten. Die <b>Erklärung (PDF)</b> darunter hilft dabei. <br><b>Abgabe:</b> unten auf der Lernseite Klasse und Namen eintragen → grünen Knopf <b>„Abgabe abschicken“</b> drücken → dann <b>noch einmal</b> auf den grünen Knopf darunter klicken → im Formular <b>„Absenden“</b>. <br><span class='d'>Klappt das nicht: Abgabe als Datei speichern und auf den USB-Stick der Lehrkraft bringen oder als Anhang an <a href='mailto:sag@btineuss.de'>sag@btineuss.de</a> schicken.</span></p><section class='std uhrbox' style='border-left-color:#263238'><div id='uhr' class='uhr'></div><div class='d'>🗓 <b>Unterricht:</b> Fr 11:45–12:30 Uhr · Wirtschaft</div></section><script>window.UNTERRICHT = {"termine": [["2026-11-27", "11:45", "12:30", "Wirtschaft"], ["2026-12-04", "11:45", "12:30", "Wirtschaft"], ["2026-12-11", "11:45", "12:30", "Wirtschaft"], ["2026-12-18", "11:45", "12:30", "Wirtschaft"], ["2027-01-08", "11:45", "12:30", "Wirtschaft"], ["2027-01-15", "11:45", "12:30", "Wirtschaft"], ["2027-01-22", "11:45", "12:30", "Wirtschaft"], ["2027-01-29", "11:45", "12:30", "Wirtschaft"]], "muster": [[4, "11:45", "12:30", "Wirtschaft"]]};
+const BTI_RASTER = [['07:30','08:15'],['08:15','09:00'],['09:15','10:00'],['10:00','10:45'],['11:00','11:45'],['11:45','12:30'],['12:45','13:30'],['13:30','14:15']];
+const zMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const heuteIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const jetztSek = () => { const d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(); };
+const tausend = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function unterrichtHeute(U){
+  /* Stunden dieser Klasse heute: aus den Kalender-Terminen, nach deren Ende aus dem Wochenmuster */
+  if (!U) return [];
+  const h = heuteIso(), wt = (new Date().getDay() + 6) % 7;
+  const t = U.termine.filter(x => x[0] === h).map(x => x.slice(1));
+  if (t.length) return t;
+  const letzter = U.termine.length ? U.termine[U.termine.length - 1][0] : '';
+  return h > letzter ? U.muster.filter(x => x[0] === wt).map(x => x.slice(1)) : [];
+}
+function bloecke(slots){
+  /* aneinandergrenzende Stunden zu einem Block zusammenfassen (z. B. 12:45-13:30 + 13:30-14:15) */
+  const b = []; slots.slice().sort().forEach(([v, e, f]) => { const l = b[b.length - 1];
+    if (l && l[1] === v) { l[1] = e; l[2].push(f); } else b.push([v, e, [f]]); }); return b;
+}
+function rasterJetzt(){
+  const n = jetztSek();
+  for (let i = 0; i < BTI_RASTER.length; i++){ const [v, e] = BTI_RASTER[i].map(x => zMin(x) * 60);
+    if (n >= v && n < e){ let p = e, j = i; while (j + 1 < BTI_RASTER.length && zMin(BTI_RASTER[j + 1][0]) * 60 === p) { j++; p = zMin(BTI_RASTER[j][1]) * 60; }
+      return { art: 'stunde', nr: i + 1, von: BTI_RASTER[i][0], bis: BTI_RASTER[i][1], pauseIn: p - n }; }
+    if (i + 1 < BTI_RASTER.length){ const nv = zMin(BTI_RASTER[i + 1][0]) * 60; if (n >= e && n < nv) return { art: 'pause', bisStunde: nv - n, nr: i + 2 }; } }
+  return { art: 'frei' };
+}
+
+(function(){
+const el = document.getElementById('uhr');
+const tageN = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+function naechster(){
+  const U = window.UNTERRICHT; if (!U) return '';
+  const h = heuteIso(), n = jetztSek();
+  const t = U.termine.find(x => x[0] > h || (x[0] === h && zMin(x[1]) * 60 > n));
+  if (!t) return '';
+  const d = new Date(t[0] + 'T00:00'); return `${tageN[d.getDay()]} ${t[0].slice(8)}.${t[0].slice(5,7)}. ${t[1]}–${t[2]} Uhr (${t[3]})`;
+}
+function tick(){
+  const r = rasterJetzt(), n = jetztSek();
+  let t = `🕒 Jetzt: <span class="z">${new Date().toLocaleTimeString('de-DE')}</span> Uhr`;
+  if (r.art === 'stunde') t += ` · <b>${r.nr}. Stunde</b> (${r.von}–${r.bis}) · bis zur Pause: <span class="gross">${tausend(r.pauseIn)} Sekunden</span> (${mmss(r.pauseIn)} min)`;
+  else if (r.art === 'pause') t += ` · <b>Pause</b> – nächste Stunde in <span class="gross">${tausend(r.bisStunde)} Sekunden</span>`;
+  else t += ' · gerade keine Unterrichtszeit';
+  const b = bloecke(unterrichtHeute(window.UNTERRICHT)).find(([v, e]) => n >= zMin(v) * 60 && n < zMin(e) * 60);
+  if (b){ const rest = zMin(b[1]) * 60 - n; t += `<br>📚 <b>Ihr Unterricht läuft:</b> ${b[0]}–${b[1]} Uhr · noch <span class="gross">${tausend(rest)} Sekunden</span> – am Ende wird auf der Lernseite abgegeben.`; }
+  else { const nx = naechster(); if (nx) t += `<br>📚 Nächster Unterricht: <b>${nx}</b>`; }
+  el.innerHTML = t;
+}
+tick(); setInterval(tick, 1000);
+})();
+</script><section class='std'><h2>18.12.2026</h2><div class='d'>Blätter zum Herunterladen:</div><ul><li><a href='blaetter/26-12-18_b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx' download>b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx</a></li></ul></section><section class='std'><h2>10.12.2026</h2><div class='auf'><b>Aufgaben:</b> <a class='k' href='26-12-10_b_AVOT6CDE_Wirtschaft_Berufe-Rallye_Lernseite_v01.html'>▶ Berufe-Rallye: Welche Ausbildung passt zu mir?</a></div><div class='erkl'>📄 <a href='blaetter/26-12-10_b_AVOT6CDE_Wirtschaft_Berufe-Rallye_v01_Erklaerung.pdf' target='_blank' rel='noopener'>Erklärung dazu (PDF)</a></div></section><section class='std'><h2>04.12.2026</h2><div class='d'>Blätter zum Herunterladen:</div><ul><li><a href='blaetter/26-12-04_b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx' download>b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx</a></li></ul></section><p class='d'>Stand 11.12.2026</p></main></body></html>
