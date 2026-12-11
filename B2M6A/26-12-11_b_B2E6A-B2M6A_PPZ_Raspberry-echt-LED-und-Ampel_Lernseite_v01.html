@@ -38,11 +38,11 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 
 </head><body>
 <header><h1>Raspberry Pi echt: LED und Ampel auf der Steckplatine</h1><div class="unter">B2E6A / B2M6A · Produktionsprozesse (PPZ) · Fr 11.12.2026, 12:45–14:15 · LS Inst 10 Programmierung mit Python / Inst 3 Raspberry Pi</div></header>
-<main>
+<main><nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-11_b_B2E6A-B2M6A_PPZ_Raspberry-echt-LED-und-Ampel_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-11_b_B2E6A-B2M6A_PPZ_Raspberry-echt-LED-und-Ampel_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav>
 <section class="karte ziel"><h2>🎯 Ziel</h2><p><b>Frage:</b> Wie bringe ich mein Python-Programm vom Bildschirm in die echte Welt?</p>
 <p><b>Ziel:</b> Ich baue eine LED mit Vorwiderstand sicher auf der Steckplatine auf, verbinde sie mit dem Raspberry Pi und steuere sie mit Python.
 Danach baue ich die Ampel aus drei LEDs.</p>
-<p class="klein">Am Dienstag haben Sie LED und Ampel in der <b>Simulation</b> programmiert. Heute läuft derselbe Code auf echter Hardware.</p><p class='klein'><b>Abgabe:</b> unten auf <b>Abgabe speichern</b> drücken und die Datei im <b>LMS</b> bei der Aufgabe der heutigen Stunde hochladen.</p></section>
+<p class="klein">Am Dienstag haben Sie LED und Ampel in der <b>Simulation</b> programmiert. Heute läuft derselbe Code auf echter Hardware.</p><p class='klein'><b>Abgabe:</b> Unten Klasse und Namen eintragen → <b>„Abgabe abschicken“</b> → im Formular <b>„Absenden“</b>. Am Ende der Stunde wird automatisch abgegeben. <i>Nur wenn das nicht klappt:</i> Datei speichern und per E-Mail, im LMS oder auf dem Stick der Lehrkraft abgeben.</p></section>
 <section class="karte warn"><h2>⚠ Sicherheitsregeln – vor dem Stecken lesen</h2><ol>
 <li>Kabel nur stecken und umstecken, wenn der Raspberry Pi <b>aus</b> ist (Netzteil ab).</li>
 <li>Jede LED bekommt einen <b>Vorwiderstand 220 Ω</b> (Farbringe <b>Rot-Rot-Braun</b>). Ohne Widerstand gehen LED und GPIO-Pin kaputt.</li>
@@ -115,7 +115,7 @@ Vorwiderstand 220 Ω schützt LED und Pi. Im Programm: <code>GPIO.setup(pin, GPI
 <p><b>Aufräumen:</b> Pi herunterfahren, Netzteil ab, Bauteile zurück in die Box, Deckel wieder auf den Pi.</p></section>
 <section class="karte abgabe" id="abgabe">
 <h2>📤 Abgeben</h2>
-<p class="klein">Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe speichern</b> drücken.</p>
+<p class="klein">Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe abschicken</b> drücken.</p>
 <div class="abg-zeile">
  <label>Klasse<br><select id="abgKl"></select></label>
  <label hidden>Name<br><select id="abgName"></select></label>
@@ -127,11 +127,11 @@ Vorwiderstand 220 Ω schützt LED und Pi. Im Programm: <code>GPIO.setup(pin, GPI
 <div class="abg-zeile"><label>Mein Ziel für heute habe ich erreicht:<br><select id="abgSelbst">
 <option value="">– bitte wählen –</option><option>ganz</option><option>teilweise</option><option>noch nicht</option></select></label></div>
 <div class="abg-zeile"><label>Foto Ihrer Schaltung (optional, .jpg/.png)<br><input type="file" id="abgDatei"></label></div>
-<button type="button" id="abgLos" class="gross">💾 Abgabe speichern</button>
+<button type="button" id="abgLos" class="gross">📨 Abgabe abschicken</button>
 <div id="abgMeld"></div>
 <div id="abgSchritt2" hidden></div>
 </section>
-</main>
+<nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-11_b_B2E6A-B2M6A_PPZ_Raspberry-echt-LED-und-Ampel_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-11_b_B2E6A-B2M6A_PPZ_Raspberry-echt-LED-und-Ampel_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav></main>
 <script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {"B2M6A": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42651"};</script><script>
 const SEITE = {"id": "26-12-11_B2EM_Raspberry-echt", "titel": "Raspberry Pi echt: LED und Ampel auf der Steckplatine", "fach": "PPZ", "datum": "2026-12-11", "kurz": "Raspberry-echt", "klassen": ["B2E6A", "B2M6A"], "schluessel": "HoeHa", "max": 25};
 const NAMEN = {"B2E6A": [], "B2M6A": []};
@@ -318,7 +318,7 @@ async function absenden(){
     return;
   }
   const ort = await speichern(name, JSON.stringify(d, null, 1));
-  if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe speichern</b> drücken.', 'schlecht');
+  if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe abschicken</b> drücken.', 'schlecht');
   lsSet('abgegeben', new Date().toLocaleString('de-DE'));
   meldA('✅ Gespeichert: <b>' + escH(name) + '</b>' + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.'), 'gut');
   s2.hidden = false;

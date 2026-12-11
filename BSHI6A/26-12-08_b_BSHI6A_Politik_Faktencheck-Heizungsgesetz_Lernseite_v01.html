@@ -38,7 +38,7 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 
 </head><body>
 <header><h1>Fake oder Fakt? Das Heizungsgesetz im Faktencheck</h1><div class="unter">BSHI6A · Politik · Di 08.12.2026, 12:45–14:15 · AS 2 Politischer Diskurs und Medieneinfluss</div></header>
-<main>
+<main><nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-08_b_BSHI6A_Politik_Faktencheck-Heizungsgesetz_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-08_b_BSHI6A_Politik_Faktencheck-Heizungsgesetz_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav>
 <section class="karte ziel"><h2>🎯 Ziel und Frage</h2><p><b>Frage:</b> Woher weiß ich, ob eine Meldung zum Heizungsgesetz stimmt?</p>
 <p><b>Ziel:</b> Ich prüfe Meldungen mit der <b>Lupe mit drei Fragen</b> (Quelle – Datum – Belege) und kann einer Kundin sachlich erklären, was gilt.</p>
 <p class="klein">Warum für Sie wichtig? Als Anlagenmechaniker/in SHK werden Sie von Kundinnen und Kunden gefragt: „Muss meine Heizung raus?“ –
@@ -85,7 +85,7 @@ Schreiben Sie: die Schlagzeile, dann die Antworten auf die drei Lupenfragen (Que
 <div id="abgMeld"></div>
 <div id="abgSchritt2" hidden></div>
 </section>
-</main>
+<nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-08_b_BSHI6A_Politik_Faktencheck-Heizungsgesetz_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-08_b_BSHI6A_Politik_Faktencheck-Heizungsgesetz_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav></main>
 <script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>
 const SEITE = {"id": "26-12-08_BSHI6A_Faktencheck-Heizung", "titel": "Fake oder Fakt? Das Heizungsgesetz im Faktencheck", "fach": "Politik", "datum": "2026-12-08", "kurz": "Faktencheck-Heizung", "klassen": ["BSHI6A"], "schluessel": "IHK", "max": 19};
 const NAMEN = {"BSHI6A": []};
@@ -272,7 +272,7 @@ async function absenden(){
     return;
   }
   const ort = await speichern(name, JSON.stringify(d, null, 1));
-  if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe speichern</b> drücken.', 'schlecht');
+  if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe abschicken</b> drücken.', 'schlecht');
   lsSet('abgegeben', new Date().toLocaleString('de-DE'));
   meldA('✅ Gespeichert: <b>' + escH(name) + '</b>' + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.'), 'gut');
   s2.hidden = false;

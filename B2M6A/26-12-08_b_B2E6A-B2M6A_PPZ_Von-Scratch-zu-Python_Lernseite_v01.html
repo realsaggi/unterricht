@@ -49,7 +49,7 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 
 </head><body>
 <header><h1>Von Scratch zu Python – die Ampel</h1><div class="unter">B2E6A / B2M6A · Produktionsprozesse (PPZ) · Di 08.12.2026, 07:30–08:15 · LS Inst 10 Programmierung mit Python</div></header>
-<main>
+<main><nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-08_b_B2E6A-B2M6A_PPZ_Von-Scratch-zu-Python_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-08_b_B2E6A-B2M6A_PPZ_Von-Scratch-zu-Python_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav>
 <nav class="inhalt karte"><b>Kapitel:</b>
 <a href="#k0">0 Scratch → Python</a><a href="#k1">1 Erste Befehle</a><a href="#k2">2 LED blinkt</a><a href="#k3">3 Ampel</a>
 <a href="#k4">4 Fußgängerampel (Taster)</a><a href="#k5">5 Lauflicht</a><a href="#k6">6 Echt aufbauen</a><a href="#abgabe">📤 Abgeben</a></nav>
@@ -256,7 +256,7 @@ Ihr Code von dieser Seite läuft dort <b>genau so</b> – Kopieren und Einfügen
 Nennen Sie für beides den Scratch-Block und die Python-Zeile.</div><textarea data-aufgabe="erkl" data-typ="text" rows="5" placeholder="Ihre Antwort …"></textarea></section>
 <section class="karte abgabe" id="abgabe">
 <h2>📤 Abgeben</h2>
-<p class="klein">Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe speichern</b> drücken.</p>
+<p class="klein">Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe abschicken</b> drücken.</p>
 <div class="abg-zeile">
  <label>Klasse<br><select id="abgKl"></select></label>
  <label hidden>Name<br><select id="abgName"></select></label>
@@ -268,11 +268,11 @@ Nennen Sie für beides den Scratch-Block und die Python-Zeile.</div><textarea da
 <div class="abg-zeile"><label>Mein Ziel für heute habe ich erreicht:<br><select id="abgSelbst">
 <option value="">– bitte wählen –</option><option>ganz</option><option>teilweise</option><option>noch nicht</option></select></label></div>
 <div class="abg-zeile"><label>Scratch-Projekt nachreichen (.sb3) – nur wenn Ihre Lehrkraft es Ihnen gesagt hat<br><input type="file" id="abgDatei"></label></div>
-<button type="button" id="abgLos" class="gross">💾 Abgabe speichern</button>
+<button type="button" id="abgLos" class="gross">📨 Abgabe abschicken</button>
 <div id="abgMeld"></div>
 <div id="abgSchritt2" hidden></div>
 </section>
-</main>
+<nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-08_b_B2E6A-B2M6A_PPZ_Von-Scratch-zu-Python_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-08_b_B2E6A-B2M6A_PPZ_Von-Scratch-zu-Python_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav></main>
 <script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {"B2M6A": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42683"};</script><script>
 const SEITE = {"id": "26-12-08_B2EM_Python-Ampel", "titel": "Von Scratch zu Python – die Ampel", "fach": "PPZ", "datum": "2026-12-08", "kurz": "Python-Ampel", "klassen": ["B2E6A", "B2M6A"], "schluessel": "HoeHa", "max": 25};
 const NAMEN = {"B2E6A": [], "B2M6A": []};
@@ -459,7 +459,7 @@ async function absenden(){
     return;
   }
   const ort = await speichern(name, JSON.stringify(d, null, 1));
-  if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe speichern</b> drücken.', 'schlecht');
+  if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe abschicken</b> drücken.', 'schlecht');
   lsSet('abgegeben', new Date().toLocaleString('de-DE'));
   meldA('✅ Gespeichert: <b>' + escH(name) + '</b>' + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.'), 'gut');
   s2.hidden = false;

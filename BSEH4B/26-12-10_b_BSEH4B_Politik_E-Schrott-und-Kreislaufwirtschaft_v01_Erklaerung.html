@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erklärung: Was passiert mit meinem alten Handy? E-Schrott und Kreislaufwirtschaft</title>
+<style>
+:root{--f:#2E7D32;--bg:#f6f7f9;--karte:#fff;--text:#1d2330;--muted:#5c6475;--gut:#2b8a3e;--schlecht:#c92a2a}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--f);color:#111;padding:14px 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:1.3rem}header .unter{font-size:.92rem;opacity:.85}
+main{max-width:980px;margin:0 auto;padding:14px}
+.karte{background:var(--karte);border-radius:12px;padding:14px 18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:6px solid var(--f)}
+.karte h2{margin:.1em 0 .5em;font-size:1.2rem}.karte h3{margin:.1em 0 .5em;font-size:1.08rem}
+.anr{background:var(--f);color:#111;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:.9rem}
+.pkt{font-size:.8rem;background:#eef;border-radius:6px;padding:1px 6px;margin-left:4px}.art{font-size:.8rem;color:var(--muted);font-weight:normal}
+.ziel{border-left-color:#555}.ziel b{color:#333}
+.info{border-left-color:#1971c2}.tresor{border-left-color:#7048e8}
+textarea,input,select{font:inherit;padding:6px 8px;border:1px solid #c5cad3;border-radius:8px;max-width:100%}
+textarea{width:100%}textarea.code{font:14px/1.45 ui-monospace,Consolas,"DejaVu Sans Mono",monospace;background:#1e1e2a;color:#e8e8f0;tab-size:4;white-space:pre;overflow:auto}
+pre{background:#1e1e2a;color:#e8e8f0;padding:10px 12px;border-radius:8px;overflow:auto;font:14px/1.45 ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
+code{background:#eef0f4;border-radius:4px;padding:0 4px}pre code{background:none;padding:0}
+.mcf{margin:8px 0 12px}.mco{display:block;padding:3px 6px;border-radius:6px;cursor:pointer}.mco:hover{background:#f1f3f6}
+.mco.r{background:#d3f9d8}.mco.f{background:#ffe3e3}
+.werte label{display:block;margin:6px 0}.werte input{width:12em;margin-left:6px}
+table{border-collapse:collapse}td,th{border:1px solid #d6d9df;padding:5px 8px;vertical-align:top}th{background:#f1f3f6}
+
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:7px 12px;background:var(--f);color:#111;font-weight:600}
+button.sek{background:#e9ecef;color:#222;font-weight:500}button.gross{font-size:1.15rem;padding:10px 22px;margin-top:8px}
+button:disabled{opacity:.5;cursor:default}.knoepfe{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.dateiname{font:13px ui-monospace,Consolas,monospace;color:var(--muted);margin:4px 0}
+.meld{padding:10px 12px;border-radius:8px;margin:8px 0}.meld.gut{background:#d3f9d8}.meld.schlecht{background:#ffe3e3}.meld.info{background:#e7f5ff}
+.abg-zeile{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.abg-zeile label{font-weight:600}
+.klein{font-size:.9rem;color:var(--muted)}details.hilfe{margin-top:6px}details.hilfe summary{cursor:pointer;color:#1971c2}
+.schritt{background:#fff9db;border:2px dashed #f59f00;border-radius:10px;padding:12px;margin-top:10px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.zwei{grid-template-columns:1fr}}
+nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;border-radius:20px;padding:3px 10px;text-decoration:none;color:#222;border:1px solid #ddd;font-size:.9rem}
+
+</style>
+
+<style>.karte.aufgabe,.karte.abgabe,#abgabe,button,.knopfleiste,#btiUhr,nav.btipdf{display:none!important}</style></head><body>
+<header><h1>Was passiert mit meinem alten Handy? E-Schrott und Kreislaufwirtschaft</h1><div class="unter">BSEH4B · Politik · Do 10.12.2026, 11:00–12:30 · AS 3 Zukunft nachhaltig gestalten</div></header>
+<main><nav style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="blaetter/26-12-10_b_BSEH4B_Politik_E-Schrott-und-Kreislaufwirtschaft_v01_Erklaerung.pdf" target="_blank" rel="noopener" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📄 Erklärung als PDF</a><a href="26-12-10_b_BSEH4B_Politik_E-Schrott-und-Kreislaufwirtschaft_Lernseite_v01.html" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">▶ Zu den Aufgaben</a><a href="./" style="color:#0b57d0;padding:7px 4px">← Klassenseite</a></nav>
+<section class="karte ziel"><h2>🎯 Ziel und Frage</h2><p><b>Frage:</b> Letzte Stunde: Woraus besteht ein Handy? Heute: Was passiert damit, wenn es kaputt ist – und wer ist verantwortlich?</p>
+<p><b>Ziel:</b> Ich erkläre die Abfallhierarchie (vermeiden – wiederverwenden – recyceln), kenne die Rücknahmeregeln für Elektroaltgeräte
+und berate als Elektroniker/in eine Kundin, was sie mit ihrem Altgerät tun kann.</p><p class='klein'><b>Abgabe:</b> Unten Klasse und Namen eintragen → <b>„Abgabe abschicken“</b> → im Formular <b>„Absenden“</b>. Am Ende der Stunde wird automatisch abgegeben. <i>Nur wenn das nicht klappt:</i> Datei speichern und per E-Mail, im LMS oder auf dem Stick der Lehrkraft abgeben.</p></section>
+<section class="karte info"><h2>📖 Fakten: E-Schrott</h2><ul>
+<li>Weltweit entstanden 2022 rund <b>62 Millionen Tonnen</b> Elektroschrott. Nur etwa <b>ein Fünftel</b> davon wurde nachweislich gesammelt und recycelt
+(UN-Bericht „Global E-waste Monitor 2024“).</li>
+<li>In einem Smartphone stecken u. a. <b>Kupfer, Gold, Silber, Kobalt (Akku), Lithium</b> und <b>Seltene Erden</b> (Lautsprecher, Vibration).
+Der Abbau geschieht oft unter schlechten Bedingungen (z. B. Kobalt im Kongo, teils mit Kinderarbeit).</li>
+<li>Illegal exportierter Schrott landet z. B. in Ghana oder Nigeria: Dort werden Kabel <b>verbrannt</b>, um an das Kupfer zu kommen – mit giftigen Dämpfen.</li>
+<li>In Deutschland regelt das <b>Elektro- und Elektronikgerätegesetz (ElektroG)</b> die Rücknahme. Die EU will, dass <b>65 %</b> der verkauften Geräte
+wieder eingesammelt werden – Deutschland liegt deutlich darunter.</li></ul></section>
+<section class="karte info"><h2>♻ Abfallhierarchie und Rücknahme</h2><table><tr><th>Stufe</th><th>Beispiel Handy</th></tr>
+<tr><td>1. <b>Vermeiden</b></td><td>Länger nutzen, Hülle + Panzerglas, nicht jedes Jahr ein neues Modell</td></tr>
+<tr><td>2. <b>Wiederverwenden</b></td><td>Reparieren (Akku/Display tauschen), verkaufen, verschenken, „refurbished“ kaufen</td></tr>
+<tr><td>3. <b>Recyceln</b></td><td>Rohstoffe zurückgewinnen: Wertstoffhof oder Rücknahme im Handel</td></tr>
+<tr><td>4. Sonstige Verwertung</td><td>z. B. Verbrennen mit Energiegewinnung</td></tr>
+<tr><td>5. Beseitigen</td><td>Deponie – das Schlechteste</td></tr></table>
+<p><b>Rücknahme (ElektroG):</b> Elektrohändler mit mindestens <b>400 m²</b> Verkaufsfläche für Elektrogeräte und Supermärkte mit mindestens <b>800 m²</b>,
+die regelmäßig Elektrogeräte verkaufen, müssen <b>kleine Altgeräte</b> (keine Kante über 25 cm) <b>kostenlos</b> zurücknehmen – bis zu 3 Stück je Art,
+<b>auch ohne Neukauf</b>. Beim Kauf eines neuen großen Geräts nehmen sie das alte gleichwertige Gerät mit. Auch Online-Händler müssen zurücknehmen.
+Außerdem: kostenlos beim <b>Wertstoffhof</b> der Stadt. <b>Nie in den Hausmüll</b> (durchgestrichene Mülltonne auf dem Gerät).</p>
+<p><b>Akkus:</b> Lithium-Akkus können brennen, wenn sie beschädigt sind – Pole abkleben, nicht in die Tonne.<br>
+<b>Daten:</b> Vor der Abgabe Handy auf Werkseinstellungen zurücksetzen, SIM- und Speicherkarte raus.</p>
+<p><b>Recht auf Reparatur:</b> Die EU hat 2024 eine Richtlinie beschlossen: Hersteller müssen bestimmte Geräte (z. B. Handys, Waschmaschinen)
+auch nach der Garantie zu angemessenen Preisen reparieren und Ersatzteile anbieten. Die Länder mussten sie bis Mitte 2026 umsetzen.</p></section>
+<section class="karte aufgabe"><h3><span class="anr">Aufgabe 1</span> Welche Stufe der Abfallhierarchie? <span class="pkt">5 P.</span> <span class="art">Zuordnen</span></h3><div class="auftrag">Ordnen Sie jede Handlung zu.</div><table class="zuo"><tr><td>Lea lässt den kaputten Akku tauschen und nutzt ihr Handy zwei Jahre weiter.</td><td><select data-aufgabe="z" data-typ="wahl" data-teil="0"><option value="">– wählen –</option><option>Vermeiden</option><option>Wiederverwenden</option><option>Recyceln</option><option>Beseitigen</option></select></td></tr><tr><td>Tom gibt sein altes Handy im Elektromarkt in die Sammelbox.</td><td><select data-aufgabe="z" data-typ="wahl" data-teil="1"><option value="">– wählen –</option><option>Vermeiden</option><option>Wiederverwenden</option><option>Recyceln</option><option>Beseitigen</option></select></td></tr><tr><td>Ali kauft kein neues Handy, nur weil ein neues Modell herauskommt.</td><td><select data-aufgabe="z" data-typ="wahl" data-teil="2"><option value="">– wählen –</option><option>Vermeiden</option><option>Wiederverwenden</option><option>Recyceln</option><option>Beseitigen</option></select></td></tr><tr><td>Mia verkauft ihr altes Handy im Internet.</td><td><select data-aufgabe="z" data-typ="wahl" data-teil="3"><option value="">– wählen –</option><option>Vermeiden</option><option>Wiederverwenden</option><option>Recyceln</option><option>Beseitigen</option></select></td></tr><tr><td>Ein Handy landet im Restmüll und wird auf einer Deponie abgeladen.</td><td><select data-aufgabe="z" data-typ="wahl" data-teil="4"><option value="">– wählen –</option><option>Vermeiden</option><option>Wiederverwenden</option><option>Recyceln</option><option>Beseitigen</option></select></td></tr></table></section>
+<section class="karte aufgabe"><h3><span class="anr">Aufgabe 2</span> Ankreuzen: E-Schrott <span class="pkt">5 P.</span> <span class="art">Ankreuzen – je Frage sind <b>genau zwei</b> Antworten richtig</span></h3><div class="mcf" data-aufgabe="mc" data-typ="mc" data-teil="0"><p><b>1.</b> Welche Rohstoffe stecken in einem Smartphone?</p><label class="mco"><input type="checkbox" value="A"> <b>A</b> Kupfer und Gold</label><label class="mco"><input type="checkbox" value="B"> <b>B</b> Holz und Wolle</label><label class="mco"><input type="checkbox" value="C"> <b>C</b> Beton</label><label class="mco"><input type="checkbox" value="D"> <b>D</b> Glaswolle</label><label class="mco"><input type="checkbox" value="E"> <b>E</b> Kobalt und Lithium im Akku</label></div><div class="mcf" data-aufgabe="mc" data-typ="mc" data-teil="1"><p><b>2.</b> Was stimmt zur Rücknahme kleiner Elektrogeräte?</p><label class="mco"><input type="checkbox" value="A"> <b>A</b> Große Elektromärkte müssen sie kostenlos zurücknehmen.</label><label class="mco"><input type="checkbox" value="B"> <b>B</b> Rücknahme kostet immer 20 €.</label><label class="mco"><input type="checkbox" value="C"> <b>C</b> Sie gehören in den Hausmüll.</label><label class="mco"><input type="checkbox" value="D"> <b>D</b> Auch ohne Neukauf möglich (kleine Geräte bis 25 cm).</label><label class="mco"><input type="checkbox" value="E"> <b>E</b> Nur mit Kassenbon.</label></div><div class="mcf" data-aufgabe="mc" data-typ="mc" data-teil="2"><p><b>3.</b> Warum ist der illegale Export von E-Schrott ein Problem?</p><label class="mco"><input type="checkbox" value="A"> <b>A</b> Weil es dort zu kalt ist.</label><label class="mco"><input type="checkbox" value="B"> <b>B</b> Es gibt kein Problem.</label><label class="mco"><input type="checkbox" value="C"> <b>C</b> Wertvolle Rohstoffe gehen für den Kreislauf verloren.</label><label class="mco"><input type="checkbox" value="D"> <b>D</b> Weil Ghana keine Handys hat.</label><label class="mco"><input type="checkbox" value="E"> <b>E</b> Beim Verbrennen von Kabeln entstehen giftige Dämpfe.</label></div><div class="mcf" data-aufgabe="mc" data-typ="mc" data-teil="3"><p><b>4.</b> Was steht in der Abfallhierarchie ganz oben?</p><label class="mco"><input type="checkbox" value="A"> <b>A</b> Vermeiden</label><label class="mco"><input type="checkbox" value="B"> <b>B</b> Vor Wiederverwenden kommt Vermeiden.</label><label class="mco"><input type="checkbox" value="C"> <b>C</b> Exportieren</label><label class="mco"><input type="checkbox" value="D"> <b>D</b> Verbrennen</label><label class="mco"><input type="checkbox" value="E"> <b>E</b> Deponie</label></div><div class="mcf" data-aufgabe="mc" data-typ="mc" data-teil="4"><p><b>5.</b> Was sollte man vor der Abgabe eines Handys tun?</p><label class="mco"><input type="checkbox" value="A"> <b>A</b> Akku anbohren</label><label class="mco"><input type="checkbox" value="B"> <b>B</b> Mit Wasser reinigen</label><label class="mco"><input type="checkbox" value="C"> <b>C</b> SIM- und Speicherkarte herausnehmen</label><label class="mco"><input type="checkbox" value="D"> <b>D</b> Auf Werkseinstellungen zurücksetzen</label><label class="mco"><input type="checkbox" value="E"> <b>E</b> Gar nichts</label></div></section>
+<section class="karte aufgabe"><h3><span class="anr">Aufgabe 3</span> Kundenberatung <span class="pkt">5 P.</span> <span class="art">Freitext</span></h3><div class="auftrag">Sie installieren bei Frau Yilmaz einen neuen Herd. Sie fragt: <i>„Und wohin mit meinem alten Handy, dem alten Toaster
+und dem kaputten Akku-Staubsauger? Einfach in die graue Tonne?“</i><br>Antworten Sie als Elektroniker/in in 4–5 Sätzen: freundlich, richtig, mit konkreten Tipps.</div><textarea data-aufgabe="kunde" data-typ="text" rows="6" placeholder="Ihre Antwort …"></textarea></section>
+<section class="karte aufgabe"><h3><span class="anr">Aufgabe 4</span> Ihre Meinung: Pfand auf Handys? <span class="pkt">4 P.</span> <span class="art">Freitext</span></h3><div class="auftrag">In der Politik wird diskutiert, ein <b>Pfand auf Handys</b> (z. B. 25 €) einzuführen, damit mehr alte Geräte zurückkommen.
+Nehmen Sie Stellung: ein Argument <b>dafür</b>, ein Argument <b>dagegen</b>, Ihre <b>begründete</b> Meinung (4–6 Sätze).</div><textarea data-aufgabe="pos" data-typ="text" rows="7" placeholder="Ihre Antwort …"></textarea></section>
+<section class="karte info"><h2>📌 Sicherung (ins Heft)</h2><p><b>Vermeiden vor Wiederverwenden vor Recyceln.</b> Elektroaltgeräte gehören nie in den Hausmüll: kostenlos zum Wertstoffhof
+oder in den Handel (ElektroG). Als Elektroniker/in sind Sie für Kunden die erste Beratung.</p>
+<p><b>Reflexion:</b> Wie viele alte Handys liegen bei Ihnen zu Hause in der Schublade?</p></section>
+<section class="karte abgabe" id="abgabe">
+<h2>📤 Abgeben</h2>
+<p class="klein">Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe abschicken</b> drücken.</p>
+<div class="abg-zeile">
+ <label>Klasse<br><select id="abgKl"></select></label>
+ <label hidden>Name<br><select id="abgName"></select></label>
+</div>
+<div class="abg-zeile" id="abgFrei">
+ <label>Nachname<br><input id="abgNn" autocomplete="off"></label>
+ <label>Vorname<br><input id="abgVn" autocomplete="off"></label>
+</div>
+<div class="abg-zeile"><label>Mein Ziel für heute habe ich erreicht:<br><select id="abgSelbst">
+<option value="">– bitte wählen –</option><option>ganz</option><option>teilweise</option><option>noch nicht</option></select></label></div>
+
+<button type="button" id="abgLos" class="gross">📨 Abgabe abschicken</button>
+<div id="abgMeld"></div>
+<div id="abgSchritt2" hidden></div>
+</section>
+<nav style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="blaetter/26-12-10_b_BSEH4B_Politik_E-Schrott-und-Kreislaufwirtschaft_v01_Erklaerung.pdf" target="_blank" rel="noopener" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📄 Erklärung als PDF</a><a href="26-12-10_b_BSEH4B_Politik_E-Schrott-und-Kreislaufwirtschaft_Lernseite_v01.html" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">▶ Zu den Aufgaben</a><a href="./" style="color:#0b57d0;padding:7px 4px">← Klassenseite</a></nav></main>
+
+</body></html>

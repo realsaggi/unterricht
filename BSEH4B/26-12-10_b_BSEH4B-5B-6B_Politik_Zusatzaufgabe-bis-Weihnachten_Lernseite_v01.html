@@ -47,10 +47,7 @@ Aufgabe <b>freiwillig zusätzliche Punkte</b> sammeln.</p>
 <li><b>Zuerst die normale Aufgabe:</b> Die Lernseite der Stunde bearbeiten und abgeben wie immer. Die Zusatzaufgabe kommt <b>obendrauf</b>.</li>
 <li><b>Bis wann?</b> <b>BSEH4B und BSEH5B:</b> bearbeiten und speichern bis <b>Mittwoch, 23.12.2026</b> (das Speicherdatum steht automatisch im Dateinamen).
 <b>BSEH6B:</b> Wir sehen uns erst im neuen Jahr – Sie haben Zeit bis zur <b>ersten Politikstunde 2027 am 21.01.2027</b>.</li>
-<li><b>Abgabe:</b> Unten auf <b>„Auf dem Stick speichern“</b> drücken. Haben Sie den Stick der Lehrkraft nicht dabei (z. B. zu Hause), speichern Sie die Datei
-auf Ihrem PC oder eigenen Stick und kopieren sie <b>in der nächsten Politikstunde</b> auf den Stick der Lehrkraft
-(BSEH5B: 17.12. · BSEH4B: 07.01. · BSEH6B: 21.01.).<br><b>Oder per E-Mail – jederzeit, auch in den Ferien:</b> Datei speichern und als Anhang an
-<a href="mailto:sag@btineuss.de">sag@btineuss.de</a> schicken. Nach dem Speichern gibt es unten einen Knopf „E-Mail an die Lehrkraft erstellen“. Ihre Rückmeldung bekommen Sie, sobald die Lehrkraft die Abgabe hat.</li>
+<li><b>Abgabe:</b> Unten Klasse und Namen eintragen → <b>„Abgabe abschicken“</b> → im Formular <b>„Absenden“</b> – das geht jederzeit, auch zu Hause und in den Ferien. <i>Nur wenn das nicht klappt:</i> Datei speichern und als Anhang an <a href="mailto:sag@btineuss.de">sag@btineuss.de</a> schicken oder auf den Stick der Lehrkraft kopieren.</li>
 <li><b>Was bringt es?</b> Wer die Aufgaben <b>vollständig</b> und <b>verständlich</b> bearbeitet, kann seine mündliche Note deutlich verbessern –
 bis zur <b>1 oder 2</b>. Wer nicht mitmacht, hat <b>keinen Nachteil</b>.</li>
 <li><b>Sprache:</b> Rechtschreibung zählt nicht. Wichtig ist, dass man Sie versteht: ganze Sätze, eigene Worte, mit Begründung.
@@ -88,7 +85,7 @@ Wer mitredet, wird gehört.</p>
 <p>Frohe Weihnachten und einen guten Rutsch! 🎄</p></section>
 <section class="karte abgabe" id="abgabe">
 <h2>📤 Abgeben</h2>
-<p class="klein">Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe speichern</b> drücken.</p>
+<p class="klein">Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe abschicken</b> drücken.</p>
 <div class="abg-zeile">
  <label>Klasse<br><select id="abgKl"></select></label>
  <label hidden>Name<br><select id="abgName"></select></label>
@@ -100,7 +97,7 @@ Wer mitredet, wird gehört.</p>
 <div class="abg-zeile"><label>Mein Ziel für heute habe ich erreicht:<br><select id="abgSelbst">
 <option value="">– bitte wählen –</option><option>ganz</option><option>teilweise</option><option>noch nicht</option></select></label></div>
 <div class="abg-zeile"><label>Optional: Foto oder Datei anhängen (z. B. Interview-Notizen, Zeitungsartikel, .jpg/.png/.pdf)<br><input type="file" id="abgDatei"></label></div>
-<button type="button" id="abgLos" class="gross">💾 Abgabe speichern</button>
+<button type="button" id="abgLos" class="gross">📨 Abgabe abschicken</button>
 <div id="abgMeld"></div>
 <div id="abgSchritt2" hidden></div>
 </section>
@@ -291,7 +288,7 @@ async function absenden(){
     return;
   }
   const ort = await speichern(name, JSON.stringify(d, null, 1));
-  if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe speichern</b> drücken.', 'schlecht');
+  if (!ort) return meldA('Speichern abgebrochen – bitte noch einmal auf <b>Abgabe abschicken</b> drücken.', 'schlecht');
   lsSet('abgegeben', new Date().toLocaleString('de-DE'));
   meldA('✅ Gespeichert: <b>' + escH(name) + '</b>' + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.'), 'gut');
   s2.hidden = false;
