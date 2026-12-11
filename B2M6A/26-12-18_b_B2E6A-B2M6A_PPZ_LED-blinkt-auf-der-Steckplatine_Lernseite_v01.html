@@ -250,7 +250,7 @@ while True:
 <div id="abgSchritt2" hidden></div>
 </section>
 </main>
-<script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {};</script><script>
+<script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {"B2M6A": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42673"};</script><script>
 const SEITE = {"id": "26-12-18_B2EM_LED-blinkt", "titel": "Raspberry Pi und Steckplatine: Die LED blinkt", "fach": "PPZ", "datum": "2026-12-18", "kurz": "LED-blinkt", "klassen": ["B2E6A", "B2M6A"], "schluessel": "HoeHa", "max": 18};
 const NAMEN = {"B2E6A": [], "B2M6A": []};
 const STARTER = {"b2": "import RPi.GPIO as GPIO\nimport time\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setwarnings(False)\nGPIO.setup(25, GPIO.OUT)\n\n# ✏️ wiederhole 5 mal: LED an, warte 0,5 s, LED aus, warte 0,5 s\n\n\nGPIO.cleanup()\n", "b3": "import RPi.GPIO as GPIO\nimport time\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setwarnings(False)\nGPIO.setup(25, GPIO.OUT)\n\n# ✏️ 3-mal kurz (0,2 s an, 0,2 s aus)\n\n# ✏️ 3-mal lang (0,8 s an, 0,2 s aus)\n\n# ✏️ 3-mal kurz\n\n\nGPIO.cleanup()\n", "b4": "import RPi.GPIO as GPIO\nimport time\n\nROT = 25     # Pin 22\nGELB = 8     # Pin 24\nGRUEN = 7    # Pin 26\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setwarnings(False)\nGPIO.setup(ROT, GPIO.OUT)\nGPIO.setup(GELB, GPIO.OUT)\nGPIO.setup(GRUEN, GPIO.OUT)\n\nwhile True:\n    # ✏️ Bild 1: rot und grün an, gelb aus – 0,5 s warten\n\n    # ✏️ Bild 2: gelb an, rot und grün aus – 0,5 s warten\n    pass\n"};
@@ -416,7 +416,8 @@ async function absenden(){
     meldA('✅ Fast geschafft – jetzt noch <b>Schritt 2</b>: grünen Knopf drücken und im Formular <b>„Absenden“</b> klicken.', 'gut');
     s2.hidden = false;
     s2.innerHTML = `<div class="schritt" style="border:3px solid #2E7D32"><b>Schritt 2 – abschicken:</b>
-      <p><a class="gross" href="${link}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#2E7D32;color:#fff">📨 Abgabe abschicken</a></p>
+      <p style="font-size:1.25rem;margin:10px 0 4px"><b>👉 Hier nochmal draufklicken:</b></p>
+      <p style="margin-top:0"><a class="gross" href="${link}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#2E7D32;color:#fff">📨 Abgabe abschicken</a></p>
       <ol><li>Es öffnet sich ein Microsoft-Formular, <b>schon ausgefüllt</b> – nichts ändern, keine Anmeldung nötig.</li>
       <li>Unten auf <b>„Absenden“</b> klicken. Erscheint „Ihre Antwort wurde gesendet“, ist Ihre Abgabe angekommen.</li></ol>
       <p class="klein">Etwas geändert? Einfach noch einmal abgeben – die neueste Abgabe zählt.</p></div>
