@@ -12,12 +12,18 @@
   "AVOT6A/blaetter/26-12-14_b_AVOT6A_Wirtschaft_Steckbrief-Wunschberuf_v01_Erklaerung.pdf",
   "AVOT6A/blaetter/26-12-14_b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx"
  ],
+ "AVOT6A|2026-12-21": [
+  "AVOT6A/blaetter/26-12-21_b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx"
+ ],
  "AVOT6B|2026-12-07": [
   "AVOT6B/blaetter/26-12-07_b_AVOT6B_Wirtschaft_Betriebe-in-Neuss_v01_Erklaerung.pdf"
  ],
  "AVOT6B|2026-12-14": [
   "AVOT6B/blaetter/26-12-14_b_AVOT6B_Wirtschaft_Weihnachts-Berufequiz_v01_Erklaerung.pdf",
   "AVOT6B/blaetter/26-12-14_b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx"
+ ],
+ "AVOT6B|2026-12-21": [
+  "AVOT6B/blaetter/26-12-21_b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx"
  ],
  "AVOT6C|2026-12-04": [
   "AVOT6C/blaetter/26-12-04_b_AVT_Wirtschaft_Berufssteckbrief_Schueler_v01.docx"
@@ -81,7 +87,8 @@
  ],
  "BFHE6A|2026-12-17": [
   "BFHE6A/blaetter/26-12-17_b_BFHE6AB_Politik_Shitstorm-Simulation_v01_Erklaerung.pdf",
-  "BFHE6A/blaetter/26-12-17_b_BFHE6AB_Wirtschaft_Gleichgewichtspreis-Weihnachtsmarkt_v01_Erklaerung.pdf"
+  "BFHE6A/blaetter/26-12-17_b_BFHE6AB_Wirtschaft_Gleichgewichtspreis-Weihnachtsmarkt_v01_Erklaerung.pdf",
+  "BFHE6A/blaetter/26-12-17_b_BFHE6A_Politik_Memes-gegen-Hate-Speech_v01_Erklaerung.pdf"
  ],
  "BFHE6B|2026-12-10": [
   "BFHE6B/blaetter/26-12-10_b_BFHE6AB_Politik_Diskussionsregeln-im-Netz_v01_Erklaerung.pdf",
@@ -96,6 +103,9 @@
  ],
  "BFHI5AB|2026-12-14": [
   "BFHI5AB/blaetter/26-12-14_b_BFHI5AB_Software_Wombat-Spiel_v01_Erklaerung.pdf"
+ ],
+ "BFHI5AB|2026-12-21": [
+  "BFHI5AB/blaetter/26-12-21_b_BFHI5AB_Software_Wombat-Spiel_v01_Erklaerung.pdf"
  ],
  "BSEH4B|2026-12-10": [
   "BSEH4B/blaetter/26-12-10_b_BSEH4B_Politik_E-Schrott-und-Kreislaufwirtschaft_v01_Erklaerung.pdf"
@@ -133,5 +143,11 @@
   "BSIT6B/blaetter/26-12-15_Folie-if-else.pdf",
   "BSIT6B/blaetter/26-12-15_Lohnsteuertabelle.csv",
   "BSIT6B/blaetter/26-12-15_b_BSIT6B_Software_Beitragsbemessungsgrenze_v01_Erklaerung.pdf"
+ ],
+ "BSIT6B|2026-12-22": [
+  "BSIT6B/blaetter/26-12-22_Aufg.2.4-Lohnsteuertabelle---CSV.pdf",
+  "BSIT6B/blaetter/26-12-22_Folie-Formatierte-Ausgabe.pdf",
+  "BSIT6B/blaetter/26-12-22_Folie4-Variablen-Typisierung.pdf",
+  "BSIT6B/blaetter/26-12-22_Lohnsteuertabelle.csv"
  ]
 }
