@@ -65,7 +65,7 @@ const ziehe = () => {
   letzter = stapel.pop(); document.getElementById('witz').textContent = W[letzter];
 };
 document.getElementById('weiter').onclick = ziehe; ziehe();
-// QR-Code gross fuer den Beamer
+// QR-Code gross fuer den Beamer (seit 14.12.2026, vorher nur direkt auf GitHub)
 const qg = document.getElementById('qrgross'), qAuf = () => qg.classList.add('an'), qZu = () => qg.classList.remove('an');
 document.getElementById('qrauf').onclick = qAuf; document.getElementById('qrklein').onclick = qAuf; qg.onclick = qZu;
 addEventListener('keydown', e => { if (e.key === 'Escape') qZu(); });
