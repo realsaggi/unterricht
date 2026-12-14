@@ -30,6 +30,12 @@ em.lms{background:#dbeafe;color:#0b57d0}em.stick{background:#dcfce7;color:#15803
 button,.links a{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:var(--blau);color:#0b1220;
 text-decoration:none;display:inline-block;margin:4px 6px 0 0}.links a.py{background:#fde047}
 .fuss{color:#5c6475;font-size:.85rem;text-align:center;margin-top:18px}
+.qr{display:flex;gap:16px;align-items:center;margin-top:12px;background:rgba(11,18,32,.92);color:#e2e8f0;border-radius:14px;padding:14px 16px;border:1px solid rgba(52,211,153,.35)}
+.qr h2{margin:0 0 6px;font-size:1rem;color:var(--blau)}.qr img{width:150px;height:150px;background:#fff;border-radius:10px;padding:6px;cursor:zoom-in;flex:none}
+#qrgross{position:fixed;inset:0;z-index:9;background:rgba(5,10,8,.95);display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;cursor:zoom-out;text-align:center}
+#qrgross.an{display:flex}#qrgross img{width:min(80vh,90vw);height:min(80vh,90vw);background:#fff;border-radius:16px;padding:14px}
+#qrgross p{font:700 1.4rem system-ui,sans-serif;margin:14px 0 0}
+@media(max-width:640px){.qr{flex-direction:column;text-align:center}}
 </style></head><body>
 <canvas id="matrix" aria-hidden="true"></canvas>
 <header><div class="kopf"><svg viewBox='0 0 64 64' width='56' height='56' aria-hidden='true'><rect x='4' y='8' width='56' height='42' rx='6' fill='#0b1220' stroke='#38bdf8' stroke-width='3'/><circle cx='12' cy='15' r='2' fill='#f87171'/><circle cx='18' cy='15' r='2' fill='#fbbf24'/><circle cx='24' cy='15' r='2' fill='#34d399'/><path d='M22 26l-7 7 7 7M42 26l7 7-7 7M36 23l-8 20' fill='none' stroke='#38bdf8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><rect x='24' y='52' width='16' height='4' rx='2' fill='#38bdf8'/></svg><div><h1>Unterricht bei Herrn Sagorski</h1>
@@ -44,7 +50,11 @@ Danach immer über das Lesezeichen hierher kommen und die eigene Klasse anklicke
   <a class="py" href="https://docs.python.org/de/3/tutorial/" target="_blank" rel="noopener">🐍 Python-Tutorial</a>
   <a href="https://172686.logineonrw-lms.de/my/courses.php" target="_blank" rel="noopener">🎓 Zum LMS</a></section>
 </div>
-<p class="fuss">Stand 13.12.2026 · keine Namen, keine Cookies – nur Unterricht</p>
+<section class="qr"><img src="qr-unterricht.svg" alt="QR-Code zu dieser Seite" id="qrklein" title="Antippen zum Vergrößern">
+ <div><h2>📱 Diese Seite aufs Handy</h2>QR-Code mit der Handy-Kamera scannen, Link antippen, eigene Klasse wählen – fertig.<br>
+ <button type="button" id="qrauf">🔍 QR-Code groß zeigen</button></div></section>
+<div id="qrgross" role="dialog" aria-label="QR-Code groß"><img src="qr-unterricht.svg" alt="QR-Code zu dieser Seite"><p>Scannen · realsaggi.github.io/unterricht</p><small>Klicken oder Esc zum Schließen</small></div>
+<p class="fuss">Stand 14.12.2026 · keine Namen, keine Cookies – nur Unterricht</p>
 </main>
 <script>
 // Witze: zufaellig gemischt, keine Wiederholung, bis alle einmal dran waren
@@ -55,6 +65,10 @@ const ziehe = () => {
   letzter = stapel.pop(); document.getElementById('witz').textContent = W[letzter];
 };
 document.getElementById('weiter').onclick = ziehe; ziehe();
+// QR-Code gross fuer den Beamer
+const qg = document.getElementById('qrgross'), qAuf = () => qg.classList.add('an'), qZu = () => qg.classList.remove('an');
+document.getElementById('qrauf').onclick = qAuf; document.getElementById('qrklein').onclick = qAuf; qg.onclick = qZu;
+addEventListener('keydown', e => { if (e.key === 'Escape') qZu(); });
 // Matrix-Regen im Hintergrund (ruhig, bei "weniger Bewegung" nur stehend)
 (() => {
   const c = document.getElementById('matrix'), x = c.getContext('2d');
