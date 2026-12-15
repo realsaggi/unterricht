@@ -178,7 +178,7 @@ print(nettolohn(8250, 2))     # muss 4720.91 ausgeben
 <div id="abgSchritt2" hidden></div>
 </section>
 <nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-15_b_BSIT6B_Software_Beitragsbemessungsgrenze_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-15_b_BSIT6B_Software_Beitragsbemessungsgrenze_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav></main>
-<script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {"BSIT6B": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42648"};</script><script>
+<script src="../abgabe-wahl.js"></script><script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {"BSIT6B": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42648"};</script><script>
 const SEITE = {"id": "26-12-15_BSIT6B_Python-S2", "titel": "Python: Beitragsbemessungsgrenze – Gerüst mit pass, dann deckeln", "fach": "Software", "datum": "2026-12-15", "kurz": "Python-S2", "klassen": ["BSIT6B"], "schluessel": "IHK", "max": 18};
 const NAMEN = {"BSIT6B": []};
 const STARTER = {"b2": "BBG_KV_PV = 5512.50\nBBG_RV_AV = 8050.00\n\n\n# FUNKTION 1 (fertiges Beispiel):\ndef sv_beitraege(brutto):\n    pass                      # kommt in Aufgabe 3\n\n\n# ✏️ FUNKTION 2: Kopfzeile für lohnsteuer_aus_tabelle mit den Parametern brutto und stkl, darunter pass\n\n\n\n# ✏️ FUNKTION 3: Kopfzeile für nettolohn mit den Parametern brutto und stkl, darunter pass\n\n\n\nprint(sv_beitraege(3000))     # Was kommt heraus? -> Aufgabe 5\n", "b3": "BBG_KV_PV = 5512.50\nBBG_RV_AV = 8050.00\n\n\ndef sv_beitraege(brutto):\n    # ✏️ LÜCKE 1: Basis für Kranken- und Pflegeversicherung – höchstens BBG_KV_PV  (Tipp: min(brutto, BBG_KV_PV))\n    basis_kv_pv = ___\n    # ✏️ LÜCKE 2: Basis für Renten- und Arbeitslosenversicherung – höchstens BBG_RV_AV\n    basis_rv_av = ___\n    # ✏️ LÜCKE 3: Beiträge = basis_kv_pv * (9,8 % + 1,8 %) + basis_rv_av * (9,3 % + 1,3 %)\n    return round(___, 2)\n\n\nprint(sv_beitraege(8250))     # muss 1492.75 ausgeben\n", "b4": "import csv\n\nBBG_KV_PV = 5512.50\nBBG_RV_AV = 8050.00\nSPALTE = {1: 1, 4: 1, 2: 2, 3: 3, 5: 4, 6: 5}\n\n\n# ⤵ HIER KOMMT IHRE FUNKTION AUS AUFGABE 3 (Knopf „übernehmen“) – oder selbst schreiben:\ndef sv_beitraege(brutto):\n    pass   # ✏️ STELLE 1: gedeckelte Beiträge zurückgeben (ohne round)\n\n\ndef lohnsteuer_aus_tabelle(brutto, stkl):\n    steuer = 0\n    with open(\"Lohnsteuertabelle.csv\", encoding=\"utf-8\") as datei:\n        for zeile in csv.reader(datei, delimiter=\";\"):\n            # ✏️ STELLE 2: ab = float(zeile[0]); wenn ab <= brutto:  steuer = float(zeile[SPALTE[stkl]])\n            pass\n    return steuer                # Wert der letzten passenden Zeile\n\n\ndef nettolohn(brutto, stkl):\n    lohnsteuer = lohnsteuer_aus_tabelle(brutto, stkl)\n    kirchensteuer = lohnsteuer * 0.08\n    # ✏️ STELLE 3: Netto = Brutto minus Sozialbeiträge minus Lohnsteuer minus Kirchensteuer, gerundet\n    return ___\n\n\nprint(nettolohn(8250, 2))     # muss 4720.91 ausgeben\n"};
@@ -299,6 +299,7 @@ async function absenden(){
   if (!p.klasse) return meldA('Bitte zuerst Ihre <b>Klasse</b> auswählen.', 'schlecht');
   if (p.nachname.length < 2 || p.vorname.length < 2) return meldA('Bitte Ihren <b>Namen</b> auswählen (oder Nachname und Vorname eintippen).', 'schlecht');
   if (!$('#abgSelbst').value) return meldA('Bitte noch ankreuzen, ob Sie Ihr Ziel erreicht haben.', 'schlecht');
+  if (window.btiAbgabeWeg && !btiAbgabeWeg(true)) return;   /* Wahl: Mit Abgabecode / Ohne KI (abgabe-wahl.js) */
   const ab = sammeln();
   const leer = ab.filter(a => (a.typ === 'text' && !a.text) || (a.typ === 'mc' && !a.teile.some(Boolean)) || (a.typ === 'werte' && !a.teile.some(Boolean))).length;
   if (leer && !confirm(leer + ' Aufgabe(n) sind noch leer. Trotzdem absenden?')) return;
@@ -306,6 +307,7 @@ async function absenden(){
   const d = { format: 'bti-abgabe/1', seite: SEITE.id, titel: SEITE.titel, fach: SEITE.fach, stunde: tag, kurz: SEITE.kurz,
     klasse: p.klasse, nachname: p.nachname, vorname: p.vorname, selbsteinschaetzung: $('#abgSelbst').value,
     zeit: new Date().toISOString(), ortszeit: new Date().toLocaleString('de-DE'), geraet: navigator.userAgent, aufgaben: ab };
+  if (window.btiAbgabeWeg) Object.assign(d, btiAbgabeWeg(true) || {});
   if ($('#abgGruppe')){ if (!$('#abgGruppe').value) return meldA('Bitte Ihre <b>Gruppe</b> auswählen.', 'schlecht'); d.gruppe = $('#abgGruppe').value; }
   d.anhaenge = [];
   for (const inp of $$('input[type=file][data-anhang]')){ const f2 = inp.files[0]; if (!f2) continue;
@@ -592,6 +594,7 @@ function zwang(){
       klasse: p.klasse, nachname: p.nachname, vorname: p.vorname, selbsteinschaetzung: (document.getElementById('abgSelbst') || {}).value || 'nicht angegeben',
       zeit: new Date().toISOString(), ortszeit: new Date().toLocaleString('de-DE'), geraet: navigator.userAgent, aufgaben: sammeln(),
       automatisch: true, name_fehlte: ohneName };
+    Object.assign(d, window.btiAbgabeWeg ? btiAbgabeWeg(false) : { abgabe_weg: 'ohne-ki', ki_einwilligung: false, abgabecode: '' });   /* ohne Wahl nie zur KI */
     const dname = [heuteIso().slice(2), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_');
     let link = '', gesendet = false;
     try {
