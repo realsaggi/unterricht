@@ -103,5 +103,9 @@ window.btiAbgabeWeg = function(interaktiv){
 };
 
 
+/* Datenschutz-Hinweis (gleicher Ordner wie diese Datei) */
+(function(){ const me = document.currentScript && document.currentScript.src; if (!me || document.querySelector('script[src$="datenschutz-hinweis.js"]')) return;
+  const sc = document.createElement('script'); sc.src = me.replace(/abgabe-wahl\.js(\?.*)?$/, 'datenschutz-hinweis.js'); document.head.appendChild(sc); })();
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', einbauen); else einbauen();
 })();
