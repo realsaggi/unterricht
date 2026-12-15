@@ -79,7 +79,7 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 <div id="abgSchritt2" hidden></div>
 </section>
 </main>
-<script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>
+<script src="../abgabe-wahl.js"></script><script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>
 const SEITE = {"id": "26-12-07_AVOT6A_Klassenarbeit-Berufe", "titel": "Klassenarbeit: Berufe kennenlernen", "fach": "Wirtschaft", "datum": "2026-12-07", "kurz": "Klassenarbeit-Berufe", "klassen": ["AVOT6A"], "schluessel": "HoeHa", "max": 30};
 const NAMEN = {"AVOT6A": []};
 const STARTER = {};
@@ -200,6 +200,7 @@ async function absenden(){
   if (!p.klasse) return meldA('Bitte zuerst Ihre <b>Klasse</b> auswählen.', 'schlecht');
   if (p.nachname.length < 2 || p.vorname.length < 2) return meldA('Bitte Ihren <b>Namen</b> auswählen (oder Nachname und Vorname eintippen).', 'schlecht');
   if (!$('#abgSelbst').value) return meldA('Bitte noch ankreuzen, ob Sie Ihr Ziel erreicht haben.', 'schlecht');
+  if (window.btiAbgabeWeg && !btiAbgabeWeg(true)) return;   /* Wahl: Mit Abgabecode / Ohne KI (abgabe-wahl.js) */
   const ab = sammeln();
   const leer = ab.filter(a => (a.typ === 'text' && !a.text) || (a.typ === 'mc' && !a.teile.some(Boolean)) || (a.typ === 'werte' && !a.teile.some(Boolean))).length;
   if (leer && !confirm(leer + ' Aufgabe(n) sind noch leer. Trotzdem absenden?')) return;
@@ -207,6 +208,7 @@ async function absenden(){
   const d = { format: 'bti-abgabe/1', seite: SEITE.id, titel: SEITE.titel, fach: SEITE.fach, stunde: tag, kurz: SEITE.kurz,
     klasse: p.klasse, nachname: p.nachname, vorname: p.vorname, selbsteinschaetzung: $('#abgSelbst').value,
     zeit: new Date().toISOString(), ortszeit: new Date().toLocaleString('de-DE'), geraet: navigator.userAgent, aufgaben: ab };
+  if (window.btiAbgabeWeg) Object.assign(d, btiAbgabeWeg(true) || {});
   if ($('#abgGruppe')){ if (!$('#abgGruppe').value) return meldA('Bitte Ihre <b>Gruppe</b> auswählen.', 'schlecht'); d.gruppe = $('#abgGruppe').value; }
   d.anhaenge = [];
   for (const inp of $$('input[type=file][data-anhang]')){ const f2 = inp.files[0]; if (!f2) continue;
@@ -446,6 +448,7 @@ function zwang(){
       klasse: p.klasse, nachname: p.nachname, vorname: p.vorname, selbsteinschaetzung: (document.getElementById('abgSelbst') || {}).value || 'nicht angegeben',
       zeit: new Date().toISOString(), ortszeit: new Date().toLocaleString('de-DE'), geraet: navigator.userAgent, aufgaben: sammeln(),
       automatisch: true, name_fehlte: ohneName };
+    Object.assign(d, window.btiAbgabeWeg ? btiAbgabeWeg(false) : { abgabe_weg: 'ohne-ki', ki_einwilligung: false, abgabecode: '' });   /* ohne Wahl nie zur KI */
     const dname = [heuteIso().slice(2), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_');
     let link = '', gesendet = false;
     try {
