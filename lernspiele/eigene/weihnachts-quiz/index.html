@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Weihnachts-Blitzquiz – Lernspiel</title>
+<style>
+/* ===== VORLAGE für eigene Quiz-Spiele =====
+   Kopieren: Ordner _vorlage komplett kopieren, umbenennen (z. B. bundestag-quiz),
+   dann nur den Block SPIEL weiter unten anpassen. Alles andere kann bleiben.
+   Regeln: keine externen Skripte/Schriften/Bilder-Links, keine Tracker, nichts speichern, keine Namen abfragen. */
+:root{--farbe:#a61e2d;--farbe2:#2b8a3e;--hell:#f6f7f9;--text:#1d2330}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--hell);color:var(--text)}
+header{background:var(--farbe);color:#fff;padding:14px 20px}header h1{margin:0;font-size:1.35rem}header div{opacity:.9;font-size:.95rem}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.karte{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin:12px 0}
+h2{margin:0 0 10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--farbe);color:#fff}
+button.sek{background:#e9ecef;color:#222}button:disabled{opacity:.4;cursor:default}
+.wahl{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.frage{font-size:clamp(1.3rem,3.2vw,2.1rem);font-weight:800;margin:6px 0 14px}
+.nr{color:#5c6475;font-weight:700}
+.antw{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.antw{grid-template-columns:1fr}}
+.antw button{text-align:left;font-size:clamp(1rem,2.2vw,1.35rem);padding:16px 18px;border:3px solid transparent;color:#fff;min-height:72px}
+.antw button:nth-child(1){background:#c92a2a}.antw button:nth-child(2){background:#1971c2}.antw button:nth-child(3){background:#e67700}.antw button:nth-child(4){background:#2b8a3e}
+.antw button b{display:inline-block;width:1.6em}
+.antw button.gewaehlt{border-color:#111;box-shadow:0 0 0 3px #fff inset}
+.antw.aufgeloest button{opacity:.35}.antw.aufgeloest button.richtig{opacity:1;outline:5px solid #ffd43b}
+.info{background:#fff9db;border-left:6px solid #fab005;border-radius:10px;padding:10px 14px;margin-top:12px;display:none}
+.zeit{height:10px;background:#e9ecef;border-radius:99px;overflow:hidden;margin:0 0 12px}.zeit i{display:block;height:100%;background:var(--farbe2);width:100%;transition:width 1s linear}
+.teams{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.team{flex:1 1 180px;background:var(--hell);border-radius:12px;padding:10px 12px;text-align:center}
+.team .p{font-size:2rem;font-weight:800}.team button{padding:6px 12px;margin:2px}
+.leiste{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:14px}
+.solo{font-weight:700;color:#5c6475}
+.ende{text-align:center}.ende .gross{font-size:3rem}
+.d{color:#5c6475;font-size:.9rem}
+</style></head><body>
+<header><h1 id="titel">Quiz</h1><div id="unter"></div></header>
+<main id="app"></main>
+<script>
+/* =================== SPIEL: nur hier anpassen =================== */
+const SPIEL = {
+  titel: '🎄 Weihnachts-Blitzquiz',
+  unter: 'Politik · Wirtschaft · Informatik · Ausbildung – zum Ausklang vor den Ferien',
+  zeit: 30,
+  teams: ['Team Rentier 🦌', 'Team Schneemann ☃️', 'Team Lebkuchen 🍪', 'Team Glühwürmchen ✨'],
+  fragen: [
+    { f: 'Wer wählt den Bundeskanzler oder die Bundeskanzlerin?', a: ['Das Volk direkt', 'Der Bundesrat', 'Der Bundestag', 'Der Bundespräsident'], r: 2,
+      info: 'Der Bundestag wählt (Art. 63 Grundgesetz). Der Bundespräsident schlägt vor und ernennt.' },
+    { f: 'Wie viele Stimmen haben Sie bei der Bundestagswahl?', a: ['Eine', 'Zwei', 'Drei', 'So viele, wie es Parteien gibt'], r: 1,
+      info: 'Erststimme für eine Person aus dem Wahlkreis, Zweitstimme für eine Partei.' },
+    { f: 'In welchem Gebäude tagt der Bundestag?', a: ['Im Kanzleramt', 'Im Schloss Bellevue', 'Im Reichstagsgebäude', 'Im Roten Rathaus'], r: 2,
+      info: 'Reichstagsgebäude in Berlin, mit der gläsernen Kuppel.' },
+    { f: 'Auf dem Weihnachtsmarkt wollen sehr viele Leute Glühwein, es gibt aber nur wenige Stände. Was passiert meistens mit dem Preis?', a: ['Er sinkt', 'Er steigt', 'Er bleibt immer gleich', 'Den legt der Staat fest'], r: 1,
+      info: 'Hohe Nachfrage bei knappem Angebot: Der Preis steigt.' },
+    { f: 'Was bedeutet „brutto“ auf der Ausbildungsvergütung?', a: ['Betrag nach allen Abzügen', 'Betrag vor Steuern und Sozialabgaben', 'Nur das Weihnachtsgeld', 'Der Stundenlohn'], r: 1,
+      info: 'Brutto = vor Abzügen. Netto = das, was auf dem Konto ankommt.' },
+    { f: 'Wo lernt man in der dualen Ausbildung?', a: ['Nur im Betrieb', 'Nur in der Berufsschule', 'Im Betrieb und in der Berufsschule', 'Nur online'], r: 2,
+      info: 'Dual = zwei Lernorte: Betrieb und Berufskolleg.' },
+    { f: 'Was gibt Python bei  print(3 * "Ho")  aus?', a: ['3Ho', 'Ho Ho Ho', 'HoHoHo', 'Fehler'], r: 2,
+      info: 'Ein Text mal eine Zahl wiederholt den Text – ohne Leerzeichen.' },
+    { f: 'Wie viele Bit hat ein Byte?', a: ['2', '8', '10', '64'], r: 1, info: '1 Byte = 8 Bit.' },
+    { f: 'Welche Dezimalzahl ist die Binärzahl 101?', a: ['3', '5', '101', '7'], r: 1, info: '1·4 + 0·2 + 1·1 = 5.' },
+    { f: 'Wozu braucht eine LED am Raspberry Pi einen Vorwiderstand?', a: ['Damit sie heller leuchtet', 'Damit sie blinkt', 'Er begrenzt den Strom, sonst geht die LED kaputt', 'Gar nicht'], r: 2,
+      info: 'Ohne Vorwiderstand fließt zu viel Strom – kurz hell, dann kaputt.' },
+    { f: 'Ein Online-Quiz fragt nach einem Namen. Was geben Sie am besten ein?', a: ['Vor- und Nachname', 'Einen Spitznamen', 'Die Handynummer', 'Die Adresse'], r: 1,
+      info: 'Datensparsamkeit: Für ein Spiel reicht ein Spitzname.' },
+    { f: 'Wie viele Tage liegen zwischen Dienstag, 22.12., und Heiligabend?', a: ['Einer', 'Zwei', 'Drei', 'Vier'], r: 1,
+      info: 'Der 24.12. ist zwei Tage später. Frohe Weihnachten! 🎄' }
+  ]
+};
+/* ================================================================ */
+
+const app = document.getElementById('app');
+document.getElementById('titel').textContent = SPIEL.titel; document.title = SPIEL.titel + ' – Lernspiel';
+document.getElementById('unter').textContent = SPIEL.unter;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let modus = 'team', anzahlTeams = 2, punkte = [], nr = 0, gewaehlt = null, aufgeloest = false, richtigSolo = 0, uhr = null;
+
+function start(){
+  app.innerHTML = `<section class="karte"><h2>So wird gespielt</h2>
+   <p><b>👥 Am Beamer in Teams:</b> Die Frage steht vorne. Die Teams beraten, dann wird aufgelöst und die Lehrkraft vergibt Punkte.</p>
+   <p><b>📱 Allein am Handy:</b> Antwort antippen, sofort sehen, ob sie stimmt.</p>
+   <p style="margin-bottom:0"><b>Starten:</b></p>
+   <div class="wahl">${[2,3,4].map(n => `<button data-n="${n}">👥 ${n} Teams</button>`).join('')}<button id="mSolo" class="sek">📱 Allein spielen</button></div>
+   <p class="d">${SPIEL.fragen.length} Fragen · Es wird nichts gespeichert und kein Name abgefragt.</p></section>`;
+  document.getElementById('mSolo').onclick = () => { modus = 'solo'; los(); };
+  app.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { modus = 'team'; anzahlTeams = +b.dataset.n; los(); });
+}
+function los(){ nr = 0; richtigSolo = 0; punkte = Array(anzahlTeams).fill(0); frage(); }
+
+function frage(){
+  clearInterval(uhr); gewaehlt = null; aufgeloest = false;
+  const F = SPIEL.fragen[nr];
+  app.innerHTML = `<section class="karte">
+   ${modus === 'team' && SPIEL.zeit ? '<div class="zeit"><i id="zb"></i></div>' : ''}
+   <div class="nr">Frage ${nr + 1} von ${SPIEL.fragen.length}${modus === 'solo' ? ` · <span class="solo">${richtigSolo} richtig</span>` : ''}</div>
+   <div class="frage">${esc(F.f)}</div>
+   <div class="antw" id="antw">${F.a.map((t, i) => `<button data-i="${i}"><b>${'ABCD'[i]}</b>${esc(t)}</button>`).join('')}</div>
+   <div class="info" id="info">💡 ${esc(F.info || '')}</div>
+   ${modus === 'team' ? `<div class="teams">${punkte.map((p, t) => `<div class="team"><div>${esc(SPIEL.teams[t] || 'Team ' + (t + 1))}</div><div class="p" id="p${t}">${p}</div>
+       <button class="sek" data-t="${t}" data-d="-1" aria-label="Punkt abziehen">−</button><button data-t="${t}" data-d="1" aria-label="Punkt dazu">+1</button></div>`).join('')}</div>` : ''}
+   <div class="leiste"><button class="sek" id="zur" ${nr ? '' : 'disabled'}>◀ Frage zurück</button>
+     ${modus === 'team' ? '<button id="loes">🔍 Lösung zeigen</button>' : ''}
+     <button id="weiter">${nr + 1 < SPIEL.fragen.length ? 'Nächste Frage ▶' : 'Ergebnis 🏁'}</button></div></section>`;
+  app.querySelectorAll('#antw button').forEach(b => b.onclick = () => waehle(+b.dataset.i));
+  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const t = +b.dataset.t; punkte[t] = Math.max(0, punkte[t] + +b.dataset.d); document.getElementById('p' + t).textContent = punkte[t]; });
+  document.getElementById('zur').onclick = () => { if (nr > 0) { nr--; frage(); } };
+  document.getElementById('weiter').onclick = weiter;
+  const l = document.getElementById('loes'); if (l) l.onclick = aufloesen;
+  if (modus === 'team' && SPIEL.zeit) {
+    let rest = SPIEL.zeit; const zb = document.getElementById('zb');
+    uhr = setInterval(() => { rest--; zb.style.width = Math.max(0, rest / SPIEL.zeit * 100) + '%'; if (rest <= 0) { clearInterval(uhr); } }, 1000);
+  }
+}
+function waehle(i){
+  if (aufgeloest) return; gewaehlt = i;
+  app.querySelectorAll('#antw button').forEach(b => b.classList.toggle('gewaehlt', +b.dataset.i === i));
+  if (modus === 'solo') { if (i === SPIEL.fragen[nr].r) richtigSolo++; aufloesen(); }
+}
+function aufloesen(){
+  if (aufgeloest) return; aufgeloest = true; clearInterval(uhr);
+  const r = SPIEL.fragen[nr].r, a = document.getElementById('antw'); a.classList.add('aufgeloest');
+  a.querySelectorAll('button').forEach(b => b.classList.toggle('richtig', +b.dataset.i === r));
+  if (SPIEL.fragen[nr].info) document.getElementById('info').style.display = 'block';
+  const s = app.querySelector('.solo'); if (s) s.textContent = richtigSolo + ' richtig';
+}
+function weiter(){ if (nr + 1 < SPIEL.fragen.length) { nr++; frage(); } else ende(); }
+function ende(){
+  clearInterval(uhr);
+  let text;
+  if (modus === 'solo') text = `<div class="gross">${richtigSolo} / ${SPIEL.fragen.length}</div><p>${richtigSolo === SPIEL.fragen.length ? 'Alles richtig – stark! 🏆' : richtigSolo >= SPIEL.fragen.length / 2 ? 'Gut gemacht! 👍' : 'Noch mal versuchen? Beim zweiten Mal klappt es besser. 💪'}</p>`;
+  else { const max = Math.max(...punkte); const sieger = punkte.map((p, t) => p === max ? (SPIEL.teams[t] || 'Team ' + (t + 1)) : null).filter(Boolean);
+    text = `<div class="gross">🏆</div><h2>${esc(sieger.join(' & '))}</h2><p>${punkte.map((p, t) => esc(SPIEL.teams[t] || 'Team ' + (t + 1)) + ': <b>' + p + '</b>').join(' · ')}</p>`; }
+  app.innerHTML = `<section class="karte ende"><h2>Ergebnis</h2>${text}<div class="wahl" style="justify-content:center"><button id="nochmal">🔁 Noch einmal</button><a href="../../" style="align-self:center">Zu allen Lernspielen</a></div></section>`;
+  document.getElementById('nochmal').onclick = start;
+}
+addEventListener('keydown', e => {
+  if (!document.getElementById('antw')) return;
+  if (/^[1-4]$/.test(e.key)) waehle(+e.key - 1);
+  else if (e.key.toLowerCase() === 'l' && modus === 'team') aufloesen();
+  else if (e.key === 'ArrowRight') weiter();
+  else if (e.key === 'ArrowLeft' && nr > 0) { nr--; frage(); }
+});
+start();
+</script>
+<script src="../../../bti-seite.js"></script>
+</body></html>

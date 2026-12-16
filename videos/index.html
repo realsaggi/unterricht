@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>🎬 Lern- und Erklärvideos – Herr Sagorski</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🎬</text></svg>">
+<style>
+body{margin:0;font:17px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f7f9;color:#1d2330}
+header{background:#263238;color:#fff;padding:16px 20px}header h1{margin:0;font-size:1.35rem}header div{opacity:.9}
+main{max-width:1040px;margin:0 auto;padding:14px}
+.hin{background:#fff9db;border-left:6px solid #fbbf24;border-radius:10px;padding:10px 14px;margin:12px 0}
+.filterbox{background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin:12px 0;position:sticky;top:0;z-index:3}
+.zeile{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.zeile>b{min-width:6.5em;font-size:.92rem;color:#5c6475}
+.zeile button{font:inherit;font-size:.9rem;font-weight:700;border:2px solid #c5cad3;background:#fff;border-radius:99px;padding:3px 11px;cursor:pointer;color:#1d2330}
+.zeile button[aria-pressed="true"]{background:#263238;border-color:#263238;color:#fff}
+.zeile select,.zeile input{font:inherit;font-size:.95rem;padding:5px 8px;border:1px solid #c5cad3;border-radius:8px}
+.zeile input{flex:1 1 200px}
+.anzahl{font-size:.9rem;color:#5c6475;margin:6px 2px}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.vid{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:12px;padding:12px 14px;text-decoration:none;color:#1d2330;
+  box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:6px solid #94a3b8;transition:transform .15s,box-shadow .15s}
+.vid:hover,.vid:focus{transform:translateY(-3px);box-shadow:0 6px 16px rgba(11,18,32,.14)}
+.vid.pol{border-left-color:#2E7D32}.vid.wi{border-left-color:#1e40af}.vid.inf{border-left-color:#eab308}.vid.bo{border-left-color:#ea580c}
+.vid b{font-size:1.02rem}.vid b:after{content:" ↗";color:#8a93a3}
+.vid small{color:#5c6475;font-size:.86rem}
+.oben{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.dauer{font-weight:800;font-size:.85rem;background:#263238;color:#fff;border-radius:99px;padding:1px 9px;white-space:nowrap}
+.marken{display:flex;flex-wrap:wrap;gap:4px}.marke{font-size:.72rem;font-weight:700;border-radius:99px;padding:1px 8px;background:#eef1f5;color:#3b4250}
+.m-pol{background:#dcfce7;color:#166534}.m-wi{background:#dbeafe;color:#1e40af}.m-inf{background:#fef9c3;color:#854d0e}.m-bo{background:#ffedd5;color:#9a3412}
+.quelle{font-size:.8rem;color:#0b57d0;font-weight:700}
+.zufall{background:#7048e8;color:#fff;border:0!important}
+.kanaele{background:#fff;border-radius:12px;padding:12px 16px;margin:16px 0;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:6px solid #7048e8}
+.kanaele h2{margin:0 0 4px;font-size:1.1rem}.kanaele ul{margin:4px 0 0;padding-left:20px}.kanaele li{margin:4px 0}.kanaele a{color:#0b57d0;font-weight:700}
+.leer{color:#8a93a3;font-style:italic}
+.d{color:#5c6475;font-size:.88rem}
+</style></head><body>
+<header><h1>🎬 Lern- und Erklärvideos</h1><div>Selbst aussuchen: nach Fach, Thema und Länge</div></header>
+<main>
+<p class="hin"><b>Nur Links, keine eingebetteten Videos:</b> Das Video öffnet sich beim Anbieter (z. B. bpb, Studyflix, ZDF). Diese Seite lädt nichts von dort und speichert nichts.
+Die Längen sind gerundet, „ca.“ heißt: nach Kapitelmarken geschätzt.</p>
+
+<section class="filterbox" aria-label="Filter">
+ <div class="zeile"><b>Länge</b>
+  <button type="button" data-laenge="alle" aria-pressed="true">Alle</button>
+  <button type="button" data-laenge="kurz" aria-pressed="false">⚡ unter 5 Min.</button>
+  <button type="button" data-laenge="mittel" aria-pressed="false">⏱️ 5–15 Min.</button>
+  <button type="button" data-laenge="lang" aria-pressed="false">🍿 über 15 Min.</button></div>
+ <div class="zeile"><b>Fach</b>
+  <button type="button" data-fach="alle" aria-pressed="true">Alle</button>
+  <button type="button" data-fach="pol" aria-pressed="false">🏛️ Politik</button>
+  <button type="button" data-fach="wi" aria-pressed="false">💶 Wirtschaft</button>
+  <button type="button" data-fach="inf" aria-pressed="false">💻 Informatik</button>
+  <button type="button" data-fach="bo" aria-pressed="false">🧭 Beruf</button></div>
+ <div class="zeile"><b>Thema</b><select id="thema" aria-label="Thema"><option value="">Alle Themen</option></select>
+  <input id="suche" type="search" placeholder="Suchen, z. B. Wahl, Python, Bewerbung" aria-label="Suchen">
+  <button type="button" class="zufall" id="zufall" title="Ein zufälliges Video aus der aktuellen Auswahl">🎲 Überrasch mich</button></div>
+</section>
+<p class="anzahl" id="anzahl" aria-live="polite"></p>
+<div class="liste" id="liste"></div>
+
+<section class="kanaele"><h2>📺 Kanäle zum Stöbern</h2>
+<p class="d" style="margin:0">Hier gibt es hunderte weitere Videos. YouTube-Kanäle öffnen sich bei YouTube (dort gelten die Regeln von Google).</p>
+<ul>
+ <li><a href="https://www.bpb.de/mediathek" target="_blank" rel="noopener noreferrer">bpb-Mediathek</a> – Politik, Gesellschaft, Dokumentarfilme (öffentlich, werbefrei)</li>
+ <li><a href="https://www.bpb.de/mediathek/reihen/fake-filter/" target="_blank" rel="noopener noreferrer">bpb „Fake Filter“</a> – 10 kurze Folgen zu Fake News</li>
+ <li><a href="https://www.youtube.com/@MrWissen2go" target="_blank" rel="noopener noreferrer">MrWissen2go</a> (funk von ARD und ZDF) – Politik und aktuelle Themen</li>
+ <li><a href="https://www.youtube.com/@lehrerschmidt" target="_blank" rel="noopener noreferrer">Lehrerschmidt</a> – Mathe, Physik, Allgemeinwissen, sehr verständlich</li>
+ <li><a href="https://simpleclub.com/" target="_blank" rel="noopener noreferrer">simpleclub</a> – kurze Lernvideos zu vielen Fächern, auch für Azubis</li>
+ <li><a href="https://www.youtube.com/@TheMorpheusTutorials" target="_blank" rel="noopener noreferrer">The Morpheus Tutorials</a> – Programmieren (Python, Java) und Informatik</li>
+ <li><a href="https://studyflix.de/informatik/wie-funktioniert-das-internet-8871" target="_blank" rel="noopener noreferrer">Studyflix</a> – kurze Erklärvideos zu Informatik, Wirtschaft und Ausbildungsberufen</li>
+</ul></section>
+<p class="d">Stand 16.12.2026 · alle Links geprüft am 16.12.2026 · Video fehlt oder Link kaputt? Bitte Herrn Sagorski Bescheid sagen.</p>
+</main>
+<script>
+/* Videoliste: nur Links. min = Länge in Minuten (gerundet), ca = true wenn geschätzt.
+   fach: pol, wi, inf, bo · thema: frei, gleiche Schreibweise = gleiches Thema im Filter */
+const VIDEOS = [
+ // Politik – Bundestag, Wahlen, Staat
+ { t:'Bundestag einfach erklärt', q:'Studyflix', min:3, fach:['pol'], thema:'Bundestag & Wahlen', u:'https://studyflix.de/geschichte/bundestag-einfach-erklaert-7200' },
+ { t:'Politisches System Deutschland', q:'Studyflix', min:4, fach:['pol'], thema:'Staat & Grundgesetz', u:'https://studyflix.de/geschichte/politisches-system-deutschland-6037' },
+ { t:'Gewaltenteilung', q:'Studyflix', min:5, fach:['pol'], thema:'Staat & Grundgesetz', u:'https://studyflix.de/geschichte/gewaltenteilung-4958', d:'4:58 Min.' },
+ { t:'Fünf-Prozent-Hürde – die härteste Tür Deutschlands', q:'bpb · Abdelkratie', min:6, fach:['pol'], thema:'Bundestag & Wahlen', u:'https://www.bpb.de/mediathek/video/340068/fuenf-prozent-huerde-die-haerteste-tuer-deutschlands/' },
+ { t:'Bundeskanzler/-in – kannst DU es werden?', q:'bpb · Abdelkratie', min:10, fach:['pol'], thema:'Bundestag & Wahlen', u:'https://www.bpb.de/mediathek/video/339692/bundeskanzler-in-kannst-du-es-werden/' },
+ { t:'Briefwahl – alles was wählt!', q:'bpb · Abdelkratie', min:9, fach:['pol'], thema:'Bundestag & Wahlen', u:'https://www.bpb.de/mediathek/video/339163/briefwahl-alles-was-waehlt/' },
+ { t:'Erst- und Zweitstimme', q:'bpb', min:6, ca:true, fach:['pol'], thema:'Bundestag & Wahlen', u:'https://www.bpb.de/mediathek/reihen/bundestagswahlen/599/erst-und-zweitstimme/' },
+ { t:'Abdelkratie goes wählen!', q:'bpb · Abdelkratie', min:4, ca:true, fach:['pol'], thema:'Bundestag & Wahlen', u:'https://www.bpb.de/mediathek/video/338200/abdelkratie-goes-waehlen/' },
+ { t:'Ein Volkskanzler', q:'bpb-Mediathek · Kurzfilm', min:34, fach:['pol'], thema:'Demokratie & Extremismus', u:'https://www.bpb.de/mediathek/video/339916/ein-volkskanzler/' },
+ // Politik – Medien
+ { t:'What the fake – Was sind Fake News?', q:'bpb · Fake Filter', min:5, fach:['pol'], thema:'Fake News & Medien', u:'https://www.bpb.de/mediathek/reihen/fake-filter/314983/what-the-fake-was-sind-fake-news/' },
+ { t:'Dem Fake auf der Spur – Wie erkennt man Fake News?', q:'bpb · Fake Filter', min:6, fach:['pol'], thema:'Fake News & Medien', u:'https://www.bpb.de/mediathek/reihen/fake-filter/314986/dem-fake-auf-der-spur-wie-erkennt-man-fake-news/' },
+ { t:'Fake Fotos – real or not?', q:'bpb · Fake Filter', min:6, fach:['pol','inf'], thema:'Fake News & Medien', u:'https://www.bpb.de/mediathek/reihen/fake-filter/314985/fake-fotos-real-or-not/' },
+ { t:'Wer verbreitet Fake News?', q:'bpb · Fake Filter', min:4, fach:['pol'], thema:'Fake News & Medien', u:'https://www.bpb.de/mediathek/reihen/fake-filter/504742/wer-verbreitet-fake-news/' },
+ { t:'Wenn Freunde Fake News posten …', q:'bpb · Fake Filter', min:3, fach:['pol'], thema:'Fake News & Medien', u:'https://www.bpb.de/mediathek/reihen/fake-filter/314988/wenn-freunde-fake-news-posten/' },
+ { t:'Filterbubble – das Leben in der Informationsblase', q:'bpb · Fake Filter', min:5, fach:['pol','inf'], thema:'Fake News & Medien', u:'https://www.bpb.de/mediathek/reihen/fake-filter/314992/filterbubble-das-leben-in-der-informationsblase/' },
+ { t:'Guter Journalismus, böser Journalismus?', q:'bpb · Fake Filter', min:4, fach:['pol'], thema:'Fake News & Medien', u:'https://www.bpb.de/mediathek/reihen/fake-filter/314991/guter-journalismus-boeser-journalismus/' },
+ { t:'Selber aktiv werden: Fake-Checker-Tools', q:'bpb · Fake Filter', min:4, fach:['pol','inf'], thema:'Fake News & Medien', u:'https://www.bpb.de/mediathek/reihen/fake-filter/314990/selber-aktiv-werden-fake-checker-tools/' },
+ // Politik – Gesellschaft
+ { t:'Diskriminierung in der Arbeitswelt', q:'bpb · fluter', min:2, fach:['pol','bo'], thema:'Hass, Diskriminierung & Respekt', u:'https://www.bpb.de/mediathek/video/543232/diskriminierung-in-der-arbeitswelt/' },
+ { t:'Spuren – Die Opfer des NSU', q:'bpb-Mediathek · Dokumentarfilm', min:52, fach:['pol'], thema:'Demokratie & Extremismus', u:'https://www.bpb.de/mediathek/video/311574/spuren-die-opfer-des-nsu/' },
+ { t:'Was ist Frieden?', q:'bpb · Erklärfilm', min:3, fach:['pol'], thema:'Konflikte & Frieden', u:'https://www.bpb.de/mediathek/video/506416/was-ist-frieden/' },
+ { t:'Was ist ein Konflikt?', q:'bpb · Erklärfilm', min:10, fach:['pol'], thema:'Konflikte & Frieden', u:'https://www.bpb.de/mediathek/video/326227/was-ist-ein-konflikt/' },
+ { t:'Gangsterläufer (ab 12)', q:'bpb-Mediathek · Dokumentarfilm', min:90, fach:['pol'], thema:'Recht & Jugend', u:'https://www.bpb.de/mediathek/video/206604/gangsterlaeufer/' },
+ // Wirtschaft
+ { t:'Angebot und Nachfrage', q:'Studyflix', min:4, fach:['wi'], thema:'Markt & Preise', u:'https://studyflix.de/wirtschaft/angebot-und-nachfrage-1796', d:'3:40 Min.' },
+ { t:'Marktgleichgewicht', q:'Studyflix', min:5, fach:['wi'], thema:'Markt & Preise', u:'https://studyflix.de/wirtschaft/marktgleichgewicht-6902', d:'4:55 Min.' },
+ { t:'Globalisierung: Gewinner und Verlierer', q:'bpb · Zahlen und Fakten', min:4, fach:['wi','pol'], thema:'Globalisierung & Lieferketten', u:'https://www.bpb.de/mediathek/reihen/zahlen-und-fakten-globalisierung-filme/282417/zahlen-und-fakten-globalisierung-gewinner-und-verlierer/' },
+ { t:'Globalisierung: Ökologische Probleme', q:'bpb · Zahlen und Fakten', min:5, fach:['wi','pol'], thema:'Globalisierung & Lieferketten', u:'https://www.bpb.de/mediathek/reihen/zahlen-und-fakten-globalisierung-filme/281909/zahlen-und-fakten-globalisierung-oekologische-probleme/' },
+ { t:'Globalisierung: Vernetzung', q:'bpb · Zahlen und Fakten', min:4, fach:['wi','pol'], thema:'Globalisierung & Lieferketten', u:'https://www.bpb.de/mediathek/reihen/zahlen-und-fakten-globalisierung-filme/274748/zahlen-und-fakten-globalisierung-vernetzung/' },
+ { t:'Coltan für Smartphones und PC: lebensgefährliche Arbeit im Kongo', q:'ZDFheute', min:2, fach:['wi','pol'], thema:'Globalisierung & Lieferketten', u:'https://www.zdfheute.de/video/panorama-coltan-kongo-minenarbeit-100.html', d:'1:47 Min. · online bis 08/2027' },
+ { t:'Oeconomia – Wie entsteht Geld, wie hängen Schulden und Wachstum zusammen?', q:'bpb-Mediathek · Dokumentarfilm', min:89, fach:['wi'], thema:'Geld & Wirtschaftssystem', u:'https://www.bpb.de/mediathek/video/322874/oeconomia/' },
+ // Informatik
+ { t:'Wie funktioniert das Internet?', q:'Studyflix', min:4, fach:['inf'], thema:'Internet & Netzwerke', u:'https://studyflix.de/informatik/wie-funktioniert-das-internet-8871', d:'4:14 Min.' },
+ { t:'Was ist eine IP-Adresse und wozu braucht man sie?', q:'Studyflix', min:5, fach:['inf'], thema:'Internet & Netzwerke', u:'https://studyflix.de/informatik/was-ist-eine-ip-adresse-und-wozu-braucht-man-sie-9435', d:'4:56 Min.' },
+ { t:'Was sind Cookies?', q:'Studyflix', min:5, fach:['inf','pol'], thema:'Daten & Datenschutz', u:'https://studyflix.de/informatik/was-sind-cookies-5918', d:'5:19 Min.' },
+ { t:'Das binäre Zahlensystem', q:'Studyflix', min:4, fach:['inf'], thema:'Daten & Datenschutz', u:'https://studyflix.de/informatik/was-ist-binaeres-zahlensystem-in-der-informatik-9389', d:'3:35 Min.' },
+ { t:'Was ist eine Bedingung in der Programmierung?', q:'Studyflix', min:5, fach:['inf'], thema:'Programmieren', u:'https://studyflix.de/informatik/was-ist-eine-bedingung-in-der-programmierung-9407', d:'4:48 Min.' },
+ { t:'Was ist Pseudocode?', q:'Studyflix', min:5, fach:['inf'], thema:'Programmieren', u:'https://studyflix.de/informatik/was-ist-pseudocode-in-der-informatik-9397', d:'4:56 Min.' },
+ // Berufsorientierung
+ { t:'Vorstellungsgespräch Ausbildung – Fragen und Antworten', q:'Studyflix', min:5, ca:true, fach:['bo'], thema:'Bewerbung & Ausbildung', u:'https://studyflix.de/ausbildung/karriere-ausbildung/vorstellungsgesprach-ausbildung-5932' },
+ { t:'Stärken und Schwächen im Vorstellungsgespräch', q:'Studyflix', min:4, ca:true, fach:['bo'], thema:'Bewerbung & Ausbildung', u:'https://studyflix.de/jobs/karriere-tipps/starken-und-schwachen-vorstellungsgesprach-5544' },
+ { t:'Ausbildung Fachinformatiker/-in für Systemintegration', q:'Studyflix', min:4, ca:true, fach:['bo','inf'], thema:'Berufe kennenlernen', u:'https://studyflix.de/ausbildung/berufe-ausbildung/fachinformatiker-in-systemintegration-3941' },
+ { t:'Elektroniker/-in für Energie- und Gebäudetechnik', q:'Studyflix', min:4, ca:true, fach:['bo'], thema:'Berufe kennenlernen', u:'https://studyflix.de/ausbildung/berufe-ausbildung/elektroniker-in-fur-energie-und-gebaudetechnik-4178' },
+ { t:'Berufliche Bildung – Wege in den Beruf', q:'bpb · Zukunft Bildung', min:4, ca:true, fach:['bo','pol'], thema:'Bewerbung & Ausbildung', u:'https://www.bpb.de/mediathek/190307/berufliche-bildung' }
+];
+const FACH = { pol:['Politik','m-pol'], wi:['Wirtschaft','m-wi'], inf:['Informatik','m-inf'], bo:['Beruf','m-bo'] };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const laengeVon = m => m < 5 ? 'kurz' : m <= 15 ? 'mittel' : 'lang';
+const f = { laenge:'alle', fach:'alle', thema:'', suche:'' };
+
+const sel = document.getElementById('thema');
+[...new Set(VIDEOS.map(v => v.thema))].sort((a, b) => a.localeCompare(b, 'de')).forEach(t => sel.add(new Option(t, t)));
+
+function treffer(){
+  const s = f.suche.toLowerCase().trim();
+  return VIDEOS.filter(v => (f.laenge === 'alle' || laengeVon(v.min) === f.laenge) && (f.fach === 'alle' || v.fach.includes(f.fach)) &&
+    (!f.thema || v.thema === f.thema) && (!s || (v.t + ' ' + v.thema + ' ' + v.q).toLowerCase().includes(s)));
+}
+function zeige(){
+  const L = treffer();
+  document.getElementById('anzahl').textContent = L.length + (L.length === 1 ? ' Video' : ' Videos') + ' gefunden';
+  document.getElementById('liste').innerHTML = L.length ? L.map(v =>
+    `<a class="vid ${v.fach[0]}" href="${esc(v.u)}" target="_blank" rel="noopener noreferrer">
+      <span class="oben"><span class="quelle">${esc(v.q)}</span><span class="dauer">${v.ca ? 'ca. ' : ''}${v.min} Min.</span></span>
+      <b>${esc(v.t)}</b><small>${esc(v.thema)}${v.d ? ' · ' + esc(v.d) : ''}</small>
+      <span class="marken">${v.fach.map(k => `<span class="marke ${FACH[k][1]}">${FACH[k][0]}</span>`).join('')}</span></a>`).join('')
+    : '<p class="leer">Nichts gefunden. Anderen Filter wählen oder Suche leeren.</p>';
+}
+document.querySelectorAll('[data-laenge],[data-fach]').forEach(b => b.onclick = () => {
+  const art = b.dataset.laenge ? 'laenge' : 'fach';
+  document.querySelectorAll('[data-' + art + ']').forEach(x => x.setAttribute('aria-pressed', x === b));
+  f[art] = b.dataset[art]; zeige();
+});
+sel.onchange = () => { f.thema = sel.value; zeige(); };
+document.getElementById('suche').oninput = e => { f.suche = e.target.value; zeige(); };
+document.getElementById('zufall').onclick = () => {
+  const L = treffer(); if (!L.length) return;
+  const v = L[Math.floor(Math.random() * L.length)];
+  const a = [...document.querySelectorAll('#liste a')].find(x => x.getAttribute('href') === v.u);
+  if (a) { a.scrollIntoView({ block:'center', behavior:'smooth' }); a.focus(); a.animate([{ transform:'scale(1)' }, { transform:'scale(1.05)' }, { transform:'scale(1)' }], { duration:600, iterations:2 }); }
+};
+zeige();
+</script>
+<script src="../bti-seite.js"></script>
+</body></html>
