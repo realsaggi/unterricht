@@ -51,11 +51,11 @@ function einbauen(){
     <label class="weg"><input type="radio" name="abgWeg" value="code"><b>🔑 Mit Abgabecode</b> – KI-Vorbewertung ohne Namen
       <span class="erkl">Nur wenn Sie die <b>Einwilligung unterschrieben</b> haben. Ihre Antworten bekommen einen zufälligen Code
       (z. B. K7M-4QA) statt Ihres Namens. Eine KI macht einen Bewertungsvorschlag, die Note setzt die Lehrkraft.
-      Sie bekommen automatisch einen ausführlicheren Auswertungsbogen.</span></label>
+      Ihr Vorteil: ein ausführlicher Kommentar mit Verbesserungstipps zum Lernen.</span></label>
     <label class="weg"><input type="radio" name="abgWeg" value="ohne-ki"><b>✍ Ohne KI</b> – die Lehrkraft bewertet von Hand
-      <span class="erkl">Ihre Antworten gehen an keine KI. Sie bekommen Ihre Punkte, eine ausführliche Begründung gern auf Nachfrage. Sie geben hier ganz normal ab und gehen danach
+      <span class="erkl">Ihre Antworten gehen an keine KI. Die Lehrkraft korrigiert nach demselben Schema, Sie bekommen genau die gleichen Punkte, nur mit kürzerem Kommentar. Fragen zur Bewertung jederzeit gern. Sie geben hier ganz normal ab und gehen danach
       <b>nach vorne zur Lehrkraft</b> und sagen, <b>wo Sie gesessen haben</b>.</span></label>
-    <p class="klein" style="margin:6px 0 0">Beide Wege: <b>gleiche Frist, gleiche Kriterien, gleiche Punkte.</b> Nur die Rückmeldung unterscheidet sich: mit KI automatisch ausführlicher, ohne KI erklärt Herr Sagorski Ihre Bewertung gern, wenn Sie nachfragen.
+    <p class="klein" style="margin:6px 0 0">Beide Wege: <b>gleiche Frist, gleiches Bewertungsschema, genau die gleichen Punkte – nichts wird schlechter korrigiert.</b> Der einzige Unterschied: Mit KI bekommen Sie zusätzlich ausführliche Verbesserungstipps. Ohne KI erklärt Herr Sagorski Ihnen Ihre Bewertung gern, wenn Sie nachfragen.
       Abgeben müssen Sie in jedem Fall. Ohne Wahl gilt automatisch „Ohne KI“. Einwilligung zurückziehen? Einfach „Ohne KI“ wählen und der Lehrkraft Bescheid sagen.</p>
     </fieldset>`;
   while (box.firstChild) los.parentNode.insertBefore(box.firstChild, los);
