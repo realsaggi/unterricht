@@ -50,11 +50,12 @@ function einbauen(){
   box.innerHTML = `<fieldset id="abgWeg"><legend>Wie soll Ihre Abgabe bewertet werden? (bitte wählen)</legend>
     <label class="weg"><input type="radio" name="abgWeg" value="code"><b>🔑 Mit Abgabecode</b> – KI-Vorbewertung ohne Namen
       <span class="erkl">Nur wenn Sie die <b>Einwilligung unterschrieben</b> haben. Ihre Antworten bekommen einen zufälligen Code
-      (z. B. K7M-4QA) statt Ihres Namens. Eine KI macht einen Bewertungsvorschlag, die Note setzt die Lehrkraft.</span></label>
+      (z. B. K7M-4QA) statt Ihres Namens. Eine KI macht einen Bewertungsvorschlag, die Note setzt die Lehrkraft.
+      Sie bekommen automatisch einen ausführlicheren Auswertungsbogen.</span></label>
     <label class="weg"><input type="radio" name="abgWeg" value="ohne-ki"><b>✍ Ohne KI</b> – die Lehrkraft bewertet von Hand
-      <span class="erkl">Ihre Antworten gehen an keine KI. Sie geben hier ganz normal ab und gehen danach
+      <span class="erkl">Ihre Antworten gehen an keine KI. Sie bekommen Ihre Punkte, eine ausführliche Begründung gern auf Nachfrage. Sie geben hier ganz normal ab und gehen danach
       <b>nach vorne zur Lehrkraft</b> und sagen, <b>wo Sie gesessen haben</b>.</span></label>
-    <p class="klein" style="margin:6px 0 0">Beide Wege: <b>gleiche Frist, gleiche Bewertungskriterien, kein Nachteil.</b>
+    <p class="klein" style="margin:6px 0 0">Beide Wege: <b>gleiche Frist, gleiche Kriterien, gleiche Punkte.</b> Nur die Rückmeldung unterscheidet sich: mit KI automatisch ausführlicher, ohne KI erklärt Herr Sagorski Ihre Bewertung gern, wenn Sie nachfragen.
       Abgeben müssen Sie in jedem Fall. Ohne Wahl gilt automatisch „Ohne KI“. Einwilligung zurückziehen? Einfach „Ohne KI“ wählen und der Lehrkraft Bescheid sagen.</p>
     </fieldset>`;
   while (box.firstChild) los.parentNode.insertBefore(box.firstChild, los);
