@@ -24,10 +24,10 @@ box.className = 'dsh' + (oben ? '' : ' klein');
 box.innerHTML = oben
   ? `<h2>🔒 Neu: Ihre Abgaben und Ihr Datenschutz</h2>
      <p>Ab jetzt können Ihre Abgaben von einer KI <b>vorkorrigiert</b> werden. Dann bekommen Sie Ihre Rückmeldung schneller und ausführlicher.
-     Dabei sieht die KI <b>nie Ihren Namen</b>: Auf dem Dienstgerät der Lehrkraft wird Ihr Name automatisch durch einen zufälligen <b>Code</b> ersetzt (z. B. K7M-4QA).
+     Dabei sieht die KI <b>nie Ihren Namen</b>: Auf dem Gerät der Lehrkraft wird Ihr Name automatisch durch einen zufälligen <b>Code</b> ersetzt (z. B. K7M-4QA).
      Nur der Code und Ihre Antworten gehen an die KI. Erst danach ordnet die Lehrkraft das Ergebnis wieder Ihrem Namen zu. Die Note setzt immer die Lehrkraft.</p>
      <p><b>Das ist freiwillig</b> und gilt erst, wenn Sie die <b>Einwilligung unterschrieben</b> haben. Ohne Unterschrift wählen Sie bei der Abgabe „✍ Ohne KI“.
-     Dann korrigiert die Lehrkraft von Hand, nach demselben Schema und mit genau den gleichen Punkten. Nichts wird schlechter korrigiert; mit KI gibt es nur zusätzlich ausführliche Verbesserungstipps. Sie können Ihre Meinung jederzeit ändern:
+     Dann korrigiert die Lehrkraft von Hand, nach denselben Kriterien und ohne Nachteil für Sie. Sie können Ihre Meinung jederzeit ändern:
      einfach Herrn Sagorski ansprechen oder an sag@btineuss.de schreiben.</p>
      <p class="klein" style="color:#5c6475">Herr Sagorski hält sich nach bestem Wissen an die Datenschutz-Grundverordnung (DSGVO) und verarbeitet Ihre Daten so wenig wie möglich mit Ihrem Namen.</p>
      <div class="dsk"><a href="${INFO}">So funktioniert es genau</a><a class="zwei" href="${PDF}" target="_blank" rel="noopener">📄 Einwilligung als PDF</a></div>`
