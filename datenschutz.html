@@ -23,13 +23,13 @@ Die KI sieht dabei <b>nie Ihren Namen</b>, sondern nur einen zufälligen Code. D
 
 <section class="karte"><h2>So funktioniert der Abgabecode</h2>
 <ol class="fluss">
-<li>Sie geben wie gewohnt auf der Unterrichtsseite ab und wählen „🔑 Mit Abgabecode“.</li>
-<li>Ihre Abgabe wird auf dem Dienstgerät der Lehrkraft und im schulischen OneDrive gespeichert.</li>
-<li>Dort ersetzt ein Programm Ihren Namen automatisch durch einen zufälligen Code, zum Beispiel <code>K7M-4QA</code>. Welcher Code zu welchem Namen gehört, steht nur beim Dienstgerät der Lehrkraft und im schulischen OneDrive.</li>
-<li>Nur der Code und Ihre Antworten gehen an ein eigenes Bewertungsgerät (einen Raspberry Pi der Schule) und von dort an die KI. Dieses Gerät kennt weder Namen noch Codeliste noch Noten. Ihr Name und Angaben zu Ihrem Gerät gehen nicht mit.</li>
-<li>Das Ergebnis kommt nur mit Code und Punkten zurück. Die Lehrkraft ordnet es selbst wieder Ihrem Namen zu, prüft es und trägt die Note selbst in die Notenliste ein. Die KI bekommt Noten und Notenlisten nie zu sehen.</li>
+<li>Sie geben wie gewohnt auf der Lernseite ab und wählen „🔑 Mit Abgabecode“.</li>
+<li>Ein Formular im Schulkonto legt Ihre Abgabe im schulischen OneDrive ab. Von dort holt sie das Dienstgerät (Dienstlaptop) der Lehrkraft.</li>
+<li><b>Zehn Minuten vor Stundenende</b> ersetzt ein Programm auf dem Dienstlaptop Ihren Namen durch einen zufälligen Code, zum Beispiel <code>K7M-4QA</code>. Namen im Antworttext werden zusätzlich unkenntlich gemacht. Welcher Code zu welchem Namen gehört, steht nur auf dem Dienstlaptop und im schulischen OneDrive.</li>
+<li>Nur der Code und Ihre Antworten gehen an den Bewertungsrechner der Schule (einen Raspberry Pi). Dort macht die KI einen Punktvorschlag und schreibt Lerntipps. Der Bewertungsrechner kennt keine Namen, keine Codeliste und keine Noten. Er löscht alles nach 14 Tagen.</li>
+<li>Zurück kommen nur Code, Punkte und Lerntipps. Erst auf dem Dienstlaptop wird der Code wieder Ihrem Namen zugeordnet. Das Ergebnis liegt dort als PDF für die Klasse und wird bei Bedarf ausgedruckt.</li>
+<li>Die Lehrkraft prüft den Vorschlag und setzt die Note. Sie trägt sie <b>selbst von Hand</b> in ihre Notenliste ein, ohne Programm und ohne KI. Sie bekommen einen Ausdruck mit Punkten und Lerntipps.</li>
 </ol>
-<p class="klein"><b>Stand der Umstellung:</b> Der Ablauf wird im Dezember 2026 auf das Dienstgerät der Lehrkraft und den Schul-Pi umgestellt. Bis dahin bekommt die KI bei der Bewertung nur Code und Antwort, nicht Ihren Namen. Technisch vollständig getrennt ist es erst mit Dienstgerät und Schul-Pi.</p>
 <p class="klein">Bitte schreiben Sie keine Namen, Ausbildungsbetriebe, Adressen oder andere persönliche Angaben in Ihre Antworten. Steht Ihr Name trotzdem im Text, wird er nach Möglichkeit vorher entfernt.</p></section>
 
 <section class="karte"><h2>Schaubild: Wohin Ihre Daten gehen</h2>
@@ -48,16 +48,20 @@ Die KI sieht dabei <b>nie Ihren Namen</b>, sondern nur einen zufälligen Code. D
 <section class="karte"><h2>Was wo liegt</h2>
 <ul>
 <li><b>Noten, Klassenlisten, Codeliste:</b> nur auf dem Dienstgerät der Lehrkraft und im schulischen OneDrive. Keine KI greift darauf zu.</li>
-<li><b>Ihre Antworten mit Code:</b> auf dem Bewertungsgerät der Schule, nur so lange wie für die Bewertung nötig.</li>
+<li><b>Ihre Antworten mit Code:</b> auf dem Bewertungsrechner der Schule, höchstens 14 Tage.</li>
+<li><b>Ihre Abgaben und Ergebnisse mit Namen:</b> nur auf dem Dienstlaptop und im schulischen OneDrive, nach den Aufbewahrungsregeln der Schule.</li>
 <li><b>Unterrichtsmaterial:</b> Arbeitsblätter, Lernseiten und Planungen enthalten keine Angaben über Sie. Nur dieses Material wird mit KI-Hilfe erstellt und überarbeitet.</li>
 </ul></section>
 
 <section class="karte"><h2>Ihre Wahl bei jeder Abgabe</h2>
 <div class="weg">
 <div><b>🔑 Mit Abgabecode</b><br>Nur mit unterschriebener Einwilligung. KI-Vorschlag ohne Namen, Note von der Lehrkraft. Zusätzlich bekommen Sie einen ausführlichen Kommentar mit Verbesserungstipps zum Lernen.</div>
-<div><b>✍ Ohne KI</b><br>Die Lehrkraft korrigiert vollständig selbst, nach demselben Schema und mit genau den gleichen Punkten. Sie bekommen Ihre Punktzahl und auf Nachfrage jederzeit eine ausführliche Begründung, mündlich oder schriftlich. Nach der Abgabe nach vorne gehen und sagen, wo Sie gesessen haben.</div>
+<div><b>✍ Ohne KI</b><br>Ihre Abgabe geht nie an den Bewertungsrechner oder eine KI. Die Lehrkraft korrigiert sie bis zur nächsten Stunde selbst, nach demselben Schema und mit genau den gleichen Punkten. Sie bekommen Ihre Punktzahl und auf Nachfrage jederzeit eine ausführliche Begründung, mündlich oder schriftlich. Nach der Abgabe nach vorne gehen und sagen, wo Sie gesessen haben.</div>
 </div>
 <p>Beide Wege: <b>gleiche Frist, gleiches Bewertungsschema, genau die gleichen Punkte. Nichts wird schlechter korrigiert.</b> Der einzige Unterschied: Mit KI bekommen Sie zusätzlich einen ausführlichen Kommentar mit Verbesserungstipps zum Lernen. Ohne KI erklärt Ihnen Herr Sagorski Ihre Bewertung gern, wenn Sie nachfragen. Abgeben müssen alle. Ohne Einwilligung gilt immer „Ohne KI“.</p></section>
+
+<section class="karte"><h2>Nicht einverstanden mit der Bewertung?</h2>
+<p>Gegen eine Bewertung mit KI-Vorschlag können Sie <b>jederzeit Einspruch</b> einlegen. Sprechen Sie Herrn Sagorski an. Dann korrigiert er Ihre Abgabe selbst noch einmal. Die Note setzt in jedem Fall die Lehrkraft, nie die KI.</p></section>
 
 <section class="karte"><h2>Meinung geändert?</h2>
 <p>Sie können Ihre Einwilligung jederzeit ohne Begründung für künftige Abgaben zurücknehmen. Sprechen Sie Herrn Sagorski an oder schreiben Sie an
@@ -79,7 +83,7 @@ Die KI sieht dabei <b>nie Ihren Namen</b>, sondern nur einen zufälligen Code. D
 <ul>
 <li>Verantwortlich für die Datenverarbeitung ist die Schule (Berufskolleg für Technik und Informatik Neuss). Eingesetzter KI-Dienst: Claude (Anthropic).</li>
 <li>Auch mit Code gelten Ihre Abgaben rechtlich als personenbezogen (pseudonymisiert), weil die Lehrkraft sie Ihnen zuordnen kann.</li>
-<li>Ihre Abgaben werden nur so lange gespeichert, wie es für die Bewertung nötig ist.</li>
+<li>Ihre Abgaben werden nach den Aufbewahrungsregeln der Schule gespeichert und danach gelöscht. Auf dem Bewertungsrechner werden sie nach 14 Tagen gelöscht.</li>
 <li>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei der Aufsichtsbehörde (LDI NRW). Die/der Datenschutzbeauftragte der Schule ist über das Sekretariat erreichbar.</li>
 </ul>
 <p>Herr Sagorski hält sich nach bestem Wissen an die Datenschutz-Grundverordnung (DSGVO) und verarbeitet Ihre Daten so wenig wie möglich mit Ihrem Namen.</p>
