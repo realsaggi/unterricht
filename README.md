@@ -36,10 +36,10 @@ const WEIHNACHTEN = {
 Zum Ansehen ohne Änderung: `?weihnachten=an` oder `?weihnachten=aus` an die Adresse hängen.
 Für nächstes Jahr nur `von`, `bis`, `letzteStunde` und `wiederAb` anpassen.
 
-## Kahoot-Link eintragen
+## Kahoot-Link ändern
 
 In `lernspiele/index.html` die Zeile `const KAHOOT_PROFIL = '';` suchen und den Link zum eigenen Kahoot-Profil oder zur Sammlung eintragen.
-Solange sie leer ist, steht dort „Link folgt“.
+Eingetragen seit 16.12.2026 (Konto über das Microsoft-Schulkonto). Leer = „Link folgt“.
 
 ## Neues eigenes Lernspiel hochladen
 
