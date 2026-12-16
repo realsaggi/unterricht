@@ -3,8 +3,8 @@
  * Eingebunden auf der Startseite, den Klassenseiten und (über abgabe-wahl.js) auf allen Lernseiten. */
 (function(){
 'use strict';
-const SICHTBAR = false;   /* bis zum Umzug auf Dienstlaptop und Schul-Pi aus; LIVE_SCHALTEN (PR 6) stellt auf true */
-const OBEN_BIS = '2026-12-22';
+const SICHTBAR = true;    /* mit PR 6 (LIVE_SCHALTEN) eingeschaltet */
+const OBEN_BIS = '2027-01-31';
 const src = (document.currentScript && document.currentScript.src) || '';
 const BASIS = src ? src.replace(/datenschutz-hinweis\.js(\?.*)?$/, '') : '';
 const INFO = BASIS + 'datenschutz.html', PDF = BASIS + 'datenschutz/Einwilligung_KI-Korrektur_Abgabecode.pdf';
