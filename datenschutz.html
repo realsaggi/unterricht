@@ -24,12 +24,19 @@ Die KI sieht dabei <b>nie Ihren Namen</b>, sondern nur einen zufälligen Code. D
 <section class="karte"><h2>So funktioniert der Abgabecode</h2>
 <ol class="fluss">
 <li>Sie geben wie gewohnt auf der Unterrichtsseite ab und wählen „🔑 Mit Abgabecode“.</li>
-<li>Ihre Abgabe wird auf einem Gerät der Lehrkraft gespeichert (künftig ein Raspberry Pi der Schule).</li>
-<li>Dort ersetzt ein Programm Ihren Namen automatisch durch einen zufälligen Code, zum Beispiel <code>K7M-4QA</code>. Welcher Code zu welchem Namen gehört, steht nur auf diesem Gerät.</li>
-<li>An die KI gehen nur der Code und Ihre Antworten. Ihr Name und Angaben zu Ihrem Gerät gehen nicht mit.</li>
-<li>Das Ergebnis kommt mit dem Code zurück. Erst auf dem Gerät der Lehrkraft wird es wieder Ihrem Namen zugeordnet und nach Prüfung in die Notenliste eingetragen.</li>
+<li>Ihre Abgabe wird auf dem Dienstgerät der Lehrkraft und im schulischen OneDrive gespeichert.</li>
+<li>Dort ersetzt ein Programm Ihren Namen automatisch durch einen zufälligen Code, zum Beispiel <code>K7M-4QA</code>. Welcher Code zu welchem Namen gehört, steht nur beim Dienstgerät der Lehrkraft und im schulischen OneDrive.</li>
+<li>Nur der Code und Ihre Antworten gehen an ein eigenes Bewertungsgerät (einen Raspberry Pi der Schule) und von dort an die KI. Dieses Gerät kennt weder Namen noch Codeliste noch Noten. Ihr Name und Angaben zu Ihrem Gerät gehen nicht mit.</li>
+<li>Das Ergebnis kommt nur mit Code und Punkten zurück. Die Lehrkraft ordnet es selbst wieder Ihrem Namen zu, prüft es und trägt die Note selbst in die Notenliste ein. Die KI bekommt Noten und Notenlisten nie zu sehen.</li>
 </ol>
 <p class="klein">Bitte schreiben Sie keine Namen, Ausbildungsbetriebe, Adressen oder andere persönliche Angaben in Ihre Antworten. Steht Ihr Name trotzdem im Text, wird er nach Möglichkeit vorher entfernt.</p></section>
+
+<section class="karte"><h2>Was wo liegt</h2>
+<ul>
+<li><b>Noten, Klassenlisten, Codeliste:</b> nur auf dem Dienstgerät der Lehrkraft und im schulischen OneDrive. Keine KI greift darauf zu.</li>
+<li><b>Ihre Antworten mit Code:</b> auf dem Bewertungsgerät der Schule, nur so lange wie für die Bewertung nötig.</li>
+<li><b>Unterrichtsmaterial:</b> Arbeitsblätter, Lernseiten und Planungen enthalten keine Angaben über Sie. Nur dieses Material wird mit KI-Hilfe erstellt und überarbeitet.</li>
+</ul></section>
 
 <section class="karte"><h2>Ihre Wahl bei jeder Abgabe</h2>
 <div class="weg">
