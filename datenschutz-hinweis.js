@@ -41,3 +41,6 @@ function einsetzen(){
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', einsetzen); else einsetzen();
 })();
+/* Navigation und Weihnachtsmodus (bti-seite.js) mitladen, falls eine Seite neu erzeugt wurde und den Verweis nicht hat */
+(function(){ if (window.__btiSeite || document.querySelector('script[src$="bti-seite.js"]')) return; const me = document.currentScript && document.currentScript.src; if (!me) return;
+  const sc = document.createElement('script'); sc.src = me.replace(/datenschutz-hinweis\.js(\?.*)?$/, 'bti-seite.js'); document.head.appendChild(sc); })();

@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>🎮 Lernspiele – Herr Sagorski</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🎮</text></svg>">
+<style>
+body{margin:0;font:17px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f7f9;color:#1d2330}
+header{background:#263238;color:#fff;padding:16px 20px}header h1{margin:0;font-size:1.35rem}header div{opacity:.9}
+main{max-width:980px;margin:0 auto;padding:14px}
+.hin{background:#fff9db;border-left:6px solid #fbbf24;border-radius:10px;padding:10px 14px;margin:12px 0}
+.std{background:#fff;border-radius:12px;padding:12px 16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:6px solid #7048e8}
+.std h2{margin:0 0 4px;font-size:1.15rem}.std>p{margin:4px 0 8px;color:#5c6475}
+.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.karte{display:flex;flex-direction:column;gap:4px;background:#fbfbfd;border:1px solid #e3e6ec;border-radius:12px;padding:12px 14px;text-decoration:none;color:#1d2330;
+  transition:transform .15s,box-shadow .15s}
+a.karte:hover,a.karte:focus{transform:translateY(-3px);box-shadow:0 6px 16px rgba(11,18,32,.14)}
+.karte .kopf{display:flex;gap:8px;align-items:center}.karte .sym{font-size:1.7rem;line-height:1}.karte b{font-size:1.02rem}
+.karte small{color:#5c6475;font-size:.86rem}.karte .wie{font-size:.78rem;font-weight:700;color:#0b57d0}
+.karte .ext:after{content:" ↗";color:#8a93a3}
+.marken{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.marke{font-size:.72rem;font-weight:700;border-radius:99px;padding:1px 8px;background:#eef1f5;color:#3b4250}
+.m-pol{background:#dcfce7;color:#166534}.m-wi{background:#dbeafe;color:#1e40af}.m-inf{background:#fef9c3;color:#854d0e}.m-bo{background:#ffedd5;color:#9a3412}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.filter button{font:inherit;font-size:.92rem;font-weight:700;border:2px solid #c5cad3;background:#fff;border-radius:99px;padding:4px 12px;cursor:pointer;color:#1d2330}
+.filter button[aria-pressed="true"]{background:#263238;border-color:#263238;color:#fff}
+.kahoot{border-left-color:#46178f}.eigene{border-left-color:#e8590c;background:linear-gradient(180deg,#fff,#fff8f1)}
+.leer{color:#8a93a3;font-style:italic}
+.platzhalter{display:inline-block;background:#f3f0ff;border:2px dashed #b197fc;border-radius:10px;padding:6px 10px;color:#5f3dc4;font-weight:600}
+.knopf{display:inline-block;background:#46178f;color:#fff!important;border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none;margin:4px 6px 0 0}
+.knopf.zwei{background:#fff;color:#46178f!important;border:2px solid #46178f;padding:6px 12px}
+.d{color:#5c6475;font-size:.88rem}
+</style></head><body>
+<header><h1>🎮 Lernspiele</h1><div>Kurze Spiele für den Unterricht – mit dem Handy, per Code oder QR-Code, oder vorne am Beamer</div></header>
+<main>
+<p class="hin"><b>So bleiben Ihre Daten bei Ihnen:</b> Hier stehen nur <b>Links</b>, nichts ist eingebettet, und diese Seite speichert nichts.
+Bei Quiz-Spielen mit Code (Kahoot, Blooket, Wayground, Mentimeter) brauchen Sie <b>kein Konto</b>. Geben Sie dort nur einen <b>Spitznamen</b> ein, nie Ihren echten vollen Namen.</p>
+
+<section class="std kahoot" id="kahoot"><h2>⚡ Kahoot! – Herr Sagorskis Quiz</h2>
+<p>Herr Sagorski startet das Quiz vorne. Sie öffnen <b>kahoot.it</b> (oder scannen den QR-Code am Beamer), tippen die <b>Game-PIN</b> ein und wählen einen Spitznamen.</p>
+<a class="knopf" href="https://kahoot.it/" target="_blank" rel="noopener noreferrer">▶ Mitspielen: kahoot.it</a>
+<span id="kahootProfil"></span>
+</section>
+
+<section class="std" id="schnell"><h2>📱 Schnell-Quiz mit dem Handy</h2>
+<p>Für 5–15 Minuten im Unterricht. Die Lehrkraft zeigt einen Code oder QR-Code, Sie machen mit dem Handy mit.</p>
+<div class="karten">
+ <a class="karte" href="https://play.blooket.com/" target="_blank" rel="noopener noreferrer"><span class="kopf"><span class="sym">🟦</span><b class="ext">Blooket</b></span>
+  <small>Quiz als Spiel mit Spielmodi (z. B. Tower Defense, Café). Code eingeben, Spitzname wählen.</small><span class="wie">Code · Handy</span></a>
+ <a class="karte" href="https://quizizz.com/join" target="_blank" rel="noopener noreferrer"><span class="kopf"><span class="sym">🟪</span><b class="ext">Wayground (früher Quizizz)</b></span>
+  <small>Quiz im eigenen Tempo, auch mit Memes nach jeder Frage. Code eingeben, los.</small><span class="wie">Code · Handy</span></a>
+ <a class="karte" href="https://www.menti.com/" target="_blank" rel="noopener noreferrer"><span class="kopf"><span class="sym">📊</span><b class="ext">Mentimeter</b></span>
+  <small>Live-Umfragen, Wortwolken und Quiz. Ohne Anmeldung, nur den Code vom Beamer eintippen.</small><span class="wie">Code · Handy · anonym möglich</span></a>
+ <a class="karte" href="https://learningapps.org/" target="_blank" rel="noopener noreferrer"><span class="kopf"><span class="sym">🧩</span><b class="ext">LearningApps</b></span>
+  <small>Kleine Übungen: Zuordnen, Lückentext, Millionenspiel, Kreuzworträtsel. Viele fertige Apps zu jedem Fach.</small><span class="wie">Link · ohne Konto spielbar</span></a>
+ <a class="karte" href="https://www.oncoo.de/" target="_blank" rel="noopener noreferrer"><span class="kopf"><span class="sym">🗂️</span><b class="ext">ONCOO</b></span>
+  <small>Kartenabfrage, Zielscheibe, Placemat – gemeinsam Ideen sammeln, ohne Namen.</small><span class="wie">Code · Handy · ohne Namen</span></a>
+ <a class="karte" href="https://www.plickers.com/" target="_blank" rel="noopener noreferrer"><span class="kopf"><span class="sym">🔳</span><b class="ext">Plickers</b></span>
+  <small>Ganz ohne Handy: Sie halten eine Papierkarte hoch, die Lehrkraft scannt die Klasse.</small><span class="wie">Papierkarte · kein Gerät nötig</span></a>
+</div>
+<p class="d" style="margin-top:8px">„Messwiss“ aus der Sprachnachricht haben wir als <b>Mentimeter</b> gedeutet (Live-Umfrage mit Code). Falls Quizizz gemeint war: das heißt jetzt <b>Wayground</b>, beide stehen oben.</p>
+</section>
+
+<section class="std" id="fremde"><h2>🌍 Fremde Lernspiele nach Fach</h2>
+<p>Ausgewählte Spiele von anderen Anbietern, meist kostenlos und ohne Anmeldung. Fach wählen:</p>
+<div class="filter" role="group" aria-label="Fach wählen">
+ <button type="button" data-fach="alle" aria-pressed="true">Alle</button>
+ <button type="button" data-fach="pol" aria-pressed="false">🏛️ Politik</button>
+ <button type="button" data-fach="wi" aria-pressed="false">💶 Wirtschaft</button>
+ <button type="button" data-fach="inf" aria-pressed="false">💻 Informatik</button>
+ <button type="button" data-fach="bo" aria-pressed="false">🧭 Berufsorientierung</button>
+</div>
+<div class="karten" id="fremdeListe"></div>
+</section>
+
+<section class="std eigene" id="eigene"><h2>⭐ Eigene Lernspiele</h2>
+<p>Selbst gebaute Spiele aus dem Unterricht bei Herrn Sagorski. Laufen direkt hier auf der Seite, ohne Anmeldung, ohne Speichern, ohne Tracker.</p>
+<div class="karten" id="eigeneListe"><p class="leer">Noch keine eigenen Spiele eingetragen.</p></div>
+</section>
+
+<p class="d">Stand 16.12.2026 · alle Links geprüft am 16.12.2026 · keine Cookies, keine Einbettungen</p>
+</main>
+<script>
+/* ====== HIER EINTRAGEN: Link zu Herrn Sagorskis Kahoot-Profil oder Kahoot-Sammlung ======
+   Beispiel: const KAHOOT_PROFIL = 'https://create.kahoot.it/profiles/...';
+   Leer lassen, solange es noch keinen Link gibt. */
+const KAHOOT_PROFIL = '';
+
+/* Fremde Lernspiele: nur Links. fach: pol, wi, inf, bo (mehrere möglich) */
+const FREMDE = [
+ { fach:['pol'], sym:'📰', titel:'Bad News', text:'Sie spielen selbst Fake-News-Macher und lernen dabei, wie Desinformation funktioniert.', wie:'Browser · bpb-Empfehlung', url:'https://www.bpb.de/lernen/games/gzpb/547616/bad-news/' },
+ { fach:['pol'], sym:'🎭', titel:'Fake It To Make It', text:'Rollenwechsel: Sie betreiben eine Fake-News-Seite und verdienen mit Klicks Geld. Ca. 30–60 Min., ab 12.', wie:'Browser · bpb', url:'https://www.bpb.de/lernen/games/fakeittomakeit/' },
+ { fach:['pol'], sym:'🐙', titel:'Moderate Cuddlefish', text:'Sie moderieren Kommentare: stehen lassen oder löschen? Passt zu Hate Speech und Diskussionsregeln im Netz.', wie:'Handy-App · bpb', url:'https://www.bpb.de/shop/multimedia/mobil/moderate-cuddlefish/' },
+ { fach:['pol'], sym:'🔍', titel:'Hidden Codes', text:'Spiel in einer Social-Media-Oberfläche: Extremistische Codes und Symbole erkennen.', wie:'Handy · bpb', url:'https://www.bpb.de/lernen/games/gzpb/547155/hidden-codes/' },
+ { fach:['pol'], sym:'🌀', titel:'Wiebkes wirre Welt', text:'Wie Verschwörungserzählungen sich im Netz verbreiten – und wie man dagegenhält.', wie:'Browser · bpb', url:'https://www.bpb.de/lernen/games/gzpb/559372/wiebkes-wirre-welt/' },
+ { fach:['pol'], sym:'🏛️', titel:'Willkommen im Bundestag', text:'Online-Rollenspiel: Sie sind Abgeordnete und bringen ein Gesetz durch den Bundestag.', wie:'Planspiel · bpb-Datenbank', url:'https://www.bpb.de/lernen/angebote/planspiele/datenbank-planspiele/562034/online-basiertes-rollenspiel-willkommen-im-bundestag/' },
+ { fach:['pol','wi'], sym:'🇪🇺', titel:'Unionslabor', text:'Kostenloses Online-Planspiel zur EU: verhandeln, abstimmen, Kompromisse finden.', wie:'Planspiel · bpb-Datenbank', url:'https://www.bpb.de/lernen/angebote/planspiele/datenbank-planspiele/502907/unionslabor-kostenloses-onlineplanspiel-zum-thema-eu/' },
+ { fach:['pol','wi'], sym:'🌡️', titel:'Beecarbonize', text:'Kartenspiel über Klima-Kipppunkte: Wirtschaft, Energie und Gesellschaft im Gleichgewicht halten.', wie:'Browser/Handy · bpb-Empfehlung', url:'https://www.bpb.de/lernen/games/gzpb/546141/beecarbonize/' },
+ { fach:['pol'], sym:'🎲', titel:'Alle Games zur politischen Bildung', text:'Die Übersicht der bpb mit vielen weiteren Spielen, nach Themen sortiert.', wie:'Übersicht · bpb', url:'https://www.bpb.de/lernen/games/546001/games-zur-politischen-bildung/' },
+ { fach:['inf'], sym:'🧱', titel:'Blockly Games', text:'Programmieren mit Blöcken: Labyrinth, Vogel, Turtle … bis zum ersten echten JavaScript.', wie:'Browser · ohne Konto · Deutsch', url:'https://blockly.games/?lang=de' },
+ { fach:['inf'], sym:'🦫', titel:'Informatik-Biber: Bibertests', text:'Knobelaufgaben aus dem größten Informatik-Wettbewerb. Ganzjährig online üben.', wie:'Browser · kostenlos', url:'https://bwinf.de/biber/' },
+ { fach:['inf'], sym:'🐸', titel:'Flexbox Froggy', text:'Frösche auf Seerosen bringen – und dabei CSS-Flexbox für Webseiten lernen.', wie:'Browser · Deutsch wählbar', url:'https://flexboxfroggy.com/#de' },
+ { fach:['inf'], sym:'🕵️', titel:'SQL Murder Mystery', text:'Einen Kriminalfall mit SQL-Abfragen lösen. Für alle, die Datenbanken schon kennen. (Englisch)', wie:'Browser · ohne Konto', url:'https://mystery.knightlab.com/' },
+ { fach:['bo'], sym:'🧭', titel:'Check-U', text:'Erkundungstool der Arbeitsagentur: Welche Ausbildung passt zu meinen Stärken und Interessen?', wie:'Browser · Arbeitsagentur', url:'https://www.arbeitsagentur.de/bildung/welche-ausbildung-welches-studium-passt' },
+ { fach:['bo'], sym:'🪐', titel:'planet-beruf.de', text:'Berufswahl-Portal mit Spielen und Tests, z. B. „Abenteuer Berufe“ und „Gesucht – gefunden – ICH“.', wie:'Browser · Arbeitsagentur', url:'https://planet-beruf.de/' },
+ { fach:['bo'], sym:'✅', titel:'Berufscheck (AUBI-plus)', text:'Kurzer Test: Welche Berufe passen zu mir? Mit Berufsbeschreibungen.', wie:'Browser · ohne Konto', url:'https://www.aubi-plus.de/berufscheck/' },
+ { fach:['bo','inf'], sym:'📚', titel:'BIBB-Berufesuche', text:'Steckbriefe zu allen Ausbildungsberufen – gut für Berufsbörse und Berufssteckbrief.', wie:'Nachschlagen · BIBB', url:'https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php' }
+];
+const FACH = { pol:['Politik','m-pol'], wi:['Wirtschaft','m-wi'], inf:['Informatik','m-inf'], bo:['Berufsorientierung','m-bo'] };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function zeigeFremde(f){
+  const l = document.getElementById('fremdeListe');
+  l.innerHTML = FREMDE.filter(s => f === 'alle' || s.fach.includes(f)).map(s =>
+    `<a class="karte" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span class="kopf"><span class="sym">${s.sym}</span><b class="ext">${esc(s.titel)}</b></span>
+     <small>${esc(s.text)}</small><span class="wie">${esc(s.wie)}</span>
+     <span class="marken">${s.fach.map(k => `<span class="marke ${FACH[k][1]}">${FACH[k][0]}</span>`).join('')}</span></a>`).join('');
+}
+document.querySelectorAll('.filter button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  zeigeFremde(b.dataset.fach);
+});
+zeigeFremde('alle');
+
+document.getElementById('kahootProfil').innerHTML = KAHOOT_PROFIL
+  ? `<a class="knopf zwei" href="${esc(KAHOOT_PROFIL)}" target="_blank" rel="noopener noreferrer">📚 Herr Sagorskis Kahoots ansehen</a>`
+  : `<span class="platzhalter">📚 Herr Sagorskis Kahoot-Sammlung: Link folgt</span>`;
+</script>
+<script src="eigene/spiele.js"></script>
+<script>
+(function(){
+  const L = window.EIGENE_SPIELE || [], box = document.getElementById('eigeneListe');
+  if (!L.length) return;
+  box.innerHTML = L.filter(s => !s.versteckt).map(s =>
+    `<a class="karte" href="eigene/${encodeURIComponent(s.ordner)}/"><span class="kopf"><span class="sym">${s.symbol || '🎲'}</span><b>${esc(s.titel)}</b></span>
+     <small>${esc(s.kurz || '')}</small><span class="wie">${esc([s.dauer, s.modus].filter(Boolean).join(' · '))}</span>
+     <span class="marken">${(s.faecher || []).map(k => FACH[k] ? `<span class="marke ${FACH[k][1]}">${FACH[k][0]}</span>` : `<span class="marke">${esc(k)}</span>`).join('')}</span></a>`).join('');
+})();
+</script>
+<script src="../bti-seite.js"></script>
+</body></html>
