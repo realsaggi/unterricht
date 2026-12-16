@@ -3,6 +3,7 @@
  * Eingebunden auf der Startseite, den Klassenseiten und (über abgabe-wahl.js) auf allen Lernseiten. */
 (function(){
 'use strict';
+const SICHTBAR = false;   /* bis zum Umzug auf Dienstlaptop und Schul-Pi aus; LIVE_SCHALTEN (PR 6) stellt auf true */
 const OBEN_BIS = '2026-12-22';
 const src = (document.currentScript && document.currentScript.src) || '';
 const BASIS = src ? src.replace(/datenschutz-hinweis\.js(\?.*)?$/, '') : '';
@@ -35,9 +36,13 @@ box.innerHTML = oben
      Widerruf jederzeit bei Herrn Sagorski. <a href="${INFO}">Mehr dazu</a> · <a href="${PDF}" target="_blank" rel="noopener">Einwilligung (PDF)</a>`;
 
 function einsetzen(){
+  if (!SICHTBAR) return;
   if (document.querySelector('.dsh')) return;
   const main = document.querySelector('main') || document.body;
   if (oben) main.insertBefore(box, main.firstChild); else main.appendChild(box);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', einsetzen); else einsetzen();
 })();
+/* Navigation und Weihnachtsmodus (bti-seite.js) mitladen, falls eine Seite neu erzeugt wurde und den Verweis nicht hat */
+(function(){ if (window.__btiSeite || document.querySelector('script[src$="bti-seite.js"]')) return; const me = document.currentScript && document.currentScript.src; if (!me) return;
+  const sc = document.createElement('script'); sc.src = me.replace(/datenschutz-hinweis\.js(\?.*)?$/, 'bti-seite.js'); document.head.appendChild(sc); })();
