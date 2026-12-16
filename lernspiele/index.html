@@ -82,6 +82,10 @@ Bei Quiz-Spielen mit Code (Kahoot, Blooket, Wayground, Mentimeter) brauchen Sie 
    Beispiel: const KAHOOT_PROFIL = 'https://create.kahoot.it/profiles/...';
    Leer lassen, solange es noch keinen Link gibt. */
 const KAHOOT_PROFIL = 'https://create.kahoot.it/profiles/fb100777-a110-4ea8-a50f-e12d8184f71c';
+/* Einzelne Kahoots (Teilen-Link aus Kahoot). Neue einfach als weitere Zeile ergänzen. */
+const KAHOOT_QUIZZE = [
+  { titel: '🎄 Weihnachts-Blitzquiz', url: 'https://create.kahoot.it/share/weihnachts-blitzquiz/6005e450-7873-404c-a5c5-6581ba4fc374' }
+];
 
 /* Fremde Lernspiele: nur Links. fach: pol, wi, inf, bo (mehrere möglich) */
 const FREMDE = [
@@ -122,6 +126,8 @@ zeigeFremde('alle');
 document.getElementById('kahootProfil').innerHTML = KAHOOT_PROFIL
   ? `<a class="knopf zwei" href="${esc(KAHOOT_PROFIL)}" target="_blank" rel="noopener noreferrer">📚 Herr Sagorskis Kahoots ansehen</a>`
   : `<span class="platzhalter">📚 Herr Sagorskis Kahoot-Sammlung: Link folgt</span>`;
+document.getElementById('kahootProfil').insertAdjacentHTML('beforeend', KAHOOT_QUIZZE.map(k =>
+  `<a class="knopf zwei" href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.titel)}</a>`).join(''));
 </script>
 <script src="eigene/spiele.js"></script>
 <script>

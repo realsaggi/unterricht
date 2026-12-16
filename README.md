@@ -40,6 +40,7 @@ Für nächstes Jahr nur `von`, `bis`, `letzteStunde` und `wiederAb` anpassen.
 
 In `lernspiele/index.html` die Zeile `const KAHOOT_PROFIL = '';` suchen und den Link zum eigenen Kahoot-Profil oder zur Sammlung eintragen.
 Eingetragen seit 16.12.2026 (Konto über das Microsoft-Schulkonto). Leer = „Link folgt“.
+Einzelne Kahoots: in `KAHOOT_QUIZZE` darunter den Teilen-Link aus Kahoot als neue Zeile ergänzen.
 
 ## Neues eigenes Lernspiel hochladen
 
