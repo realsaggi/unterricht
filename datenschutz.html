@@ -24,23 +24,56 @@ Die KI sieht dabei <b>nie Ihren Namen</b>, sondern nur einen zufälligen Code. D
 <section class="karte"><h2>So funktioniert der Abgabecode</h2>
 <ol class="fluss">
 <li>Sie geben wie gewohnt auf der Unterrichtsseite ab und wählen „🔑 Mit Abgabecode“.</li>
-<li>Ihre Abgabe wird auf einem Gerät der Lehrkraft gespeichert (künftig ein Raspberry Pi der Schule).</li>
-<li>Dort ersetzt ein Programm Ihren Namen automatisch durch einen zufälligen Code, zum Beispiel <code>K7M-4QA</code>. Welcher Code zu welchem Namen gehört, steht nur auf diesem Gerät.</li>
-<li>An die KI gehen nur der Code und Ihre Antworten. Ihr Name und Angaben zu Ihrem Gerät gehen nicht mit.</li>
-<li>Das Ergebnis kommt mit dem Code zurück. Erst auf dem Gerät der Lehrkraft wird es wieder Ihrem Namen zugeordnet und nach Prüfung in die Notenliste eingetragen.</li>
+<li>Ihre Abgabe wird auf dem Dienstgerät der Lehrkraft und im schulischen OneDrive gespeichert.</li>
+<li>Dort ersetzt ein Programm Ihren Namen automatisch durch einen zufälligen Code, zum Beispiel <code>K7M-4QA</code>. Welcher Code zu welchem Namen gehört, steht nur beim Dienstgerät der Lehrkraft und im schulischen OneDrive.</li>
+<li>Nur der Code und Ihre Antworten gehen an ein eigenes Bewertungsgerät (einen Raspberry Pi der Schule) und von dort an die KI. Dieses Gerät kennt weder Namen noch Codeliste noch Noten. Ihr Name und Angaben zu Ihrem Gerät gehen nicht mit.</li>
+<li>Das Ergebnis kommt nur mit Code und Punkten zurück. Die Lehrkraft ordnet es selbst wieder Ihrem Namen zu, prüft es und trägt die Note selbst in die Notenliste ein. Die KI bekommt Noten und Notenlisten nie zu sehen.</li>
 </ol>
+<p class="klein"><b>Stand der Umstellung:</b> Der Ablauf wird im Dezember 2026 auf das Dienstgerät der Lehrkraft und den Schul-Pi umgestellt. Bis dahin bekommt die KI bei der Bewertung nur Code und Antwort, nicht Ihren Namen. Technisch vollständig getrennt ist es erst mit Dienstgerät und Schul-Pi.</p>
 <p class="klein">Bitte schreiben Sie keine Namen, Ausbildungsbetriebe, Adressen oder andere persönliche Angaben in Ihre Antworten. Steht Ihr Name trotzdem im Text, wird er nach Möglichkeit vorher entfernt.</p></section>
+
+<section class="karte"><h2>Schaubild: Wohin Ihre Daten gehen</h2>
+<p>Oben der Weg mit Abgabecode (KI-Vorschlag), darunter der Weg ohne KI. Beide führen zu den gleichen Punkten.</p>
+<p><a href="datenschutz/schaubild.png" target="_blank" rel="noopener"><img src="datenschutz/schaubild.png" alt="Schaubild: Weg A mit Abgabecode geht über Dienstlaptop und Schul-Pi nur mit Code zur KI; Weg B ohne KI bleibt beim Dienstlaptop und der Lehrkraft; Noten und Codeliste nur auf Dienstlaptop und Schul-OneDrive." style="width:100%;height:auto;border:1px solid #d0bfff;border-radius:8px"></a></p>
+<p class="klein">Zum Vergrößern antippen.</p></section>
+
+<section class="karte"><h2>Der Bewertungsrechner kennt niemanden</h2>
+<p>Der Bewertungsrechner (ein Raspberry Pi der Schule) ist nur zum Auswerten da. Er sieht ausschließlich so etwas:</p>
+<div class="weg">
+<div><b>Das sieht der Bewertungsrechner und die KI</b><br><code>K7M-4QA</code> · Aufgabe 3 · „Eine Variable speichert einen Wert …“<br><span class="klein">Kein Name, keine Klasse mit Namen, keine Noten, keine Codeliste.</span></div>
+<div><b>Das sieht nur die Lehrkraft</b><br>Die Liste, welcher Code zu welchem Namen gehört, liegt nur auf ihrem Dienstgerät und im schulischen OneDrive. Erst dort wird der Code wieder „entschlüsselt“ und die Note von Hand eingetragen.</div>
+</div>
+<p class="klein">Ein neuer Code wird für jede Abgabe zufällig erzeugt. Aus dem Code allein lässt sich nicht ablesen, wer Sie sind.</p></section>
+
+<section class="karte"><h2>Was wo liegt</h2>
+<ul>
+<li><b>Noten, Klassenlisten, Codeliste:</b> nur auf dem Dienstgerät der Lehrkraft und im schulischen OneDrive. Keine KI greift darauf zu.</li>
+<li><b>Ihre Antworten mit Code:</b> auf dem Bewertungsgerät der Schule, nur so lange wie für die Bewertung nötig.</li>
+<li><b>Unterrichtsmaterial:</b> Arbeitsblätter, Lernseiten und Planungen enthalten keine Angaben über Sie. Nur dieses Material wird mit KI-Hilfe erstellt und überarbeitet.</li>
+</ul></section>
 
 <section class="karte"><h2>Ihre Wahl bei jeder Abgabe</h2>
 <div class="weg">
-<div><b>🔑 Mit Abgabecode</b><br>Nur mit unterschriebener Einwilligung. KI-Vorschlag ohne Namen, Note von der Lehrkraft.</div>
-<div><b>✍ Ohne KI</b><br>Die Lehrkraft korrigiert vollständig von Hand. Nach der Abgabe nach vorne gehen und sagen, wo Sie gesessen haben.</div>
+<div><b>🔑 Mit Abgabecode</b><br>Nur mit unterschriebener Einwilligung. KI-Vorschlag ohne Namen, Note von der Lehrkraft. Zusätzlich bekommen Sie einen ausführlichen Kommentar mit Verbesserungstipps zum Lernen.</div>
+<div><b>✍ Ohne KI</b><br>Die Lehrkraft korrigiert vollständig selbst, nach demselben Schema und mit genau den gleichen Punkten. Sie bekommen Ihre Punktzahl und auf Nachfrage jederzeit eine ausführliche Begründung, mündlich oder schriftlich. Nach der Abgabe nach vorne gehen und sagen, wo Sie gesessen haben.</div>
 </div>
-<p>Beide Wege: <b>gleiche Frist, gleiche Kriterien, kein Nachteil.</b> Abgeben müssen alle. Ohne Einwilligung gilt immer „Ohne KI“.</p></section>
+<p>Beide Wege: <b>gleiche Frist, gleiches Bewertungsschema, genau die gleichen Punkte. Nichts wird schlechter korrigiert.</b> Der einzige Unterschied: Mit KI bekommen Sie zusätzlich einen ausführlichen Kommentar mit Verbesserungstipps zum Lernen. Ohne KI erklärt Ihnen Herr Sagorski Ihre Bewertung gern, wenn Sie nachfragen. Abgeben müssen alle. Ohne Einwilligung gilt immer „Ohne KI“.</p></section>
 
 <section class="karte"><h2>Meinung geändert?</h2>
 <p>Sie können Ihre Einwilligung jederzeit ohne Begründung für künftige Abgaben zurücknehmen. Sprechen Sie Herrn Sagorski an oder schreiben Sie an
 <a href="mailto:sag@btineuss.de">sag@btineuss.de</a>. Dann wird Ihre Freigabe entfernt, und Sie wählen ab sofort „Ohne KI“.</p></section>
+
+<section class="karte"><h2>Rechtsgrundlagen</h2>
+<ul>
+<li><b>Einwilligung:</b> Die KI-Vorbewertung beruht auf Ihrer freiwilligen Einwilligung nach Art. 6 Abs. 1 lit. a und Art. 7 DSGVO. Sie können sie jederzeit für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Wer nicht einwilligt, hat keinen Nachteil.</li>
+<li><b>Schulische Daten:</b> Noten, Klassenlisten und die übrigen Abgaben verarbeitet die Lehrkraft im Rahmen ihrer schulischen Aufgaben nach §§ 120 ff. Schulgesetz NRW und der Verordnung über die zur Verarbeitung zugelassenen Daten (VO-DV I). Dafür wird keine KI eingesetzt.</li>
+<li><b>Pseudonymisierung:</b> Der Abgabecode ist eine Pseudonymisierung im Sinne von Art. 4 Nr. 5 DSGVO. Die Zuordnung wird getrennt aufbewahrt. Die Abgaben bleiben trotzdem personenbezogene Daten.</li>
+<li><b>Datensparsamkeit und Technikgestaltung:</b> Es gehen nur die nötigen Angaben an die KI (Art. 5 Abs. 1 lit. c DSGVO). Die Trennung von Bewertungsrechner und Namensliste ist Datenschutz durch Technikgestaltung (Art. 25 DSGVO), ergänzt durch Zugriffsschutz und Löschfristen (Art. 32 DSGVO). Der Bewertungsrechner löscht alles nach 14 Tagen.</li>
+<li><b>Keine automatische Entscheidung:</b> Die KI macht nur einen Vorschlag. Die Note setzt immer die Lehrkraft (Art. 22 DSGVO).</li>
+<li><b>KI-Dienst:</b> Claude wird von Anthropic betrieben, auch außerhalb der EU. Dafür gelten die Regeln zur Übermittlung in Drittländer (Art. 44 ff. DSGVO). Der Einsatz bedarf der Freigabe durch die Schule.</li>
+<li><b>Ihre Rechte:</b> Auskunft, Berichtigung, Löschung, Einschränkung und Widerspruch (Art. 15 bis 21 DSGVO) sowie Beschwerde bei der Aufsichtsbehörde (Art. 77 DSGVO).</li>
+</ul>
+<p class="klein">Diese Seite erklärt den Ablauf so genau wie möglich. Ob er im Einzelfall rechtlich zulässig ist, stellen Schulleitung und Datenschutzbeauftragte der Schule fest.</p></section>
 
 <section class="karte"><h2>Was Sie sonst wissen sollten</h2>
 <ul>
