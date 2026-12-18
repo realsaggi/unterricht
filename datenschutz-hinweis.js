@@ -3,7 +3,7 @@
  * Eingebunden auf der Startseite, den Klassenseiten und (über abgabe-wahl.js) auf allen Lernseiten. */
 (function(){
 'use strict';
-const SICHTBAR = true;    /* mit PR 6 (LIVE_SCHALTEN) eingeschaltet */
+const SICHTBAR = false;   /* 18.12.2026: keine KI-Bewertung mehr – Hinweis aus */
 const OBEN_BIS = '2027-01-31';
 const src = (document.currentScript && document.currentScript.src) || '';
 const BASIS = src ? src.replace(/datenschutz-hinweis\.js(\?.*)?$/, '') : '';

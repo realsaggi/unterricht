@@ -161,6 +161,9 @@ function dreiSchritte(){
    interaktiv = true: Klick auf „Abgabe abschicken“ – ohne Wahl kommt ein Hinweis, es wird nichts geschickt.
    interaktiv = false: automatische Abgabe am Stundenende – ohne Wahl immer „ohne-ki“. */
 window.btiAbgabeWeg = function(interaktiv){
+  /* Seit 18.12.2026: keine KI-Bewertung mehr – jede Abgabe ist „ohne-ki“, keine Wahl mehr nötig. */
+  window.btiLetzterWeg = { abgabe_weg: 'ohne-ki', ki_einwilligung: false, abgabecode: '' };
+  return window.btiLetzterWeg;
   const weg = gewaehlt();
   if (interaktiv && !weg){
     if (typeof meldA === 'function') meldA('Bitte oben wählen: <b>🔑 Mit Abgabecode</b> oder <b>✍ Ohne KI</b>.', 'schlecht');
@@ -189,6 +192,6 @@ window.btiAbgabeWeg = function(interaktiv){
 (function(){ const me = document.currentScript && document.currentScript.src; if (!me || document.querySelector('script[src$="datenschutz-hinweis.js"]')) return;
   const sc = document.createElement('script'); sc.src = me.replace(/abgabe-wahl\.js(\?.*)?$/, 'datenschutz-hinweis.js'); document.head.appendChild(sc); })();
 
-const start = () => { einbauen(); dreiSchritte(); };
+const start = () => { dreiSchritte(); };   /* einbauen() (Wahl Abgabecode/Ohne KI) seit 18.12.2026 aus */
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
