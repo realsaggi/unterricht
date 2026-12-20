@@ -221,7 +221,7 @@ if antwort == "7":
 <div id="abgSchritt2" hidden></div>
 </section>
 <nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-15_b_B2E6A-B2M6A_PPZ_Scratch-Befehle-in-Python_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-15_b_B2E6A-B2M6A_PPZ_Scratch-Befehle-in-Python_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav></main>
-<script src="../abgabe-wahl.js"></script><script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {"B2E6A": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42672"};</script><script>
+<script src="../abgabe-wahl.js"></script><script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>
 const SEITE = {"id": "26-12-15_B2EM_Scratch-zu-Python", "titel": "Python lernen: Scratch-Blöcke in Python übersetzen", "fach": "PPZ", "datum": "2026-12-15", "kurz": "Scratch-zu-Python", "klassen": ["B2E6A", "B2M6A"], "schluessel": "HoeHa", "max": 18};
 const NAMEN = {"B2E6A": [], "B2M6A": []};
 const STARTER = {"a2": "# Übersetzen Sie Block für Block – jede Zeile ein Block.\n# ✏️ sage Ich lerne Python!\n\n# ✏️ setze leben auf 3\n\n# ✏️ ändere leben um 2\n\n# ✏️ sage leben\n\n", "a3": "import time\n\n# ✏️ Übersetzen Sie das Scratch-Programm „Countdown“ Block für Block.\n# Tipp: Die drei Blöcke IN der Klammer werden eingerückt (Tab-Taste).\n\n", "a5": "# ✏️ Bonus: Übersetzen Sie das Quiz.\n# Tipp: Die Antwort ist Text – vergleichen Sie mit \"7\" (mit Anführungszeichen).\n\n"};
@@ -361,7 +361,7 @@ async function absenden(){
   if (f){ if (f.size > 15 * 1024 * 1024) return meldA('Die angehängte Datei ist größer als 15 MB.', 'schlecht');
     d.anhang = { name: f.name, groesse: f.size, base64: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }) }; }
   const name = [new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(2, 10), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_') + '.abgabe.json';
-  const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(p.klasse);
+  const lms = false;   /* seit 20.12.2026 keine LMS-Abgabe mehr */
   const ziel = (window.LMS_ZIEL || {})[p.klasse] || 'https://172686.logineonrw-lms.de/my/courses.php';
   const s2 = $('#abgSchritt2');
   /* Forms-Briefkasten (seit 10.12.2026 fuer alle Klassen): Abgabe gepackt (gzip+base64url) in ein vorausgefuelltes
@@ -394,15 +394,15 @@ async function absenden(){
       <ol><li>Es öffnet sich ein Microsoft-Formular, <b>schon ausgefüllt</b> – nichts ändern, keine Anmeldung nötig.</li>
       <li>Unten auf <b>„Absenden“</b> klicken. Erscheint „Ihre Antwort wurde gesendet“, ist Ihre Abgabe angekommen.</li></ol>
       <p class="klein">Etwas geändert? Einfach noch einmal abgeben – die neueste Abgabe zählt.</p></div>
-      <div class="schritt"><b>Klappt das Formular nicht?</b> Dann die Abgabe als Datei speichern und ${lms ? 'im LMS hochladen' : 'auf den USB-Stick der Lehrkraft bringen'} oder per E-Mail schicken.
+      <div class="schritt"><b>Klappt das Formular nicht?</b> Dann die Abgabe als Datei speichern und per E-Mail an die Lehrkraft schicken.
       <p><button type="button" id="abgDateiLos" class="gross" style="background:#555">💾 Abgabe als Datei speichern</button></p></div>`;
     $('#abgDateiLos').onclick = async () => {
       const ort = await speichern(name, JSON.stringify(d, null, 1));
       if (!ort) return;
       $('#abgDateiLos').closest('.schritt').innerHTML = '<b>✅ Gespeichert:</b> <code>' + escH(name) + '</code>'
         + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.')
-        + (lms ? ` <a href="${ziel}" target="_blank" rel="noopener">LMS öffnen</a> und dort hochladen` : ' Bringen Sie die Datei auf dem Stick zur Lehrkraft')
-        + ' – oder per E-Mail (siehe unten).';
+        + (lms ? ` <a href="${ziel}" target="_blank" rel="noopener">LMS öffnen</a> und dort hochladen` : ' Schicken Sie die Datei')
+        + ' per E-Mail (siehe unten).';
     };
     mailKasten(s2, p, name, 'downloads');
     if (typeof nachAbgabe === 'function') nachAbgabe(d);
@@ -428,7 +428,7 @@ async function absenden(){
 window.addEventListener('DOMContentLoaded', () => {
   merkenLaden(); klassenFuellen(); $('#abgLos').onclick = absenden;
   const knopf = () => { const kv = $('#abgKl').value || location.pathname.split('/').find(s => /^(AVOT|BSEH|BSHI|BSIT|BFHE|BFHI|B2E|B2M)\w*$/.test(s)) || '';
-    const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(kv);
+    const lms = false;
     $('#abgLos').textContent = lms ? '📄 Datei erstellen' : '💾 Auf dem Stick speichern';
     $('#abgLos').title = lms ? 'Datei erstellen und danach im LMS hochladen' : 'Im Speichern-Fenster links den USB-Stick auswählen'; };
   $('#abgKl').addEventListener('change', knopf); knopf();

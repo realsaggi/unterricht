@@ -62,7 +62,16 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 .bonus{border-left-color:#2f9e44;background:linear-gradient(#fff,#f4fbf5)}
 </style>
 
-<style>html.bti-gesperrt body>*:not(#bti-schloss){display:none!important}</style><script id="bti-sperre">(function(){var ab="2026-12-18",d=new Date(),h=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(h>=ab||location.search.indexOf('vorschau')>=0)return;document.documentElement.classList.add('bti-gesperrt');window.BTI_GESPERRT=true;document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='bti-schloss';b.style.cssText='font-family:system-ui,sans-serif;text-align:center;padding:60px 20px';b.innerHTML='<div style="font-size:72px">🔒</div><h1>Noch gesperrt</h1><p style="font-size:1.2em">Diese Seite wird am <b>18.12.2026</b> freigeschaltet – am Tag Ihres Unterrichts.</p><p><a href="./">← zur Klassenseite</a></p>';document.body.prepend(b);});})();</script></head><body>
+<style>html.bti-gesperrt body>*:not(#bti-schloss){display:none!important}</style><script id="bti-sperre">(function(){var ab="2026-12-18",d=new Date(),h=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(h>=ab||location.search.indexOf('vorschau')>=0)return;document.documentElement.classList.add('bti-gesperrt');window.BTI_GESPERRT=true;document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='bti-schloss';b.style.cssText='font-family:system-ui,sans-serif;text-align:center;padding:60px 20px';b.innerHTML='<div style="font-size:72px">🔒</div><h1>Noch gesperrt</h1><p style="font-size:1.2em">Diese Seite wird am <b>18.12.2026</b> freigeschaltet – am Tag Ihres Unterrichts.</p><p><a href="./">← zur Klassenseite</a></p>';document.body.prepend(b);});})();</script><style id="bti-frei-stil">html.bti-zu .karte.aufgabe,html.bti-zu #abgabe,html.bti-zu .btipdf a[href*="_Aufgaben.pdf"],html.bti-zu .abgLegende{display:none!important}
+#btiStart{border:3px solid #1565C0;background:#f4f9ff}#btiStart h2{margin-top:0}#btiStart .f{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+#btiStart label{display:block;font-weight:700}#btiStart input{display:block;font:inherit;font-size:1.15rem;padding:9px 11px;border:2px solid #5c6475;border-radius:8px;width:100%;box-sizing:border-box;background:#fff;color:#111}
+#btiStart input:focus-visible,#btiStart button:focus-visible{outline:3px solid #E67700;outline-offset:2px}#btiStart .n{flex:1 1 190px}#btiStart .c{flex:0 0 150px}#btiStart .c input{font-size:1.5rem;letter-spacing:.25em;text-align:center;font-weight:800}
+#btiStart button{font:800 1.2rem system-ui,"Segoe UI",sans-serif;background:#2E7D32;color:#fff;border:0;border-radius:10px;padding:13px 22px;cursor:pointer;margin-top:12px}
+#btiStart .m{min-height:1.4em;margin:8px 0 0;font-weight:700;color:#b71c1c}#btiStart.an{border-color:#2E7D32;background:#ebfbee}
+#btiZu{text-align:center;border:3px dashed #868e96;background:#f1f3f5;font-size:1.2rem}#btiZu .s{font-size:3.4rem;line-height:1.1}
+</style><script id="bti-frei-kopf">window.BTI_FREI={"datum": "2026-12-22", "salz": "bti|2026-12-22|B2E6A/B2M6A", "summe": "30bcea8492859625869950439a075bd3317c152a02a11b931f8f04704bbcd855", "runden": 60000, "start": true};(function(){var F=window.BTI_FREI,d=new Date(),h=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),o='';
+try{o=localStorage.getItem('btifrei:'+F.salz)||''}catch(e){}
+F.zu=h<=F.datum&&o!==F.summe&&location.search.indexOf('vorschau')<0&&!!(window.crypto&&crypto.subtle);if(F.zu)document.documentElement.classList.add('bti-zu');})();</script></head><body>
 <header><h1>Wiederholung: LED aufbauen, Fehler finden, 3 LEDs mit Python</h1><div class="unter">B2E6A / B2M6A · Produktionsprozesse (PPZ) · Di 22.12.2026, Einzelstunde · LS Inst 3 Raspberry Pi / Inst 10 Programmierung mit Python</div></header>
 <main><nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-22_b_B2E6A-B2M6A_PPZ_LED-Wiederholung-3-LEDs_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-22_b_B2E6A-B2M6A_PPZ_LED-Wiederholung-3-LEDs_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav>
 <nav class="inhalt karte"><b>Kapitel:</b>
@@ -256,7 +265,7 @@ while True:
 <div id="abgSchritt2" hidden></div>
 </section>
 <nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-22_b_B2E6A-B2M6A_PPZ_LED-Wiederholung-3-LEDs_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-22_b_B2E6A-B2M6A_PPZ_LED-Wiederholung-3-LEDs_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav></main>
-<script src="../abgabe-wahl.js"></script><script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {"B2M6A": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42674"};</script><script>
+<script src="../abgabe-wahl.js"></script><script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>
 const SEITE = {"id": "26-12-22_B2EM_LED-3LEDs", "titel": "Wiederholung: LED aufbauen, Fehler finden, 3 LEDs mit Python", "fach": "PPZ", "datum": "2026-12-22", "kurz": "LED-3LEDs", "klassen": ["B2E6A", "B2M6A"], "schluessel": "HoeHa", "max": 12};
 const NAMEN = {"B2E6A": [], "B2M6A": []};
 const STARTER = {"b2": "import RPi.GPIO as GPIO\nimport time\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setwarnings(False)\nGPIO.setup(25, GPIO.OUT)\n\n# ✏️ wiederhole 5 mal: LED an, warte 0,5 s, LED aus, warte 0,5 s\n\n\nGPIO.cleanup()\n", "b3": "import RPi.GPIO as GPIO\nimport time\n\nROT = 25     # Pin 22\nGELB = 8     # Pin 24\nGRUEN = 7    # Pin 26\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setwarnings(False)\nGPIO.setup(ROT, GPIO.OUT)\nGPIO.setup(GELB, GPIO.OUT)\nGPIO.setup(GRUEN, GPIO.OUT)\n\n# ✏️ rot an, 1 Sekunde warten, rot aus\n\n# ✏️ gelb an, 1 Sekunde warten, gelb aus\n\n# ✏️ grün an, 1 Sekunde warten, grün aus\n\n\nGPIO.cleanup()\n", "b4": "import RPi.GPIO as GPIO\nimport time\n\nROT = 25     # Pin 22\nGELB = 8     # Pin 24\nGRUEN = 7    # Pin 26\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setwarnings(False)\nGPIO.setup(ROT, GPIO.OUT)\nGPIO.setup(GELB, GPIO.OUT)\nGPIO.setup(GRUEN, GPIO.OUT)\n\nwhile True:\n    # ✏️ Bild 1: rot und grün an, gelb aus – 0,5 s warten\n\n    # ✏️ Bild 2: gelb an, rot und grün aus – 0,5 s warten\n    pass\n"};
@@ -396,7 +405,7 @@ async function absenden(){
   if (f){ if (f.size > 15 * 1024 * 1024) return meldA('Die angehängte Datei ist größer als 15 MB.', 'schlecht');
     d.anhang = { name: f.name, groesse: f.size, base64: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }) }; }
   const name = [new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(2, 10), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_') + '.abgabe.json';
-  const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(p.klasse);
+  const lms = false;   /* seit 20.12.2026 keine LMS-Abgabe mehr */
   const ziel = (window.LMS_ZIEL || {})[p.klasse] || 'https://172686.logineonrw-lms.de/my/courses.php';
   const s2 = $('#abgSchritt2');
   /* Forms-Briefkasten (seit 10.12.2026 fuer alle Klassen): Abgabe gepackt (gzip+base64url) in ein vorausgefuelltes
@@ -429,15 +438,15 @@ async function absenden(){
       <ol><li>Es öffnet sich ein Microsoft-Formular, <b>schon ausgefüllt</b> – nichts ändern, keine Anmeldung nötig.</li>
       <li>Unten auf <b>„Absenden“</b> klicken. Erscheint „Ihre Antwort wurde gesendet“, ist Ihre Abgabe angekommen.</li></ol>
       <p class="klein">Etwas geändert? Einfach noch einmal abgeben – die neueste Abgabe zählt.</p></div>
-      <div class="schritt"><b>Klappt das Formular nicht?</b> Dann die Abgabe als Datei speichern und ${lms ? 'im LMS hochladen' : 'auf den USB-Stick der Lehrkraft bringen'} oder per E-Mail schicken.
+      <div class="schritt"><b>Klappt das Formular nicht?</b> Dann die Abgabe als Datei speichern und per E-Mail an die Lehrkraft schicken.
       <p><button type="button" id="abgDateiLos" class="gross" style="background:#555">💾 Abgabe als Datei speichern</button></p></div>`;
     $('#abgDateiLos').onclick = async () => {
       const ort = await speichern(name, JSON.stringify(d, null, 1));
       if (!ort) return;
       $('#abgDateiLos').closest('.schritt').innerHTML = '<b>✅ Gespeichert:</b> <code>' + escH(name) + '</code>'
         + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.')
-        + (lms ? ` <a href="${ziel}" target="_blank" rel="noopener">LMS öffnen</a> und dort hochladen` : ' Bringen Sie die Datei auf dem Stick zur Lehrkraft')
-        + ' – oder per E-Mail (siehe unten).';
+        + (lms ? ` <a href="${ziel}" target="_blank" rel="noopener">LMS öffnen</a> und dort hochladen` : ' Schicken Sie die Datei')
+        + ' per E-Mail (siehe unten).';
     };
     mailKasten(s2, p, name, 'downloads');
     if (typeof nachAbgabe === 'function') nachAbgabe(d);
@@ -463,7 +472,7 @@ async function absenden(){
 window.addEventListener('DOMContentLoaded', () => {
   merkenLaden(); klassenFuellen(); $('#abgLos').onclick = absenden;
   const knopf = () => { const kv = $('#abgKl').value || location.pathname.split('/').find(s => /^(AVOT|BSEH|BSHI|BSIT|BFHE|BFHI|B2E|B2M)\w*$/.test(s)) || '';
-    const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(kv);
+    const lms = false;
     $('#abgLos').textContent = lms ? '📄 Datei erstellen' : '💾 Auf dem Stick speichern';
     $('#abgLos').title = lms ? 'Datei erstellen und danach im LMS hochladen' : 'Im Speichern-Fenster links den USB-Stick auswählen'; };
   $('#abgKl').addEventListener('change', knopf); knopf();
@@ -765,4 +774,74 @@ function zwang(){
   }
 }
 })();
-</script><script src="../bti-seite.js"></script></body></html>
+</script><script id="bti-frei-fuss">(function(){
+'use strict';
+const F = window.BTI_FREI, U = window.UNTERRICHT, FZ = window.FORMS_ZIEL, KL = window.UNTERRICHT_KLASSE, wurzel = document.documentElement;
+const $i = id => document.getElementById(id), main = document.querySelector('main'); if (!F || !main) return;
+let angefangen = false;
+/* Zu ist die Seite nur bis zum Ende des Unterrichts dieser Klasse an diesem Tag */
+function schonVorbei(){
+  if (heuteIso() < F.datum) return false;
+  const s = unterrichtHeute(U).map(x => zMin(x[1]) * 60);
+  return heuteIso() > F.datum || !s.length || jetztSek() >= Math.max(...s);
+}
+function inDerStunde(){ const n = jetztSek(); return heuteIso() === F.datum && unterrichtHeute(U).some(x => n >= zMin(x[0]) * 60 - 300 && n < zMin(x[1]) * 60); }
+const karte = document.createElement('section'); karte.className = 'karte'; karte.id = 'btiStart';
+const zu = document.createElement('section'); zu.className = 'karte'; zu.id = 'btiZu'; zu.setAttribute('role', 'status');
+zu.innerHTML = '<div class="s" aria-hidden="true">🔒</div><b>Aufgaben noch nicht freigegeben</b><br>Lesen Sie schon einmal die Erklärung. Sobald auf der Tafel <b>LOS</b> steht, oben den Code eintragen.';
+function formular(){
+  karte.classList.remove('an');
+  karte.innerHTML = '<h2>👋 Zuerst hier: Ihr Name</h2><form autocomplete="off"><div class="f"><label class="n">Nachname<input id="bsNn" required minlength="2"></label><label class="n">Vorname<input id="bsVn" required minlength="2"></label>'
+    + (F.zu ? '<label class="c">Code (Tafel)<input id="bsCode" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label>' : '')
+    + '</div><button type="submit">🚀 Jetzt fange ich an</button><p class="m" role="alert"></p></form>';
+  const nn = $i('abgNn'), vn = $i('abgVn'); $i('bsNn').value = nn ? nn.value : ''; $i('bsVn').value = vn ? vn.value : '';
+  karte.querySelector('form').addEventListener('submit', los);
+}
+function uebernehmen(){
+  for (const [a, b] of [['bsNn', 'abgNn'], ['bsVn', 'abgVn']]){ const z = $i(b); if (z){ z.value = $i(a).value.trim(); z.dispatchEvent(new Event('input', { bubbles: true })); } }
+}
+async function passt(c){
+  const e = new TextEncoder(), k = await crypto.subtle.importKey('raw', e.encode(c), 'PBKDF2', false, ['deriveBits']);
+  const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: e.encode(F.salz), iterations: F.runden }, k, 256);
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === F.summe;
+}
+function oeffnen(){ F.zu = false; wurzel.classList.remove('bti-zu'); zu.remove(); }
+async function startLink(nn, vn){
+  const d = { format: 'bti-start/1', seite: SEITE.id, kurz: SEITE.kurz, titel: SEITE.titel, fach: SEITE.fach, stunde: F.datum, klasse: KL, nachname: nn, vorname: vn,
+    zeit: new Date().toISOString(), ortszeit: new Date().toLocaleString('de-DE') };
+  const buf = new Uint8Array(await new Response(new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  const t = btoa(String.fromCharCode.apply(null, buf)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const q = [[FZ.klasse, KL], [FZ.name, nn + ', ' + vn], [FZ.datei, 'START_' + KL + '_' + umlaute(nn) + '_' + umlaute(vn) + '_' + SEITE.kurz], [FZ.daten[0], t]];
+  return FZ.url + '&' + q.map(([a, b]) => a + '=' + encodeURIComponent(b)).join('&');
+}
+async function los(ev){
+  ev.preventDefault(); const m = karte.querySelector('.m'), nn = $i('bsNn').value.trim(), vn = $i('bsVn').value.trim();
+  if (nn.length < 2 || vn.length < 2){ m.textContent = 'Bitte Nachname und Vorname eintragen.'; return; }
+  if (F.zu){
+    let ok = false; try { ok = await passt($i('bsCode').value.trim()); } catch(x){ ok = true; }
+    if (!ok){ m.textContent = 'Der Code stimmt nicht. Er steht groß auf der Tafel.'; $i('bsCode').select(); return; }
+    try { localStorage.setItem('btifrei:' + F.salz, F.summe); } catch(x){}
+    oeffnen();
+  }
+  uebernehmen(); angefangen = true;
+  let link = '';
+  if (F.start && FZ && FZ.url && window.CompressionStream && inDerStunde()) try { link = await startLink(nn, vn); } catch(x){}
+  karte.classList.add('an');
+  karte.innerHTML = '<b>✅ <span></span> – Sie arbeiten jetzt.</b> <button type="button" style="font-size:.9rem;padding:5px 10px;margin:0 0 0 10px;background:#5c6475">Name ändern</button>'
+    + (link ? '<p style="margin:.6em 0 0">Im neuen Fenster unten auf <b>„Absenden“</b> klicken (Ihre Anmeldung für die Stunde), dann hierher zurück. <a target="_blank" rel="noopener">Fenster nicht aufgegangen? Hier klicken.</a></p>' : '');
+  karte.querySelector('span').textContent = vn + ' ' + nn; karte.querySelector('button').onclick = () => { angefangen = false; formular(); };
+  if (link){ karte.querySelector('a').href = link; window.open(link, '_blank', 'noopener'); }
+  const a = document.querySelector('.karte.aufgabe'); if (a) a.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+main.prepend(karte);
+const erste = document.querySelector('.karte.aufgabe');
+if (F.zu && erste) erste.before(zu);
+/* erst wenn die Seite ihre Abgabefelder gefüllt hat (Name aus dem letzten Besuch) */
+const init = () => { if (erste) formular(); else karte.remove(); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+setInterval(() => {
+  if (F.zu && schonVorbei()){ oeffnen(); formular(); }
+  /* nach der Abgabe ist die Seite geleert -> Namenskarte für die nächste Person */
+  if (angefangen && $i('abgNn') && !$i('abgNn').value && !$i('abgVn').value && document.activeElement !== $i('abgNn') && document.activeElement !== $i('abgVn')){ angefangen = false; formular(); }
+}, 1000);
+})();</script><script src="../bti-seite.js"></script></body></html>

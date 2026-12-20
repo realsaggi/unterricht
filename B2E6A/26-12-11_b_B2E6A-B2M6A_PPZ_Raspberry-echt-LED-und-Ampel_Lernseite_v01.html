@@ -42,7 +42,7 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 <section class="karte ziel"><h2>🎯 Ziel</h2><p><b>Frage:</b> Wie bringe ich mein Python-Programm vom Bildschirm in die echte Welt?</p>
 <p><b>Ziel:</b> Ich baue eine LED mit Vorwiderstand sicher auf der Steckplatine auf, verbinde sie mit dem Raspberry Pi und steuere sie mit Python.
 Danach baue ich die Ampel aus drei LEDs.</p>
-<p class="klein">Am Dienstag haben Sie LED und Ampel in der <b>Simulation</b> programmiert. Heute läuft derselbe Code auf echter Hardware.</p><p class='klein'><b>Abgabe:</b> Unten Klasse und Namen eintragen → <b>„Abgabe abschicken“</b> → im Formular <b>„Absenden“</b>. Am Ende der Stunde wird automatisch abgegeben. <i>Nur wenn das nicht klappt:</i> Datei speichern und per E-Mail, im LMS oder auf dem Stick der Lehrkraft abgeben.<br><b>Neu ab Montag, 14.12.2026:</b> Wer laut Untis anwesend ist und in der Stunde nichts abgibt, bekommt für diese Stunde eine <b>6</b>. Also immer abgeben – auch wenn Sie nicht ganz fertig sind.</p></section>
+<p class="klein">Am Dienstag haben Sie LED und Ampel in der <b>Simulation</b> programmiert. Heute läuft derselbe Code auf echter Hardware.</p><p class='klein'><b>Abgabe:</b> Unten Klasse und Namen eintragen → <b>„Abgabe abschicken“</b> → im Formular <b>„Absenden“</b>. Am Ende der Stunde wird automatisch abgegeben. <i>Nur wenn das nicht klappt:</i> Datei speichern und per E-Mail an sag@btineuss.de schicken.<br><b>Neu ab Montag, 14.12.2026:</b> Wer laut Untis anwesend ist und in der Stunde nichts abgibt, bekommt für diese Stunde eine <b>6</b>. Also immer abgeben – auch wenn Sie nicht ganz fertig sind.</p></section>
 <section class="karte warn"><h2>⚠ Sicherheitsregeln – vor dem Stecken lesen</h2><ol>
 <li>Kabel nur stecken und umstecken, wenn der Raspberry Pi <b>aus</b> ist (Netzteil ab).</li>
 <li>Jede LED bekommt einen <b>Vorwiderstand 220 Ω</b> (Farbringe <b>Rot-Rot-Braun</b>). Ohne Widerstand gehen LED und GPIO-Pin kaputt.</li>
@@ -132,7 +132,7 @@ Vorwiderstand 220 Ω schützt LED und Pi. Im Programm: <code>GPIO.setup(pin, GPI
 <div id="abgSchritt2" hidden></div>
 </section>
 <nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-11_b_B2E6A-B2M6A_PPZ_Raspberry-echt-LED-und-Ampel_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-11_b_B2E6A-B2M6A_PPZ_Raspberry-echt-LED-und-Ampel_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav></main>
-<script src="../abgabe-wahl.js"></script><script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>window.LMS_ZIEL = {"B2E6A": "https://172686.logineonrw-lms.de/mod/assign/view.php?id=42651"};</script><script>
+<script src="../abgabe-wahl.js"></script><script>window.FORMS_ZIEL = {"url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=2simmd6tM0ezHERFg9IUsgV7bVC0jWtImVecW652NZlUQUtMWk01TzlDNEZQUDJJWFFQT1VNRDlDRC4u", "klasse": "rf99928d40d234686bf63345a3f1d4117", "name": "r30e7ac1cdd014ab2a2e76b56454e717c", "datei": "ref610e21a5e249ffaa41982819e7ab9f", "daten": ["r60557c691ce04f0a93228de91bdffa73", "r26d1db3319924d8f9d0e10d82fb38531", "r51d561f29d54425c8778ee4e935dc9ea"], "stueck": 2400};</script><script>
 const SEITE = {"id": "26-12-11_B2EM_Raspberry-echt", "titel": "Raspberry Pi echt: LED und Ampel auf der Steckplatine", "fach": "PPZ", "datum": "2026-12-11", "kurz": "Raspberry-echt", "klassen": ["B2E6A", "B2M6A"], "schluessel": "HoeHa", "max": 25};
 const NAMEN = {"B2E6A": [], "B2M6A": []};
 const STARTER = {"k2": "import RPi.GPIO as GPIO\nimport time\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(25, GPIO.OUT)\n\n# ✏️ fünfmal blinken mit for-Schleife\n\nGPIO.cleanup()\n", "k3": "import RPi.GPIO as GPIO\nimport time\n\nROT = 8\nGELB = 7\nGRUEN = 12\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(ROT, GPIO.OUT)\nGPIO.setup(GELB, GPIO.OUT)\nGPIO.setup(GRUEN, GPIO.OUT)\n\nwhile True:\n    # ✏️ Grün, Gelb, Rot, Rot+Gelb – vor jeder neuen Farbe die alte ausschalten\n    pass\n"};
@@ -272,7 +272,7 @@ async function absenden(){
   if (f){ if (f.size > 15 * 1024 * 1024) return meldA('Die angehängte Datei ist größer als 15 MB.', 'schlecht');
     d.anhang = { name: f.name, groesse: f.size, base64: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }) }; }
   const name = [new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(2, 10), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_') + '.abgabe.json';
-  const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(p.klasse);
+  const lms = false;   /* seit 20.12.2026 keine LMS-Abgabe mehr */
   const ziel = (window.LMS_ZIEL || {})[p.klasse] || 'https://172686.logineonrw-lms.de/my/courses.php';
   const s2 = $('#abgSchritt2');
   /* Forms-Briefkasten (seit 10.12.2026 fuer alle Klassen): Abgabe gepackt (gzip+base64url) in ein vorausgefuelltes
@@ -305,15 +305,15 @@ async function absenden(){
       <ol><li>Es öffnet sich ein Microsoft-Formular, <b>schon ausgefüllt</b> – nichts ändern, keine Anmeldung nötig.</li>
       <li>Unten auf <b>„Absenden“</b> klicken. Erscheint „Ihre Antwort wurde gesendet“, ist Ihre Abgabe angekommen.</li></ol>
       <p class="klein">Etwas geändert? Einfach noch einmal abgeben – die neueste Abgabe zählt.</p></div>
-      <div class="schritt"><b>Klappt das Formular nicht?</b> Dann die Abgabe als Datei speichern und ${lms ? 'im LMS hochladen' : 'auf den USB-Stick der Lehrkraft bringen'} oder per E-Mail schicken.
+      <div class="schritt"><b>Klappt das Formular nicht?</b> Dann die Abgabe als Datei speichern und per E-Mail an die Lehrkraft schicken.
       <p><button type="button" id="abgDateiLos" class="gross" style="background:#555">💾 Abgabe als Datei speichern</button></p></div>`;
     $('#abgDateiLos').onclick = async () => {
       const ort = await speichern(name, JSON.stringify(d, null, 1));
       if (!ort) return;
       $('#abgDateiLos').closest('.schritt').innerHTML = '<b>✅ Gespeichert:</b> <code>' + escH(name) + '</code>'
         + (ort === 'stick' ? ' (an dem Ort, den Sie gewählt haben).' : ' im Ordner <b>Downloads</b>.')
-        + (lms ? ` <a href="${ziel}" target="_blank" rel="noopener">LMS öffnen</a> und dort hochladen` : ' Bringen Sie die Datei auf dem Stick zur Lehrkraft')
-        + ' – oder per E-Mail (siehe unten).';
+        + (lms ? ` <a href="${ziel}" target="_blank" rel="noopener">LMS öffnen</a> und dort hochladen` : ' Schicken Sie die Datei')
+        + ' per E-Mail (siehe unten).';
     };
     mailKasten(s2, p, name, 'downloads');
     if (typeof nachAbgabe === 'function') nachAbgabe(d);
@@ -339,7 +339,7 @@ async function absenden(){
 window.addEventListener('DOMContentLoaded', () => {
   merkenLaden(); klassenFuellen(); $('#abgLos').onclick = absenden;
   const knopf = () => { const kv = $('#abgKl').value || location.pathname.split('/').find(s => /^(AVOT|BSEH|BSHI|BSIT|BFHE|BFHI|B2E|B2M)\w*$/.test(s)) || '';
-    const lms = /^(BFHE|BFHI|B2E|B2M|BSIT)/.test(kv);
+    const lms = false;
     $('#abgLos').textContent = lms ? '📄 Datei erstellen' : '💾 Auf dem Stick speichern';
     $('#abgLos').title = lms ? 'Datei erstellen und danach im LMS hochladen' : 'Im Speichern-Fenster links den USB-Stick auswählen'; };
   $('#abgKl').addEventListener('change', knopf); knopf();
