@@ -40,9 +40,18 @@ border:1px solid rgba(52,211,153,.35);transition:transform .15s}.xkachel:hover,.
 #qrgross.an{display:flex}#qrgross img{width:min(80vh,90vw);height:min(80vh,90vw);background:#fff;border-radius:16px;padding:14px}
 #qrgross p{font:700 1.4rem system-ui,sans-serif;margin:14px 0 0}
 @media(max-width:640px){.qr{flex-direction:column;text-align:center}}
+</style><style>/* 3D-Kopfbereich */
+header{background:#030807 url(header.jpg) right center/auto 100% no-repeat;min-height:400px;display:flex;align-items:center;box-sizing:border-box}
+header:after{display:none}
+#kopfvideo{position:absolute;right:0;top:0;height:100%;width:auto;aspect-ratio:16/9;display:none}
+.blende{position:absolute;right:0;top:0;height:100%;aspect-ratio:16/9;background:linear-gradient(90deg,#030807,rgba(3,8,7,0) 45%)}
+.kopf{width:100%;box-sizing:border-box;position:relative;z-index:1}.kopf>div{max-width:400px}
+h1{font-size:2.3rem;line-height:1.15}.term{margin-top:8px}#matrix{opacity:.3}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){#kopfvideo{display:block}}
+@media(max-width:900px){header{min-height:0;padding-top:58vw;background-size:100% auto;background-position:center top}.blende{display:none}.kopf>div{max-width:none}h1{font-size:1.6rem}}
 </style></head><body>
 <canvas id="matrix" aria-hidden="true"></canvas>
-<header><div class="kopf"><svg viewBox='0 0 64 64' width='56' height='56' aria-hidden='true'><rect x='4' y='8' width='56' height='42' rx='6' fill='#0b1220' stroke='#38bdf8' stroke-width='3'/><circle cx='12' cy='15' r='2' fill='#f87171'/><circle cx='18' cy='15' r='2' fill='#fbbf24'/><circle cx='24' cy='15' r='2' fill='#34d399'/><path d='M22 26l-7 7 7 7M42 26l7 7-7 7M36 23l-8 20' fill='none' stroke='#38bdf8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><rect x='24' y='52' width='16' height='4' rx='2' fill='#38bdf8'/></svg><div><h1>Unterricht bei Herrn Sagorski</h1>
+<header><video id="kopfvideo" muted loop playsinline preload="none" poster="header.jpg" aria-hidden="true"></video><div class="blende" aria-hidden="true"></div><div class="kopf"><svg viewBox='0 0 64 64' width='56' height='56' aria-hidden='true'><rect x='4' y='8' width='56' height='42' rx='6' fill='#0b1220' stroke='#38bdf8' stroke-width='3'/><circle cx='12' cy='15' r='2' fill='#f87171'/><circle cx='18' cy='15' r='2' fill='#fbbf24'/><circle cx='24' cy='15' r='2' fill='#34d399'/><path d='M22 26l-7 7 7 7M42 26l7 7-7 7M36 23l-8 20' fill='none' stroke='#38bdf8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><rect x='24' y='52' width='16' height='4' rx='2' fill='#38bdf8'/></svg><div><h1>Unterricht bei Herrn Sagorski</h1>
 <div class="term">&gt; BTI Neuss · Klasse wählen und loslegen <b></b></div></div></div></header>
 <main>
 <section class="qr"><img src="qr-unterricht.svg" alt="QR-Code zu dieser Seite" id="qrklein" title="Antippen zum Vergrößern">
@@ -90,4 +99,4 @@ addEventListener('keydown', e => { if (e.key === 'Escape') qZu(); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { for (let k = 0; k < 60; k++) schritt(); }
   else setInterval(() => { if (!document.hidden) schritt(); }, 70);
 })();
-</script><script src="datenschutz-hinweis.js"></script><script src="bti-seite.js"></script></body></html>
+</script><script src="datenschutz-hinweis.js"></script><script src="bti-seite.js"></script><script>(function(){var v=document.getElementById("kopfvideo"),m=matchMedia("(min-width:901px) and (prefers-reduced-motion:no-preference)");function s(){if(m.matches){if(!v.src)v.src="header.mp4";v.play().catch(function(){})}else v.pause()}m.addEventListener("change",s);s()})()</script></body></html>
