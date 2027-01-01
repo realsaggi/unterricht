@@ -47,7 +47,7 @@ Aufgabe <b>freiwillig zusätzliche Punkte</b> sammeln.</p>
 <li><b>Zuerst die normale Aufgabe:</b> Die Lernseite der Stunde bearbeiten und abgeben wie immer. Die Zusatzaufgabe kommt <b>obendrauf</b>.</li>
 <li><b>Bis wann?</b> <b>BSEH4B und BSEH5B:</b> bearbeiten und speichern bis <b>Mittwoch, 23.12.2026</b> (das Speicherdatum steht automatisch im Dateinamen).
 <b>BSEH6B:</b> Wir sehen uns erst im neuen Jahr – Sie haben Zeit bis zur <b>ersten Politikstunde 2027 am 21.01.2027</b>.</li>
-<li><b>Abgabe:</b> Unten Klasse und Namen eintragen → <b>„Abgabe abschicken“</b> → im Formular <b>„Absenden“</b> – das geht jederzeit, auch zu Hause und in den Ferien. <i>Nur wenn das nicht klappt:</i> Datei speichern und als Anhang an <a href="mailto:sag@btineuss.de">sag@btineuss.de</a> schicken oder auf den Stick der Lehrkraft kopieren.</li><li><b>Neu ab Montag, 14.12.2026:</b> Wer laut Untis anwesend ist und in der Stunde nichts abgibt, bekommt für diese Stunde eine <b>6</b>. Also immer abgeben – auch wenn Sie nicht ganz fertig sind.</li><li><b>Neu ab Montag, 14.12.2026:</b> Wer laut Untis anwesend ist und in der Stunde nichts abgibt, bekommt für diese Stunde eine <b>6</b>. Also immer abgeben – auch wenn Sie nicht ganz fertig sind.</li>
+<li><b>Abgabe:</b> Unten Klasse und Namen eintragen → <b>„Abgabe abschicken“</b> → im Formular <b>„Absenden“</b> – das geht jederzeit, auch zu Hause und in den Ferien. <i>Nur wenn das nicht klappt:</i> Datei speichern und als Anhang an <a href="mailto:sag@btineuss.de">sag@btineuss.de</a> schicken oder auf den Stick der Lehrkraft kopieren.</li><li><b>Wichtig:</b> Wer laut Untis anwesend ist und in der Stunde nichts abgibt, bekommt für diese Stunde eine <b>6</b>. Also immer abgeben – auch wenn Sie nicht ganz fertig sind.</li><li><b>Wichtig:</b> Wer laut Untis anwesend ist und in der Stunde nichts abgibt, bekommt für diese Stunde eine <b>6</b>. Also immer abgeben – auch wenn Sie nicht ganz fertig sind.</li>
 <li><b>Was bringt es?</b> Wer die Aufgaben <b>vollständig</b> und <b>verständlich</b> bearbeitet, kann seine mündliche Note deutlich verbessern –
 bis zur <b>1 oder 2</b>. Wer nicht mitmacht, hat <b>keinen Nachteil</b>.</li>
 <li><b>Sprache:</b> Rechtschreibung zählt nicht. Wichtig ist, dass man Sie versteht: ganze Sätze, eigene Worte, mit Begründung.
@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hin = document.querySelector('#abgabe p.klein');
   if (hin) hin.innerHTML = 'Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe abschicken</b> drücken.';
 });
-async function absenden(){
+async function absenden(weg){
   const p = person();
   if (!p.klasse) return meldA('Bitte zuerst Ihre <b>Klasse</b> auswählen.', 'schlecht');
   if (p.nachname.length < 2 || p.vorname.length < 2) return meldA('Bitte Ihren <b>Namen</b> auswählen (oder Nachname und Vorname eintippen).', 'schlecht');
@@ -241,6 +241,8 @@ async function absenden(){
   const f = $('#abgDatei') && $('#abgDatei').files[0];
   if (f){ if (f.size > 15 * 1024 * 1024) return meldA('Die angehängte Datei ist größer als 15 MB.', 'schlecht');
     d.anhang = { name: f.name, groesse: f.size, base64: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }) }; }
+  /* seit 25.12.2026: Knopf "Jetzt abgeben" an den Klassen-Pis, direkt an den Klassenraum (abgabe-wahl.js) */
+  if (weg === 'direkt' && window.btiDirekt){ await btiDirekt.abgeben(d); if (typeof nachAbgabe === 'function') nachAbgabe(d); return; }
   const name = [new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(2, 10), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_') + '.abgabe.json';
   const lms = false;   /* seit 20.12.2026 keine LMS-Abgabe mehr */
   const ziel = (window.LMS_ZIEL || {})[p.klasse] || 'https://172686.logineonrw-lms.de/my/courses.php';
@@ -447,8 +449,8 @@ function zwang(){
       automatisch: true, name_fehlte: ohneName };
     Object.assign(d, window.btiAbgabeWeg ? btiAbgabeWeg(false) : { abgabe_weg: 'ohne-ki', ki_einwilligung: false, abgabecode: '' });   /* ohne Wahl nie zur KI */
     const dname = [heuteIso().slice(2), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_');
-    let link = '', gesendet = false;
-    try {
+    let link = '', gesendet = !!(window.btiDirekt && await btiDirekt.still(d));      /* Klassen-Pi: direkt, ohne Formular */
+    if (!gesendet) try {
       const roh = new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'));
       const buf = new Uint8Array(await new Response(roh).arrayBuffer()); let bin = '';
       for (let k = 0; k < buf.length; k += 8192) bin += String.fromCharCode.apply(null, buf.subarray(k, k + 8192));
@@ -465,7 +467,7 @@ function zwang(){
         }
       }
     } catch(x){}
-    if (!link){ try { herunterladen(dname + '.abgabe.json', JSON.stringify(d, null, 1)); } catch(x){} }
+    if (!link && !gesendet){ try { herunterladen(dname + '.abgabe.json', JSON.stringify(d, null, 1)); } catch(x){} }
     seiteLeeren();
     const b = box.querySelector('.box');
     b.innerHTML = (gesendet ? `<h2 style="color:#2E7D32">✅ Abgabe ist an die Lehrkraft geschickt.</h2>`

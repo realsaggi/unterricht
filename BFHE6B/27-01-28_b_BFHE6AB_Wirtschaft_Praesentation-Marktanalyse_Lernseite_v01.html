@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hin = document.querySelector('#abgabe p.klein');
   if (hin) hin.innerHTML = 'Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe abschicken</b> drücken.';
 });
-async function absenden(){
+async function absenden(weg){
   const p = person();
   if (!p.klasse) return meldA('Bitte zuerst Ihre <b>Klasse</b> auswählen.', 'schlecht');
   if (p.nachname.length < 2 || p.vorname.length < 2) return meldA('Bitte Ihren <b>Namen</b> auswählen (oder Nachname und Vorname eintippen).', 'schlecht');
@@ -217,6 +217,8 @@ async function absenden(){
   const f = $('#abgDatei') && $('#abgDatei').files[0];
   if (f){ if (f.size > 15 * 1024 * 1024) return meldA('Die angehängte Datei ist größer als 15 MB.', 'schlecht');
     d.anhang = { name: f.name, groesse: f.size, base64: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }) }; }
+  /* seit 25.12.2026: Knopf "Jetzt abgeben" an den Klassen-Pis, direkt an den Klassenraum (abgabe-wahl.js) */
+  if (weg === 'direkt' && window.btiDirekt){ await btiDirekt.abgeben(d); if (typeof nachAbgabe === 'function') nachAbgabe(d); return; }
   const name = [new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(2, 10), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_') + '.abgabe.json';
   const lms = false;   /* seit 20.12.2026 keine LMS-Abgabe mehr */
   const ziel = (window.LMS_ZIEL || {})[p.klasse] || 'https://172686.logineonrw-lms.de/my/courses.php';
@@ -423,8 +425,8 @@ function zwang(){
       automatisch: true, name_fehlte: ohneName };
     Object.assign(d, window.btiAbgabeWeg ? btiAbgabeWeg(false) : { abgabe_weg: 'ohne-ki', ki_einwilligung: false, abgabecode: '' });   /* ohne Wahl nie zur KI */
     const dname = [heuteIso().slice(2), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_');
-    let link = '', gesendet = false;
-    try {
+    let link = '', gesendet = !!(window.btiDirekt && await btiDirekt.still(d));      /* Klassen-Pi: direkt, ohne Formular */
+    if (!gesendet) try {
       const roh = new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'));
       const buf = new Uint8Array(await new Response(roh).arrayBuffer()); let bin = '';
       for (let k = 0; k < buf.length; k += 8192) bin += String.fromCharCode.apply(null, buf.subarray(k, k + 8192));
@@ -441,7 +443,7 @@ function zwang(){
         }
       }
     } catch(x){}
-    if (!link){ try { herunterladen(dname + '.abgabe.json', JSON.stringify(d, null, 1)); } catch(x){} }
+    if (!link && !gesendet){ try { herunterladen(dname + '.abgabe.json', JSON.stringify(d, null, 1)); } catch(x){} }
     seiteLeeren();
     const b = box.querySelector('.box');
     b.innerHTML = (gesendet ? `<h2 style="color:#2E7D32">✅ Abgabe ist an die Lehrkraft geschickt.</h2>`
@@ -486,9 +488,12 @@ async function passt(c){
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === F.summe;
 }
 function oeffnen(){ F.zu = false; wurzel.classList.remove('bti-zu'); zu.remove(); }
-async function startLink(nn, vn){
-  const d = { format: 'bti-start/1', seite: SEITE.id, kurz: SEITE.kurz, titel: SEITE.titel, fach: SEITE.fach, stunde: F.datum, klasse: KL, nachname: nn, vorname: vn,
+function startDaten(nn, vn){
+  return { format: 'bti-start/1', seite: SEITE.id, kurz: SEITE.kurz, titel: SEITE.titel, fach: SEITE.fach, stunde: F.datum, klasse: KL, nachname: nn, vorname: vn,
     zeit: new Date().toISOString(), ortszeit: new Date().toLocaleString('de-DE') };
+}
+async function startLink(nn, vn){
+  const d = startDaten(nn, vn);
   const buf = new Uint8Array(await new Response(new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
   const t = btoa(String.fromCharCode.apply(null, buf)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const q = [[FZ.klasse, KL], [FZ.name, nn + ', ' + vn], [FZ.datei, 'START_' + KL + '_' + umlaute(nn) + '_' + umlaute(vn) + '_' + SEITE.kurz], [FZ.daten[0], t]];
@@ -505,7 +510,8 @@ async function los(ev){
   }
   uebernehmen(); angefangen = true;
   let link = '';
-  if (F.start && FZ && FZ.url && window.CompressionStream && inDerStunde()) try { link = await startLink(nn, vn); } catch(x){}
+  const gemeldet = F.start && inDerStunde() && window.btiDirekt && await btiDirekt.still(startDaten(nn, vn), 12);      /* Klassen-Pi: Startsignal ohne Formular */
+  if (!gemeldet && F.start && FZ && FZ.url && window.CompressionStream && inDerStunde()) try { link = await startLink(nn, vn); } catch(x){}
   karte.classList.add('an');
   karte.innerHTML = '<b>✅ <span></span> – Sie arbeiten jetzt.</b> <button type="button" style="font-size:.9rem;padding:5px 10px;margin:0 0 0 10px;background:#5c6475">Name ändern</button>'
     + (link ? '<p style="margin:.6em 0 0">Im neuen Fenster unten auf <b>„Absenden“</b> klicken (Ihre Anmeldung für die Stunde), dann hierher zurück. <a target="_blank" rel="noopener">Fenster nicht aufgegangen? Hier klicken.</a></p>' : '');

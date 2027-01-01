@@ -40,7 +40,7 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 <main><nav class="btipdf" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="26-12-10_b_AVOT6E_Politik_Wer-macht-die-Gesetze_v01_Erklaerung.html" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📘 Erklärung lesen</a><a href="blaetter/26-12-10_b_AVOT6E_Politik_Wer-macht-die-Gesetze_v01_Aufgaben.pdf" target="_blank" rel="noopener" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">📄 Aufgaben als PDF</a></nav>
 <section class="karte ziel"><h2>🎯 Ziel</h2><p><b>Frage:</b> Wer entscheidet in Deutschland, welche Regeln für alle gelten?</p>
 <p><b>Ziel:</b> Ich kenne den Weg eines Gesetzes: <b>Bundestag → Bundesrat → Bundespräsident</b>.</p>
-<p class="klein">Letztes Mal: Wer entscheidet in Neuss? (Stadtrat, Bürgermeister). Heute: der Bund in Berlin.</p><p class='klein'><b>Abgabe:</b> Unten Klasse und Namen eintragen → <b>„Abgabe abschicken“</b> → im Formular <b>„Absenden“</b>. Am Ende der Stunde wird automatisch abgegeben. <i>Nur wenn das nicht klappt:</i> Datei speichern und per E-Mail an sag@btineuss.de schicken.<br><b>Neu ab Montag, 14.12.2026:</b> Wer laut Untis anwesend ist und in der Stunde nichts abgibt, bekommt für diese Stunde eine <b>6</b>. Also immer abgeben – auch wenn Sie nicht ganz fertig sind.</p></section>
+<p class="klein">Letztes Mal: Wer entscheidet in Neuss? (Stadtrat, Bürgermeister). Heute: der Bund in Berlin.</p><p class='klein'><b>Abgabe:</b> Unten Klasse und Namen eintragen → <b>„Abgabe abschicken“</b> → im Formular <b>„Absenden“</b>. Am Ende der Stunde wird automatisch abgegeben. <i>Nur wenn das nicht klappt:</i> Datei speichern und per E-Mail an sag@btineuss.de schicken.<br><b>Wichtig:</b> Wer laut Untis anwesend ist und in der Stunde nichts abgibt, bekommt für diese Stunde eine <b>6</b>. Also immer abgeben – auch wenn Sie nicht ganz fertig sind.</p></section>
 <section class="karte info"><h2>📖 So entsteht ein Gesetz</h2><table><tr><th>Schritt</th><th>Wer?</th><th>Was passiert?</th></tr>
 <tr><td>1</td><td><b>Bundesregierung</b>, Bundestag oder Bundesrat</td><td>macht einen <b>Vorschlag</b> (Gesetzentwurf).</td></tr>
 <tr><td>2</td><td><b>Bundestag</b> (630 Abgeordnete, von uns gewählt)</td><td><b>berät</b> und <b>stimmt ab</b>. Die Mehrheit entscheidet.</td></tr>
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hin = document.querySelector('#abgabe p.klein');
   if (hin) hin.innerHTML = 'Erst alles bearbeiten, dann Klasse wählen, Namen eintippen und <b>Abgabe abschicken</b> drücken.';
 });
-async function absenden(){
+async function absenden(weg){
   const p = person();
   if (!p.klasse) return meldA('Bitte zuerst Ihre <b>Klasse</b> auswählen.', 'schlecht');
   if (p.nachname.length < 2 || p.vorname.length < 2) return meldA('Bitte Ihren <b>Namen</b> auswählen (oder Nachname und Vorname eintippen).', 'schlecht');
@@ -216,6 +216,8 @@ async function absenden(){
   const f = $('#abgDatei') && $('#abgDatei').files[0];
   if (f){ if (f.size > 15 * 1024 * 1024) return meldA('Die angehängte Datei ist größer als 15 MB.', 'schlecht');
     d.anhang = { name: f.name, groesse: f.size, base64: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }) }; }
+  /* seit 25.12.2026: Knopf "Jetzt abgeben" an den Klassen-Pis, direkt an den Klassenraum (abgabe-wahl.js) */
+  if (weg === 'direkt' && window.btiDirekt){ await btiDirekt.abgeben(d); if (typeof nachAbgabe === 'function') nachAbgabe(d); return; }
   const name = [new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(2, 10), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_') + '.abgabe.json';
   const lms = false;   /* seit 20.12.2026 keine LMS-Abgabe mehr */
   const ziel = (window.LMS_ZIEL || {})[p.klasse] || 'https://172686.logineonrw-lms.de/my/courses.php';
@@ -422,8 +424,8 @@ function zwang(){
       automatisch: true, name_fehlte: ohneName };
     Object.assign(d, window.btiAbgabeWeg ? btiAbgabeWeg(false) : { abgabe_weg: 'ohne-ki', ki_einwilligung: false, abgabecode: '' });   /* ohne Wahl nie zur KI */
     const dname = [heuteIso().slice(2), p.klasse, umlaute(p.nachname), umlaute(p.vorname), SEITE.kurz].join('_');
-    let link = '', gesendet = false;
-    try {
+    let link = '', gesendet = !!(window.btiDirekt && await btiDirekt.still(d));      /* Klassen-Pi: direkt, ohne Formular */
+    if (!gesendet) try {
       const roh = new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'));
       const buf = new Uint8Array(await new Response(roh).arrayBuffer()); let bin = '';
       for (let k = 0; k < buf.length; k += 8192) bin += String.fromCharCode.apply(null, buf.subarray(k, k + 8192));
@@ -440,7 +442,7 @@ function zwang(){
         }
       }
     } catch(x){}
-    if (!link){ try { herunterladen(dname + '.abgabe.json', JSON.stringify(d, null, 1)); } catch(x){} }
+    if (!link && !gesendet){ try { herunterladen(dname + '.abgabe.json', JSON.stringify(d, null, 1)); } catch(x){} }
     seiteLeeren();
     const b = box.querySelector('.box');
     b.innerHTML = (gesendet ? `<h2 style="color:#2E7D32">✅ Abgabe ist an die Lehrkraft geschickt.</h2>`
