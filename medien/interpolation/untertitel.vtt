@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:06.829 --> 00:00:10.020 line:58% position:74% size:50% align:center
+In der Tabelle fehlt der
+gesuchte Wert.
+
+00:00:09.920 --> 00:00:12.399 line:58% position:74% size:50% align:center
+Er liegt zwischen zwei Zeilen.
+
+00:00:13.049 --> 00:00:18.210 line:58% position:74% size:50% align:center
+Wir tun so, als läge zwischen
+beiden Punkten eine gerade
+Linie.
+
+00:00:18.860 --> 00:00:23.349 line:58% position:74% size:50% align:center
+Zuerst berechnen wir, wie weit
+wir auf dem Weg sind.
+
+00:00:23.999 --> 00:00:28.718 line:58% position:74% size:50% align:center
+Diesen Anteil nehmen wir auch
+vom Unterschied der
+Ergebnisse.
+
+00:00:28.618 --> 00:00:31.444 line:58% position:74% size:50% align:center
+In Python wird daraus eine
+Funktion.

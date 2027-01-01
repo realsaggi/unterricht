@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:06.872 --> 00:00:09.086 line:58% position:74% size:50% align:center
+Eine Maschine wird warm.
+
+00:00:08.986 --> 00:00:12.257 line:58% position:74% size:50% align:center
+Das Programm bekommt die
+Temperatur.
+
+00:00:12.907 --> 00:00:15.773 line:58% position:74% size:50% align:center
+Mit if prüft es eine
+Bedingung.
+
+00:00:15.673 --> 00:00:18.183 line:58% position:74% size:50% align:center
+Ist die Temperatur zu hoch?
+
+00:00:18.833 --> 00:00:22.276 line:58% position:74% size:50% align:center
+Wenn ja, leuchtet die rote
+LED.
+
+00:00:22.926 --> 00:00:26.015 line:58% position:74% size:50% align:center
+Sonst leuchtet die grüne LED.
+
+00:00:25.915 --> 00:00:27.767 line:58% position:74% size:50% align:center
+Dafür steht else.

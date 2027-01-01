@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:06.487 --> 00:00:10.330 line:58% position:74% size:50% align:center
+Der Raspberry Pi hat kleine
+Anschlüsse.
+
+00:00:10.230 --> 00:00:12.346 line:58% position:74% size:50% align:center
+Sie heißen GPIO-Pins.
+
+00:00:12.996 --> 00:00:17.992 line:58% position:74% size:50% align:center
+Vom Pin geht es durch den
+Widerstand und die LED zurück
+zu GND.
+
+00:00:18.642 --> 00:00:23.458 line:58% position:74% size:50% align:center
+Mit einer Eins geht die LED
+an, mit einer Null geht sie
+aus.
+
+00:00:24.108 --> 00:00:27.019 line:58% position:74% size:50% align:center
+Eine Schleife wiederholt das.
+
+00:00:26.919 --> 00:00:28.764 line:58% position:74% size:50% align:center
+So blinkt die LED.
+
+00:00:29.414 --> 00:00:33.837 line:58% position:74% size:50% align:center
+Umgesteckt wird nur, wenn der
+Pi ausgeschaltet ist.

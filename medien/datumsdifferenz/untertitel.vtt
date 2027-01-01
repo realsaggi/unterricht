@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:06.019 --> 00:00:11.001 line:58% position:74% size:50% align:center
+Der Computer soll zählen, der
+wievielte Tag im Jahr es ist.
+
+00:00:11.651 --> 00:00:15.449 line:58% position:74% size:50% align:center
+Eine Schleife zählt alle
+vollen Monate zusammen.
+
+00:00:16.099 --> 00:00:19.912 line:58% position:74% size:50% align:center
+Dann kommen die Tage im
+angefangenen Monat dazu.
+
+00:00:20.562 --> 00:00:24.909 line:58% position:74% size:50% align:center
+Ihre Funktionen vom letzten
+Mal können Sie
+wiederverwenden.

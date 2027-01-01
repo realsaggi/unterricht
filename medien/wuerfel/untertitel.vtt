@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:06.176 --> 00:00:10.475 line:58% position:74% size:50% align:center
+Ein Würfel zeigt eine
+zufällige Zahl von eins bis
+sechs.
+
+00:00:11.125 --> 00:00:14.559 line:58% position:74% size:50% align:center
+In Python macht das der Befehl
+randint.
+
+00:00:15.209 --> 00:00:19.476 line:58% position:74% size:50% align:center
+Eine eigene Funktion würfelt
+und gibt die Zahl zurück.
+
+00:00:20.126 --> 00:00:24.493 line:58% position:74% size:50% align:center
+Dann leuchten so viele LEDs,
+wie gewürfelt wurde.
+
+00:00:25.143 --> 00:00:28.103 line:58% position:74% size:50% align:center
+Zufall prüft man mit vielen
+Würfen.

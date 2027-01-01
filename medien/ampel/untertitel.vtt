@@ -1,0 +1,21 @@
+WEBVTT
+
+00:00:05.711 --> 00:00:10.078 line:58% position:74% size:50% align:center
+Eine Ampel hat vier Phasen,
+die sich immer wiederholen.
+
+00:00:10.728 --> 00:00:14.919 line:58% position:74% size:50% align:center
+Eine Funktion schaltet alle
+drei LEDs auf einmal.
+
+00:00:15.569 --> 00:00:18.816 line:58% position:74% size:50% align:center
+In den Klammern stehen die
+Parameter.
+
+00:00:18.716 --> 00:00:22.644 line:58% position:74% size:50% align:center
+Sie sagen, welche LED leuchtet
+und wie lange.
+
+00:00:23.294 --> 00:00:27.291 line:58% position:74% size:50% align:center
+Eine Endlosschleife lässt die
+Ampel immer weiterlaufen.

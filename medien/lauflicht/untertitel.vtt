@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:07.208 --> 00:00:11.739 line:58% position:74% size:50% align:center
+Bei einem Lauflicht wandert
+das Licht von LED zu LED.
+
+00:00:12.389 --> 00:00:15.430 line:58% position:74% size:50% align:center
+Alle Pin-Nummern stehen in
+einer Liste.
+
+00:00:15.330 --> 00:00:18.068 line:58% position:74% size:50% align:center
+Das erste Fach hat die Nummer
+null.
+
+00:00:18.718 --> 00:00:23.104 line:58% position:74% size:50% align:center
+Die for-Schleife holt einen
+Pin nach dem anderen aus der
+Liste.
+
+00:00:23.754 --> 00:00:28.196 line:58% position:74% size:50% align:center
+Mit der Pause bestimmen Sie,
+wie schnell das Licht läuft.
