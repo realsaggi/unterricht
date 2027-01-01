@@ -12,7 +12,4 @@
  *   versteckt: true  = Spiel liegt schon online, wird aber noch nicht angezeigt
  */
 window.EIGENE_SPIELE = [
-  { ordner: 'weihnachts-quiz', titel: 'Weihnachts-Blitzquiz', symbol: '🎄',
-    kurz: '12 Fragen quer durch Politik, Wirtschaft, Informatik und Ausbildung – zum Ausklang vor den Ferien.',
-    faecher: ['pol', 'wi', 'inf', 'bo'], dauer: '10–15 Min.', modus: 'Beamer in Teams oder allein am Handy' }
 ];

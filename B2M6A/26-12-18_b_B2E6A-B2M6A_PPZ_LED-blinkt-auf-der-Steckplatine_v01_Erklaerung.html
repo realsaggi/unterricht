@@ -66,13 +66,13 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 <header><h1>Raspberry Pi und Steckplatine: Die LED blinkt</h1><div class="unter">B2E6A / B2M6A · Produktionsprozesse (PPZ) · Fr 18.12.2026, 12:45–14:15 · LS Inst 3 Raspberry Pi / Inst 10 Programmierung mit Python</div></header>
 <main><nav style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><a href="blaetter/26-12-18_b_B2E6A-B2M6A_PPZ_LED-blinkt-auf-der-Steckplatine_v01_Erklaerung.pdf" target="_blank" rel="noopener" style="background:#0b57d0;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700">📄 Erklärung als PDF</a><a href="26-12-18_b_B2E6A-B2M6A_PPZ_LED-blinkt-auf-der-Steckplatine_Lernseite_v01.html" style="background:#fff;color:#0b57d0;border:2px solid #0b57d0;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:700">▶ Zu den Aufgaben</a><a href="./" style="color:#0b57d0;padding:7px 4px">← Klassenseite</a></nav>
 <nav class="inhalt karte"><b>Kapitel:</b>
-<a href="#k1">1 Sicherheit</a><a href="#k2">2 Stiftleiste</a><a href="#k3">3 Steckplatine</a><a href="#stA">Stufe A: LED leuchtet</a><a href="#stB">Stufe B: LED mit Python</a><a href="#aufg">Aufgaben</a><a href="#baum">🎄 Bonus</a><a href="#abgabe">📤 Abgeben</a></nav>
+<a href="#k1">1 Sicherheit</a><a href="#k2">2 Stiftleiste</a><a href="#k3">3 Steckplatine</a><a href="#stA">Stufe A: LED leuchtet</a><a href="#stB">Stufe B: LED mit Python</a><a href="#aufg">Aufgaben</a><a href="#baum">⭐ Bonus</a><a href="#abgabe">📤 Abgeben</a></nav>
 <section class="karte ziel"><h2>🎯 Ziel</h2>
 <p><b>Frage:</b> Wie bringe ich mein Python-Programm vom Bildschirm an eine echte LED?</p>
 <p><b>Ziel:</b> Ich baue eine LED mit Vorwiderstand sicher auf der Steckplatine auf, verbinde sie mit dem Raspberry Pi und lasse sie mit Python <b>blinken</b>.</p>
 <p>Am Dienstag haben Sie gelernt: <span class="blk b-look">sage</span> = <code>print</code>, <span class="blk b-ctl">warte</span> = <code>time.sleep</code>,
 <span class="blk b-ctl">wiederhole</span> = <code>for</code>. Heute kommt nur <b>ein</b> neuer Befehl dazu: <code>GPIO.output</code> – LED an oder aus.</p>
-<div class="ablauf"><span>① Sicherheit + Stiftleiste · 15 Min.</span><span>② Stufe A aufbauen · 20 Min.</span><span>③ Stufe B: LED mit Python · 20 Min.</span><span>④ Aufgaben 1–3 · 25 Min.</span><span>⑤ Aufgaben 4–5 + Abgeben · 10 Min.</span><span>🎄 Aufgabe 6 = Bonus</span></div></section>
+<div class="ablauf"><span>① Sicherheit + Stiftleiste · 15 Min.</span><span>② Stufe A aufbauen · 20 Min.</span><span>③ Stufe B: LED mit Python · 20 Min.</span><span>④ Aufgaben 1–3 · 25 Min.</span><span>⑤ Aufgaben 4–5 + Abgeben · 10 Min.</span><span>⭐ Aufgabe 6 = Bonus</span></div></section>
 
 <section class="karte info kap" id="k1"><h2><span class="kapnr">1</span>Sicherheit – vor dem Stecken lesen</h2>
 <div class="warn"><ol>
@@ -94,8 +94,8 @@ nav.inhalt{display:flex;gap:6px;flex-wrap:wrap}nav.inhalt a{background:#fff;bord
 <tr><td>3,3 V (nur Stufe A)</td><td>Pin 1</td><td>–</td></tr>
 <tr><td>GND / Minus</td><td>Pin 6</td><td>–</td></tr>
 <tr><td>unsere LED</td><td>Pin 22</td><td>GPIO 25</td></tr>
-<tr><td>🎄 Bonus: LED gelb</td><td>Pin 24</td><td>GPIO 8</td></tr>
-<tr><td>🎄 Bonus: LED grün</td><td>Pin 26</td><td>GPIO 7</td></tr></table>
+<tr><td>⭐ Bonus: LED gelb</td><td>Pin 24</td><td>GPIO 8</td></tr>
+<tr><td>⭐ Bonus: LED grün</td><td>Pin 26</td><td>GPIO 7</td></tr></table>
 <p class="klein">Abzählen: Pin 22 ist in der Reihe der <b>geraden</b> Nummern der <b>11.</b> Pin vom PIN1-Ende aus. Unsicher? Terminal öffnen (Strg + Alt + T), <code>pinout</code> eintippen, Enter – der Pi zeigt seine Stiftleiste.</p></section>
 
 <section class="karte info kap" id="k3"><h2><span class="kapnr">3</span>Die Steckplatine</h2>
@@ -200,15 +200,15 @@ GPIO.cleanup()
 <div class="auftrag">Was hat bei Ihnen nicht sofort funktioniert, und wie haben Sie den Fehler gefunden? (2–3 Sätze)
 <span class="klein">Typische Fehler: LED falsch herum, falsche Reihe, Pin 25 statt Pin 22, Einrückung, Tippfehler wie <code>RPI.GPIO</code>.</span></div>
 <textarea data-aufgabe="fehler" data-typ="text" rows="4" placeholder="Ihre Antwort …"></textarea></section>
-<section class="karte info bonus kap" id="baum"><h2>🎄 Bonus: Der blinkende Weihnachtsbaum</h2>
-<p>Für Schnelle: Zwei weitere LEDs dazu – zusammen ein blinkender Weihnachtsbaum. Die Pins 22, 24 und 26 liegen <b>direkt nebeneinander</b>.</p>
+<section class="karte info bonus kap" id="baum"><h2>⭐ Bonus: Das Lichterspiel</h2>
+<p>Für Schnelle: Zwei weitere LEDs dazu – zusammen ein Lichterspiel. Die Pins 22, 24 und 26 liegen <b>direkt nebeneinander</b>.</p>
 <ol><li>Pi <b>aus</b>. Gelbe LED mit Widerstand wie in Stufe A aufbauen, Kabel von <b>Pin 24</b> (GPIO 8). Grüne LED genauso, Kabel von <b>Pin 26</b> (GPIO 7).</li>
 <li>Alle kurzen Beine in die <b>Minus-Schiene</b>. Lehrkraft zeigen, Pi an.</li>
 <li><code>while True:</code> ist <span class="blk b-ctl">wiederhole fortlaufend</span> – der Baum blinkt, bis Sie in Thonny <b>■ Stop</b> drücken.</li></ol></section>
-<section class="karte aufgabe"><h3><span class="anr">Aufgabe 6</span> Bonus: Weihnachtsbaum <span class="pkt">3 Bonus P.</span> <span class="art">Bonus – für Schnelle</span></h3>
+<section class="karte aufgabe"><h3><span class="anr">Aufgabe 6</span> Bonus: Lichterspiel <span class="pkt">3 Bonus P.</span> <span class="art">Bonus – für Schnelle</span></h3>
 <div class="auftrag">Der Baum wechselt immer wieder zwischen <b>Bild 1</b> (rot + grün an, gelb aus) und <b>Bild 2</b> (gelb an, rot + grün aus), je 0,5 Sekunden.
 Wer mag, erfindet danach ein eigenes Muster.</div>
-<div class="dateiname">📄 weihnachtsbaum.py</div><textarea class="code" spellcheck="false" data-aufgabe="b4" data-typ="code" data-sprache="python-gpio" data-datei="weihnachtsbaum.py" data-vorab="[[&quot;while\\s+True\\s*:&quot;, &quot;Endlos-Schleife while True:&quot;], [&quot;GPIO\\.output\\(\\s*(GELB|8)\\s*,\\s*(1|True|GPIO\\.HIGH)&quot;, &quot;gelb wird eingeschaltet&quot;], [&quot;GPIO\\.output\\(\\s*(ROT|25)\\s*,\\s*(1|True|GPIO\\.HIGH)&quot;, &quot;rot wird eingeschaltet&quot;], [&quot;time\\.sleep\\(&quot;, &quot;Pause time.sleep(...)&quot;]]" rows="20">import RPi.GPIO as GPIO
+<div class="dateiname">📄 lichterspiel.py</div><textarea class="code" spellcheck="false" data-aufgabe="b4" data-typ="code" data-sprache="python-gpio" data-datei="weihnachtsbaum.py" data-vorab="[[&quot;while\\s+True\\s*:&quot;, &quot;Endlos-Schleife while True:&quot;], [&quot;GPIO\\.output\\(\\s*(GELB|8)\\s*,\\s*(1|True|GPIO\\.HIGH)&quot;, &quot;gelb wird eingeschaltet&quot;], [&quot;GPIO\\.output\\(\\s*(ROT|25)\\s*,\\s*(1|True|GPIO\\.HIGH)&quot;, &quot;rot wird eingeschaltet&quot;], [&quot;time\\.sleep\\(&quot;, &quot;Pause time.sleep(...)&quot;]]" rows="20">import RPi.GPIO as GPIO
 import time
 
 ROT = 25     # Pin 22

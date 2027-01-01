@@ -1,30 +1,17 @@
 /* bti-seite.js – gemeinsame Extras für alle Seiten von realsaggi.github.io/unterricht
  *
  *  1. Navigation:  ◀ Zurück · 🏠 Alle Klassen › Klasse › Seite · Vor ▶  (oben und unten auf jeder Seite)
- *  2. Weihnachtsmodus: Startseite kleiner Hinweis (Matrix bleibt), Klassenseiten festlicher Hintergrund
- *     mit „Frohe Weihnachten“, Lern- und Erklärseiten nur eine Lichterkette (damit man ungestört arbeitet).
+ *  2. Neujahrshinweis auf Startseite und Klassenseiten, blendet sich nach NEUJAHR.bis selbst aus.
  *  3. Hinweis „Sie verlassen diese Seite“ vor jedem externen Link.
  *  4. Startseite: Kacheln „Lernspiele“ und „Lern-/Erklärvideos“ (falls die Startseite neu erzeugt wurde und sie fehlen).
  *
  *  Keine Cookies, kein Speichern, keine externen Dateien, keine Tracker. Alles läuft nur im Browser.
- *
- *  WEIHNACHTSMODUS AN/AUS – nur die Zeile WEIHNACHTEN.an ändern:
- *    'auto'  = automatisch zwischen von und bis (Standard)
- *    true    = immer an
- *    false   = aus
- *  Zum Testen ohne Änderung: Adresse mit ?weihnachten=an oder ?weihnachten=aus aufrufen.
  */
 (function () {
 'use strict';
 if (window.__btiSeite) return; window.__btiSeite = true;
 
-const WEIHNACHTEN = {
-  an: 'auto',
-  von: '2026-12-01',            // ab diesem Tag festlich
-  bis: '2027-01-06',            // bis einschließlich (letzter Ferientag NRW)
-  letzteStunde: 'Dienstag, 22.12.',
-  wiederAb: 'Donnerstag, 7.1.2027'
-};
+const NEUJAHR = { jahr: 2027, von: '2027-01-01', bis: '2027-01-15', start: '2027-01-07', startText: 'Donnerstag, 7.1.2027' };
 
 /* ---------- Grundlagen: wo bin ich? ---------- */
 const meinSrc = (document.currentScript && document.currentScript.src) ||
@@ -44,9 +31,6 @@ else if (/_Erklaerung\.html$/i.test(datei)) art = 'erklaerung';
 else if (ordner === 'lernspiele' || ordner === 'videos') art = 'extra';
 
 const heute = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
-const q = new URLSearchParams(location.search).get('weihnachten');
-const xmas = q === 'an' ? true : q === 'aus' ? false :
-  WEIHNACHTEN.an === 'auto' ? (heute >= WEIHNACHTEN.von && heute <= WEIHNACHTEN.bis) : !!WEIHNACHTEN.an;
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, attr, html) => { const e = document.createElement(tag); if (attr) for (const k in attr) e.setAttribute(k, attr[k]); if (html != null) e.innerHTML = html; return e; };
 
@@ -64,29 +48,12 @@ const css = `
 .btinav button[disabled]{opacity:.35;cursor:default;background:#fff;border-color:#c5cad3}
 .btinav .pfad a{border:0;background:none;padding:3px 4px;min-height:0}.btinav .pfad a:hover{text-decoration:underline;background:none}
 @media(max-width:560px){.btinav .pfad{order:3;flex-basis:100%;justify-content:flex-start}.btinav .pfad .hier{max-width:60vw}}
-@media print{.btinav,.btixban,.btilicht,#btischnee,.btiweg{display:none!important}}
+@media print{.btinav,.btijahr,.btiweg{display:none!important}}
 
-/* Weihnachten */
-.btilicht{height:18px;position:relative;z-index:5;pointer-events:none;
-  background:radial-gradient(circle at 50% 70%,#ff4d4d 0 4px,transparent 5px) 0 0/48px 18px repeat-x,
-             radial-gradient(circle at 50% 70%,#ffd43b 0 4px,transparent 5px) 12px 0/48px 18px repeat-x,
-             radial-gradient(circle at 50% 70%,#51cf66 0 4px,transparent 5px) 24px 0/48px 18px repeat-x,
-             radial-gradient(circle at 50% 70%,#4dabf7 0 4px,transparent 5px) 36px 0/48px 18px repeat-x,
-             linear-gradient(transparent 0 5px,#2b2b2b 5px 6px,transparent 6px)}
-.btilicht.an{animation:btiflacker 2.4s steps(2) infinite}@keyframes btiflacker{50%{filter:brightness(1.35) saturate(1.2)}}
-body.btixmas{background:#0f3d2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21 21l18 18M39 21L21 39'/%3E%3Cpath d='M118 98v20M108 108h20M111 101l14 14M125 101l-14 14'/%3E%3C/g%3E%3Cg fill='%23ffd43b' fill-opacity='.22'%3E%3Cpath d='M92 30l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Ccircle cx='40' cy='120' r='3'/%3E%3Ccircle cx='140' cy='40' r='2'/%3E%3C/g%3E%3C/svg%3E") repeat fixed!important}
-body.btixmas main{background:rgba(246,247,249,.96);border-radius:16px;margin-top:14px!important;margin-bottom:14px!important;box-shadow:0 6px 30px rgba(0,0,0,.35);position:relative;z-index:1}
-body.btixmas header{position:relative;z-index:2}
-#btischnee{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.btixban{position:relative;overflow:hidden;border-radius:14px;padding:16px 18px 14px 92px;margin:0 0 14px;color:#fff;
-  background:linear-gradient(135deg,#b3001b,#7a0013 60%,#0f3d2e);box-shadow:0 2px 10px rgba(0,0,0,.2);font:16px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
-.btixban h2{margin:0 0 4px;font:800 1.45rem/1.2 Georgia,"Times New Roman",serif;letter-spacing:.3px}
-.btixban p{margin:2px 0}.btixban .baum{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:3.4rem;line-height:1}
-.btixban .klein{opacity:.9;font-size:.88rem}
-.btixban:after{content:"❄  ✦  ❄  ✧  ❄";position:absolute;right:14px;top:8px;opacity:.35;font-size:1.1rem;letter-spacing:4px}
-.btixban.start{background:linear-gradient(135deg,rgba(179,0,27,.92),rgba(15,61,46,.92));border:1px solid rgba(255,212,59,.5);padding:12px 16px 12px 70px}
-.btixban.start h2{font-size:1.15rem}.btixban.start .baum{font-size:2.4rem;left:14px}
-@media(max-width:560px){.btixban:after{display:none}.btixban{padding-left:70px}.btixban .baum{font-size:2.4rem;left:12px}}
+/* Neujahrshinweis */
+.btijahr{display:flex;gap:18px;align-items:center;border-radius:12px;padding:14px 20px;margin:0 0 14px;color:#fff;background:#12305c;border-left:6px solid #ffc928;font:16px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+.btijahr .zahl{font-size:2.5rem;line-height:1;font-weight:800;color:#ffc928;letter-spacing:-.02em}.btijahr h2{margin:0 0 2px;font-size:1.2rem;line-height:1.25;color:#fff;border:0;padding:0}.btijahr p{margin:0;color:#fff}
+@media(max-width:560px){.btijahr{gap:14px;padding:12px 14px}.btijahr .zahl{font-size:1.9rem}}
 
 /* Hinweis beim Verlassen */
 .btiweg{position:fixed;inset:0;z-index:50;background:rgba(10,14,22,.6);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -145,43 +112,12 @@ function navBauen(lage) {
   return n;
 }
 
-/* ---------- 2. Weihnachtsmodus ---------- */
-function weihnachten() {
+/* ---------- 2. Neujahrshinweis (Startseite und Klassenseiten) ---------- */
+function neujahr() {
   const main = document.querySelector('main');
-  if (art === 'start') {
-    if (!main || document.querySelector('.btixban')) return;
-    const b = el('section', { class: 'btixban start', role: 'note' },
-      `<span class="baum" aria-hidden="true">🎄</span><h2>Frohe Weihnachten!</h2>
-       <p>Letzter Unterricht vor den Ferien: <b>${WEIHNACHTEN.letzteStunde}</b> Danach: schöne Ferien und einen guten Rutsch.
-       Weiter geht es ab <b>${WEIHNACHTEN.wiederAb}</b>.</p>`);
-    main.insertBefore(b, main.firstChild);
-    return;
-  }
-  // Lichterkette unter dem Kopf (alle anderen Seiten)
-  const kopf = document.querySelector('header');
-  if (kopf && !document.querySelector('.btilicht')) kopf.after(el('div', { class: 'btilicht' + (ruhig ? '' : ' an'), 'aria-hidden': 'true' }));
-  if (art !== 'klasse') return;
-
-  document.body.classList.add('btixmas');
-  if (main && !document.querySelector('.btixban')) {
-    const b = el('section', { class: 'btixban', role: 'note' },
-      `<span class="baum" aria-hidden="true">🎄</span><h2>Frohe Weihnachten, ${KLASSE}!</h2>
-       <p>Danke für ein starkes Halbjahr bis hierhin. Letzter Unterricht vor den Ferien: <b>${WEIHNACHTEN.letzteStunde}</b></p>
-       <p>Erholen Sie sich gut, feiern Sie schön und kommen Sie gesund ins neue Jahr. Weiter geht es ab <b>${WEIHNACHTEN.wiederAb}</b>.</p>
-       <p class="klein">🎁 Lust auf etwas Lockeres? Auf der Startseite gibt es jetzt <a href="${BASIS}lernspiele/" style="color:#fff">Lernspiele</a> und <a href="${BASIS}videos/" style="color:#fff">Erklärvideos</a>.</p>`);
-    main.insertBefore(b, main.firstChild);
-  }
-  // leiser Schneefall (bei „weniger Bewegung“ nur stehende Flocken)
-  const c = el('canvas', { id: 'btischnee', 'aria-hidden': 'true' });
-  document.body.insertBefore(c, document.body.firstChild);
-  const x = c.getContext('2d'); let fl = [];
-  const neu = () => { c.width = innerWidth; c.height = innerHeight;
-    fl = Array.from({ length: Math.min(90, Math.round(innerWidth / 14)) }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: 1 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28 })); };
-  const mal = () => { x.clearRect(0, 0, c.width, c.height); x.fillStyle = 'rgba(255,255,255,.8)';
-    for (const f of fl) { x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill(); } };
-  const schritt = () => { for (const f of fl) { f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .4; if (f.y > c.height + 4) { f.y = -4; f.x = Math.random() * c.width; } } mal(); };
-  neu(); addEventListener('resize', () => { neu(); mal(); });
-  if (ruhig) mal(); else (function lauf() { if (!document.hidden) schritt(); requestAnimationFrame(lauf); })();
+  if (!main || (art !== 'start' && art !== 'klasse') || document.querySelector('.btijahr')) return;
+  main.insertBefore(el('section', { class: 'btijahr', role: 'note' },
+    `<span class="zahl" aria-hidden="true">${NEUJAHR.jahr}</span><div><h2>Frohes neues Jahr${KLASSE ? ', ' + KLASSE : ''}!</h2><p>${heute < NEUJAHR.start ? `Der Unterricht beginnt wieder am <b>${NEUJAHR.startText}</b>.` : 'Schön, dass Sie wieder da sind. Viel Erfolg im neuen Jahr.'}</p></div>`), main.firstChild);
 }
 
 /* ---------- 3. Externe Links: kurzer Hinweis ---------- */
@@ -240,7 +176,7 @@ function los() {
     if (main) main.appendChild(navBauen('unten')); else document.body.appendChild(navBauen('unten'));
   }
   if (art === 'start') startKacheln();
-  if (xmas) weihnachten();
+  if (heute >= NEUJAHR.von && heute <= NEUJAHR.bis) neujahr();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los); else los();
 })();

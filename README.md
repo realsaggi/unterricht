@@ -12,7 +12,7 @@ Fremdangebote nur als Link. Vor jedem externen Link zeigt die Seite automatisch 
 Eine Datei für alle Seiten. Sie macht:
 
 - **Navigation** oben und unten: ◀ Zurück · 🏠 Alle Klassen › Klasse › Seite · Vor ▶ (Vor nur aktiv, wenn man vorher zurück gegangen ist).
-- **Weihnachtsmodus**: Startseite kleiner Hinweis (Matrix bleibt), Klassenseiten festlicher Hintergrund mit Schnee und „Frohe Weihnachten, <Klasse>!“, Lern- und Erklärseiten nur eine Lichterkette.
+- **Neujahrshinweis** auf Startseite und Klassenseiten, blendet sich nach `NEUJAHR.bis` (15.1.2027) selbst aus.
 - **Hinweis vor externen Links.**
 - Auf der Startseite die Kacheln **Lernspiele** und **Lern-/Erklärvideos**, falls sie in einer neu erzeugten `index.html` fehlen.
 
@@ -20,21 +20,6 @@ Eingebunden mit `<script src="../bti-seite.js"></script>` vor `</body>` (auf der
 Zur Sicherheit lädt auch `datenschutz-hinweis.js` sie nach. So bleibt alles da, auch wenn `online.py` Seiten neu baut.
 **Für `online.py`:** In den Vorlagen für Klassenseite, Lernseite und Erklärung die Zeile `<script src="../bti-seite.js"></script>` vor `</body>` ergänzen.
 Die Erklärungsseiten laden sonst kein Skript, dort fehlt die Navigation nach einem Neubau ohne diese Zeile.
-
-### Weihnachtsmodus an/aus
-
-In `bti-seite.js` oben:
-
-```js
-const WEIHNACHTEN = {
-  an: 'auto',          // 'auto' = nach Datum · true = immer an · false = aus
-  von: '2026-12-01',
-  bis: '2027-01-06',
-  ...
-```
-
-Zum Ansehen ohne Änderung: `?weihnachten=an` oder `?weihnachten=aus` an die Adresse hängen.
-Für nächstes Jahr nur `von`, `bis`, `letzteStunde` und `wiederAb` anpassen.
 
 ## Kahoot-Link ändern
 
